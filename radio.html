@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KOVAX Radios: 16 emisoras peruanas y tu colección de mixes MP3. Cambia entre Radio y Mi música, con favoritas, volumen y controles de reproducción.">
+  <meta name="description" content="KOVAX Radios: emisoras peruanas, tus mixes MP3 y GTA Radio. Escucha las nueve emisoras de Vice City con favoritos, volumen y temporizador.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#101214">
   <meta name="application-name" content="KOVAX Radios">
@@ -16,9 +16,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/radio/icons/kovax-radios-apple-180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/radio/icons/kovax-radios-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/radio/icons/kovax-radios-192.png">
-  <link rel="stylesheet" href="assets/css/radio.css?v=mi-musica-1">
+  <link rel="stylesheet" href="assets/css/radio.css?v=gta-vc-1">
+  <link rel="stylesheet" href="assets/css/gta-radio.css?v=gta-vc-1">
   <script src="assets/js/music-catalog.js?v=mi-musica-1" defer></script>
-  <script src="assets/js/radio.js?v=mi-musica-1" defer></script>
+  <script src="assets/js/gta-catalog.js?v=gta-vc-1" defer></script>
+  <script src="assets/js/radio.js?v=gta-vc-1" defer></script>
 </head>
 <body data-mode="radio">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,9 +69,19 @@
         <p class="empty-list" id="empty-music" hidden>No hay mixes con estos filtros.</p>
         <div class="library-foot"><span class="small-dot"></span><p>Tu primera colección: <strong>Mix de salsas.</strong><br>Más géneros se sumarán aquí.</p></div>
       </div>
+      <div id="gta-library" hidden>
+        <div class="library-head"><div><span class="eyebrow">EL DIAL DE TUS JUEGOS</span><h2>GTA Radio<span id="gta-count">09</span></h2></div><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg></div>
+        <label class="region-control gta-game-control" for="gta-game"><span>Juego</span><select id="gta-game"></select></label>
+        <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Buscar emisora GTA</span><input id="gta-search" type="search" placeholder="Emisora o estilo musical…" autocomplete="off" maxlength="80"></label>
+        <div class="filters" role="group" aria-label="Filtrar emisoras GTA"><button type="button" class="filter active" data-gta-filter="all" aria-pressed="true">Todas</button><button type="button" class="filter" data-gta-filter="favorites" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Favoritas</button></div>
+        <p class="station-results" id="gta-results" role="status" aria-live="polite">9 emisoras de GTA Vice City</p>
+        <div class="station-list gta-list" id="gta-list" aria-label="Lista de emisoras GTA"></div>
+        <p class="empty-list" id="empty-gta" hidden>No hay emisoras con estos filtros.</p>
+        <div class="library-foot"><span class="small-dot"></span><p>Primera parada: <strong>Vice City.</strong><br>Más juegos llegarán a este dial.<br>Señales de <a href="https://gtaradio.net/en/vc" target="_blank" rel="noopener noreferrer">gtaradio.net ↗</a></p></div>
+      </div>
     </aside>
     <div class="listening-room">
-      <div class="mode-switch" role="group" aria-label="Modo de reproducción"><button type="button" data-mode="radio" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg>Radio</button><button type="button" data-mode="music" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Mi música</button></div>
+      <div class="mode-switch" role="group" aria-label="Modo de reproducción"><button type="button" data-mode="radio" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg>Radio</button><button type="button" data-mode="music" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Mi música</button><button type="button" data-mode="gta" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg>GTA Radio</button></div>
       <section class="welcome" aria-labelledby="welcome-title"><div><p class="eyebrow" id="welcome-eyebrow">PONLE SONIDO A TU DÍA</p><h1 id="welcome-title">Encuentra tu <em>frecuencia.</em></h1><p id="welcome-description">Música, noticias y compañía. Tú eliges qué suena.</p></div><div class="local-time"><span>HORA DE PERÚ</span><time id="local-clock">--:--</time><small>UTC −5</small></div></section>
       <section class="player" id="reproductor" aria-labelledby="station-title" data-state="idle">
         <div class="player-topline"><span class="live-label"><span></span><span id="player-kind">RADIO EN DIRECTO</span></span><span class="player-counter" id="player-counter">01 / 16</span></div>

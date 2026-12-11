@@ -2,7 +2,7 @@
   "id": "./radio.html",
   "name": "KOVAX Radios",
   "short_name": "KOVAX Radios",
-  "description": "Emisoras peruanas en directo y tu colección de mixes MP3. Cambia entre Radio y Mi música.",
+  "description": "Emisoras peruanas, tu colección de mixes MP3 y GTA Radio. Tres formas de escuchar en KOVAX.",
   "lang": "es-PE",
   "dir": "ltr",
   "start_url": "./radio.html",

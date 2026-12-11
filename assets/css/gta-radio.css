@@ -1,0 +1,24 @@
+/* Vice City keeps its own accent; Radio and Mi música retain their palette. */
+body[data-mode=gta]{--accent:#f69acb;--accent-soft:#35232f}
+body[data-mode=gta] .player:before{background:radial-gradient(ellipse at 18% 35%,#ed72bb19,transparent 60%),radial-gradient(ellipse at 85% 5%,#66c4e511,transparent 55%)}
+body[data-mode=gta] .player{border-color:#51404d}
+body[data-mode=gta] .station-row.selected{background:#2d232c;border-color:#78506c}
+body[data-mode=gta] .filter.active{border-color:#78506c}
+body[data-mode=gta] .play-button:hover{background:#ffc0e2}
+body[data-mode=gta] .cover-orbit{border-color:#ed83c11a}
+body[data-mode=gta] .cover-orbit:after{border-color:#6fc7da15}
+body[data-mode=gta] .library-foot .small-dot{background:#80cbd1}
+.gta-game-control{margin:0 0 15px}
+.gta-game-control select{font-size:11px;padding:11px 8px}
+.gta-list .station-label strong{font-size:12px}
+.gta-list .station-label small{font-size:10px;line-height:1.5}
+.gta-list .station-art{padding:3px}
+#gta-library .library-foot a{color:#d0b6c5;text-decoration:underline;text-underline-offset:3px}
+.player[data-content=gta] .station-info h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08}
+.player[data-content=gta] .station-frequency{font-size:20px;line-height:1.4;letter-spacing:-.025em}
+.player[data-content=gta] .cover-caption{color:#c9a7bd;letter-spacing:.2em}
+.station-cover[data-logo=gta]{padding:20px;object-fit:contain}
+@media(min-width:761px){.gta-list{max-height:clamp(220px,calc(100dvh - 390px),650px)}}
+@media(max-width:760px){.mode-switch button{white-space:nowrap}.gta-list .station-label strong{font-size:13px}}
+@media(max-width:480px){.mode-switch button{font-size:11px;min-width:0;padding:10px 8px;gap:0}.mode-switch button>.icon{display:none}body[data-mode=gta] .radio-brand em{font-size:8px;letter-spacing:.08em;margin-left:6px;padding-left:6px}.player[data-content=gta] .station-info h2{font-size:32px}.player[data-content=gta] .station-frequency{font-size:20px}.gta-list .station-label strong{font-size:14px}.gta-list .station-label small{font-size:11px}}
+@media(max-width:360px){.topbar{gap:12px}.radio-brand{font-size:17px;white-space:nowrap}.brand-icon.brand-logo{width:34px;height:34px}.transport-buttons{gap:6px}.transport-buttons .icon-button{width:28px}.play-button{min-width:120px;padding:0 12px}}
