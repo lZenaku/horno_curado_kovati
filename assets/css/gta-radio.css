@@ -1,4 +1,4 @@
-/* Vice City keeps its own accent; Radio and Mi música retain their palette. */
+/* Each GTA game keeps its own accent; Radio and Mi música retain their palette. */
 body[data-mode=gta]{--accent:#f69acb;--accent-soft:#35232f}
 body[data-mode=gta] .player:before{background:radial-gradient(ellipse at 18% 35%,#ed72bb19,transparent 60%),radial-gradient(ellipse at 85% 5%,#66c4e511,transparent 55%)}
 body[data-mode=gta] .player{border-color:#51404d}
@@ -22,3 +22,16 @@ body[data-mode=gta] .library-foot .small-dot{background:#80cbd1}
 @media(max-width:760px){.mode-switch button{white-space:nowrap}.gta-list .station-label strong{font-size:13px}}
 @media(max-width:480px){.mode-switch button{font-size:11px;min-width:0;padding:10px 8px;gap:0}.mode-switch button>.icon{display:none}body[data-mode=gta] .radio-brand em{font-size:8px;letter-spacing:.08em;margin-left:6px;padding-left:6px}.player[data-content=gta] .station-info h2{font-size:32px}.player[data-content=gta] .station-frequency{font-size:20px}.gta-list .station-label strong{font-size:14px}.gta-list .station-label small{font-size:11px}}
 @media(max-width:360px){.topbar{gap:12px}.radio-brand{font-size:17px;white-space:nowrap}.brand-icon.brand-logo{width:34px;height:34px}.transport-buttons{gap:6px}.transport-buttons .icon-button{width:28px}.play-button{min-width:120px;padding:0 12px}}
+
+/* San Andreas: Grove Street green, black and warm sand. Vice City stays pink. */
+body[data-mode=gta][data-gta-game=sa]{--accent:#b5d88b;--accent-soft:#293526}
+body[data-mode=gta][data-gta-game=sa] .player:before{background:radial-gradient(ellipse at 18% 35%,#7b9f451f,transparent 60%),radial-gradient(ellipse at 85% 5%,#c6a57113,transparent 55%)}
+body[data-mode=gta][data-gta-game=sa] .player{border-color:#46503c}
+body[data-mode=gta][data-gta-game=sa] .station-row.selected{background:#252d23;border-color:#60754c}
+body[data-mode=gta][data-gta-game=sa] .filter.active{border-color:#60754c}
+body[data-mode=gta][data-gta-game=sa] .play-button:hover{background:#c6e5a3}
+body[data-mode=gta][data-gta-game=sa] .cover-orbit{border-color:#a8c97d1f}
+body[data-mode=gta][data-gta-game=sa] .cover-orbit:after{border-color:#c6a57115}
+body[data-mode=gta][data-gta-game=sa] .library-foot .small-dot{background:#b5d88b}
+body[data-mode=gta][data-gta-game=sa] #gta-library .library-foot a{color:#c6cbb1}
+body[data-mode=gta][data-gta-game=sa] .cover-caption{color:#c3b490}

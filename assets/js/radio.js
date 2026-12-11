@@ -743,6 +743,7 @@
   }
   function renderMode() {
     const music = isMusic(), gta = isGTA(); document.body.dataset.mode = mode;
+    document.body.dataset.gtaGame = gta ? gtaGame : '';
     $('radio-library').hidden = music || gta; $('music-library').hidden = !music; $('gta-library').hidden = !gta;
     $('music-progress').hidden = !music; $('music-options').hidden = !music;
     document.querySelectorAll('[data-mode]').forEach(button => { if (button.tagName === 'BUTTON') button.setAttribute('aria-pressed', String(button.dataset.mode === mode)); });
@@ -754,6 +755,8 @@
     $('mode-note').textContent = music ? 'Un mix completo. Pausa, avanza y vuelve a tus momentos.' : gta ? 'Señal continua de gtaradio.net. Al volver, sintonizas lo que está sonando.' : 'Una señal en vivo, sin adelantar ni retroceder.';
     $('gta-game').value = gtaGame;
     $('gta-count').textContent = String(GTA_STATIONS.filter(s => s.game === gtaGame).length).padStart(2, '0');
+    $('gta-game-name').textContent = gameName(gtaGame).replace(/^GTA /, '');
+    $('gta-source').href = gtaCurrent?.website || 'https://gtaradio.net/en';
     renderSelection(); renderOptions(); renderVolume();
   }
   function changeMode(next) {
