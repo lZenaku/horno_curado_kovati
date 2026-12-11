@@ -1,21 +1,25 @@
 # KOVAX · Mi música
 
-La página radio.html comparte un único elemento de audio entre Radio y Mi música. El cambio de modo libera la conexión anterior; al volver a un mix se conserva su posición. La pausa de MP3 mantiene el audio cargado y su posición. Detener reinicia el mix y cancela el temporizador. Abrir o recargar nunca inicia reproducción sin una acción del usuario.
+## Google Drive
+
+Los cuatro mixes se reproducen con el visor público oficial de Drive incrustado en radio.html. Se usan las URL https://drive.google.com/file/d/FILE_ID/preview y los enlaces /view compartidos por el usuario. No se guardan enlaces firmados temporales, tokens ni contraseñas. No se copian archivos MP3 al repositorio ni se crea un proxy.
+
+Se comprobaron los cuatro visores en el navegador: Salsa romántica (24:32), Salsa de los 80 (1:13:05), Salsa romántica de los 80 y 90 (1:16:12) y Viejitas pero bonitas (1:51:48). Inicialmente, los enlaces de descarga respondieron 206 con audio/mpeg a solicitudes de fragmentos, pero la carga directa del navegador fue rechazada con 403. La implementación final utiliza únicamente el reproductor oficial, que sí reprodujo los cuatro archivos dentro de KOVAX.
+
+Drive controla reproducir, pausa, avance, volumen y la visualización de tiempo. La página padre no puede consultar ni manejar el audio de un iframe de otro origen. Por ello, los controles nativos de KOVAX de reproducción, volumen, progreso, aleatorio y repetición se ocultan para pistas de Drive. No se simulan estados de reproducción, duración ni sincronización. Anterior y siguiente recorren la colección en orden y cargan el visor del mix elegido; el siguiente mix se elige manualmente. El enlace «Ver en Google Drive» permanece disponible.
+
+Al cambiar de mix o modo, detener, salir de la página o finalizar el temporizador, KOVAX elimina el iframe y corta su audio. Solo hay un visor activo. Cargarlo requiere pulsar reproducir dentro del visor para escuchar; no se solicita reproducción automática. Tras detener, «Cargar reproductor de Drive» permite volver a abrirlo.
+
+El volumen y la posición dentro de Drive son responsabilidad de su reproductor. KOVAX no puede guardar ni restaurar esa posición o controlar el volumen del iframe. Los favoritos y la selección del mix se conservan porque se mantuvieron los cuatro ids anteriores. Las preferencias previas de Radio y GTA no cambian. Drive puede aplicar cuotas de tráfico o dejar de servir archivos si cambian los permisos; no se promete disponibilidad ilimitada.
 
 ## Catálogo
 
-Editar assets/js/music-catalog.js para añadir géneros y pistas. Cada género tiene id y name. Cada pista tiene id único, title, subtitle, genre (id existente), url HTTPS y artwork. No hace falta cambiar los controles para ampliar la colección. Los géneros vacíos aparecen como «Próximamente» y no se pueden seleccionar hasta que tengan pistas.
+Editar assets/js/music-catalog.js. Cada género tiene id y name. Las pistas tienen id único, title, subtitle, genre, order y artwork. Para Drive, añadir provider: "google-drive", source: "Google Drive", preview con la URL /preview y website con la URL pública /view; url coincide con preview. No usar enlaces de descarga temporales. Los géneros vacíos siguen marcados como Próximamente y se habilitan al añadir pistas.
 
-Colección inicial: Mix de salsas, con cuatro enlaces MP3 proporcionados por el usuario. Se usan directamente, sin copiar los archivos de audio al repositorio ni crear un proxy. Las URL pueden tener restricciones o cambiar; el reproductor presenta un error con opción de reintentar si dejan de estar disponibles. Para sustituir un enlace, editar solamente url en el catálogo e incrementar la versión del script en radio.html.
+Los cuatro ids de archivo, en orden, son 1KL3IPaRWqxqXgG1X1ogWTXa_bnFP_25l, 1Wm6RghAa6LmUJ-PGQItfhTNdNdkOqUAe, 1m8ZVH6J-nzKyMoBqWA2D_VsDwTdfMpH- y 1c6XqTctuS96ZH3Gs1KeiMMp2xB56Zi8g.
 
-Antes de integrar, los cuatro enlaces respondieron HTTP 206 a una solicitud Range bytes=0-4095, con content-type audio/mpeg, Accept-Ranges bytes e identificación ID3. Los tamaños observados fueron 35 334 313, 70 169 770, 73 166 119 y 107 343 612 bytes, respectivamente. La duración se obtiene de los metadatos reales del audio; no se muestra una duración inventada ni se descarga el archivo completo para calcularla.
+## Audio nativo y radios
 
-## Reproducción
+Las futuras pistas con una URL MP3 directa sin provider de Drive mantienen el reproductor nativo: pausa y posición, avance, aleatorio, repetición y Media Session. Las emisoras peruanas y GTA siguen usando un solo elemento audio y sus controles habituales. Cambiar a Drive libera primero esa conexión; salir de Drive elimina el visor antes de volver a la radio. Los temas y catálogos de radio y GTA se conservan.
 
-Anterior/siguiente y avance automático recorren el catálogo de música; los filtros solo cambian la lista visible, igual que en el modo radio. Aleatorio usa una bolsa de pistas para evitar repetir un mix antes de recorrer el resto. Repetición alterna entre no repetir, repetir lista y repetir mix. Sin repetición, el final del último mix detiene la reproducción. La barra de progreso usa la duración real y la posición del audio y se deshabilita mientras no hay metadatos disponibles.
-
-El almacenamiento local conserva las favoritas de radio existentes, las de música por separado, el volumen, la última selección, la posición del último mix, el modo, aleatorio y repetición. Media Session añade título, controles y posición cuando el navegador los permite. Los controles de avance de tiempo se activan solo en música. iOS conserva su control de volumen con los botones del dispositivo.
-
-El temporizador existente funciona en ambos modos. No hay servicio en segundo plano: si el sistema suspende la página, se comprueba la fecha límite al recuperar visibilidad. La ausencia de permisos de almacenamiento no impide escuchar.
-
-Las radios de GTA no forman parte de esta implementación.
+El temporizador de KOVAX funciona también con Drive porque detiene el visor eliminándolo. Si el sistema suspende la página, se comprueba la fecha límite al recuperar visibilidad, igual que con el audio nativo.
