@@ -401,222 +401,353 @@
       "website": "https://www.planeta.pe/radioenvivo/"
     }
   ];
+  const CATALOG = window.KOVAX_MUSIC_CATALOG || { genres: [], tracks: [] };
+  const TRACKS = CATALOG.tracks;
   const $ = id => document.getElementById(id);
   const ui = {
     list: $('station-list'), search: $('station-search'), empty: $('empty-list'), player: $('reproductor'),
-    title: $('station-title'), location: $('station-location'), frequency: $('station-frequency'),
-    description: $('station-description'), tags: $('station-tags'), cover: $('station-cover'),
-    caption: $('cover-caption'), counter: $('player-counter'), favorite: $('favorite-current'),
-    play: $('play-button'), playIcon: $('play-icon'), playText: $('play-text'), stop: $('stop-button'),
-    status: $('playback-status'), format: $('audio-format'), official: $('official-link'),
-    mute: $('mute-button'), volumeIcon: $('volume-icon'), volume: $('volume-slider'), volumeValue: $('volume-value'),
-    error: $('stream-error'), errorText: $('stream-error-text'), timer: $('sleep-timer'), countdown: $('sleep-countdown')
+    title: $('station-title'), location: $('station-location'), frequency: $('station-frequency'), description: $('station-description'),
+    tags: $('station-tags'), cover: $('station-cover'), caption: $('cover-caption'), counter: $('player-counter'), favorite: $('favorite-current'),
+    play: $('play-button'), playIcon: $('play-icon'), playText: $('play-text'), stop: $('stop-button'), status: $('playback-status'),
+    format: $('audio-format'), official: $('official-link'), mute: $('mute-button'), volumeIcon: $('volume-icon'),
+    volume: $('volume-slider'), volumeValue: $('volume-value'), error: $('stream-error'), errorText: $('stream-error-text'),
+    timer: $('sleep-timer'), countdown: $('sleep-countdown'), musicList: $('music-list'), musicSearch: $('music-search'),
+    seek: $('music-seek'), elapsed: $('music-elapsed'), duration: $('music-duration')
   };
   const storageKey = 'kovax-radio-v1';
   let stored = {};
-  try { stored = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch { /* Private browsing may disable storage. */ }
-  let favorites = new Set(Array.isArray(stored.favorites) ? stored.favorites.filter(id => STATIONS.some(s => s.id === id)) : []);
-  let volume = typeof stored.volume === 'number' && Number.isFinite(stored.volume) ? Math.min(100, Math.max(0, stored.volume)) : 70;
+  try { stored = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch { /* Storage is optional. */ }
+  const knownIds = (saved, items) => new Set(Array.isArray(saved) ? saved.filter(id => items.some(item => item.id === id)) : []);
+  const favorites = knownIds(stored.favorites, STATIONS);
+  const musicFavorites = knownIds(stored.musicFavorites, TRACKS);
+  let volume = Number.isFinite(stored.volume) ? Math.min(100, Math.max(0, stored.volume)) : 70;
   let current = STATIONS.find(s => s.id === stored.station) || STATIONS[0];
-  let muted = false;
-  let filter = 'all';
-  let region = '';
-  let state = 'idle';
-  let audio = $('radio-audio');
-  let request = 0;
-  let loadTimeout;
-  let sleepDeadline = 0;
-  let sleepTimeout;
+  let track = TRACKS.find(t => t.id === stored.musicTrack) || TRACKS[0];
+  let mode = stored.mode === 'music' && track ? 'music' : 'radio';
+  let muted = false, filter = 'all', region = '', musicFilter = 'all', genre = '';
+  let state = 'idle', audio = $('radio-audio'), request = 0, playIntent = false;
+  let loadTimeout, sleepTimeout, sleepDeadline = 0;
+  let shuffle = stored.shuffle === true;
+  let repeat = ['off', 'all', 'one'].includes(stored.repeat) ? stored.repeat : 'off';
+  let shuffleBag = [], history = [];
+  const positions = new Map();
+  const durations = new Map();
+  if (track && Number.isFinite(stored.musicPosition) && stored.musicPosition >= 0 && stored.musicPosition < 86400) positions.set(track.id, stored.musicPosition);
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-
+  const isMusic = () => mode === 'music';
+  const item = () => isMusic() ? track : current;
+  const itemName = () => isMusic() ? track?.title || 'Mi música' : current.name;
+  const genreName = id => CATALOG.genres.find(g => g.id === id)?.name || 'Mi música';
+  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function savePreferences() {
-    try { localStorage.setItem(storageKey, JSON.stringify({ favorites: [...favorites], station: current.id, volume })); } catch { /* Playback also works without storage. */ }
+    try { localStorage.setItem(storageKey, JSON.stringify({ favorites: [...favorites], station: current.id, volume, mode,
+      musicTrack: track?.id, musicPosition: positions.get(track?.id) || 0, musicFavorites: [...musicFavorites], shuffle, repeat })); } catch { /* Playback does not depend on storage. */ }
   }
   function icon(name) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.classList.add('icon'); svg.setAttribute('aria-hidden', 'true');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', '#i-' + name); svg.append(use); return svg;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.classList.add('icon'); svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#i-' + name); svg.append(use); return svg;
   }
-  function normalize(text) { return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function restoreListFocus(root, active) {
+    const key = ['station', 'favorite', 'track', 'musicFavorite'].find(key => active?.dataset?.[key]);
+    if (!key) return;
+    [...root.querySelectorAll('button')].find(button => button.dataset[key] === active.dataset[key])?.focus({ preventScroll: true });
+  }
   function renderList() {
-    const focused = document.activeElement;
-    const focusId = focused?.dataset?.station || focused?.dataset?.favorite;
-    const focusType = focused?.dataset?.favorite ? 'favorite' : 'station';
-    const query = normalize(ui.search.value.trim());
+    const active = document.activeElement, query = normalize(ui.search.value.trim());
     const stations = STATIONS.filter(s => (filter !== 'favorites' || favorites.has(s.id)) && (!region || s.region === region) && normalize([s.name, s.location, s.city, s.region, s.country, s.frequency, ...s.tags].join(' ')).includes(query));
     $('station-results').textContent = stations.length === STATIONS.length ? `${STATIONS.length} emisoras para escuchar` : `${stations.length} de ${STATIONS.length} emisoras`;
-    const nodes = stations.map(s => {
+    ui.list.replaceChildren(...stations.map(s => {
       const row = document.createElement('div'); row.className = 'station-row' + (current.id === s.id ? ' selected' : '');
       const choose = document.createElement('button'); choose.type = 'button'; choose.className = 'station-choice'; choose.dataset.station = s.id;
       choose.setAttribute('aria-label', 'Escuchar ' + s.name); choose.setAttribute('aria-pressed', String(current.id === s.id));
       const img = document.createElement('img'); img.src = s.image; img.alt = ''; img.width = 46; img.height = 46; img.className = 'station-art'; img.dataset.logo = s.id; img.style.setProperty('--art-bg', s.background);
       const label = document.createElement('span'); label.className = 'station-label';
       const name = document.createElement('strong'); name.textContent = s.name;
-      const detail = document.createElement('small'); detail.textContent = s.frequency + (s.band ? ' ' + s.band : '') + ' · ' + s.city;
+      const detail = document.createElement('small'); detail.textContent = `${s.frequency}${s.band ? ' ' + s.band : ''} · ${s.city}`;
       label.append(name, detail); choose.append(img, label);
       const favorite = document.createElement('button'); favorite.type = 'button'; favorite.className = 'station-favorite'; favorite.dataset.favorite = s.id;
-      favorite.setAttribute('aria-label', (favorites.has(s.id) ? 'Quitar ' : 'Guardar ') + s.name + (favorites.has(s.id) ? ' de favoritas' : ' en favoritas'));
-      favorite.setAttribute('aria-pressed', String(favorites.has(s.id))); favorite.append(icon('heart'));
-      row.append(choose, favorite); return row;
-    });
-    ui.list.replaceChildren(...nodes); ui.empty.hidden = stations.length > 0;
+      favorite.setAttribute('aria-label', `${favorites.has(s.id) ? 'Quitar' : 'Guardar'} ${s.name} ${favorites.has(s.id) ? 'de' : 'en'} favoritas`);
+      favorite.setAttribute('aria-pressed', String(favorites.has(s.id))); favorite.append(icon('heart')); row.append(choose, favorite); return row;
+    }));
+    ui.empty.hidden = stations.length > 0;
     ui.empty.textContent = query || region ? 'No hay emisoras con estos filtros. Prueba otra búsqueda o región.' : 'Tu lista empieza con un corazón. Guarda tus emisoras favoritas.';
-    if (focusId) ui.list.querySelector(`[data-${focusType}="${focusId}"]`)?.focus({ preventScroll: true });
+    restoreListFocus(ui.list, active);
+  }
+  function renderMusicList() {
+    const active = document.activeElement, query = normalize(ui.musicSearch.value.trim());
+    const visible = TRACKS.filter(t => (musicFilter !== 'favorites' || musicFavorites.has(t.id)) && (!genre || t.genre === genre) && normalize([t.title, t.subtitle, genreName(t.genre)].join(' ')).includes(query));
+    $('music-results').textContent = visible.length === TRACKS.length ? `${TRACKS.length} mixes para escuchar` : `${visible.length} de ${TRACKS.length} mixes`;
+    ui.musicList.replaceChildren(...visible.map(t => {
+      const row = document.createElement('div'); row.className = 'station-row' + (track?.id === t.id ? ' selected' : '');
+      const choose = document.createElement('button'); choose.type = 'button'; choose.className = 'station-choice'; choose.dataset.track = t.id;
+      choose.setAttribute('aria-label', 'Escuchar mix: ' + t.title); choose.setAttribute('aria-pressed', String(track?.id === t.id));
+      const number = document.createElement('span'); number.className = 'track-number'; number.textContent = String(TRACKS.indexOf(t) + 1).padStart(2, '0');
+      const label = document.createElement('span'); label.className = 'station-label';
+      const title = document.createElement('strong'); title.textContent = t.title;
+      const subtitle = document.createElement('small'); subtitle.textContent = t.subtitle;
+      label.append(title, subtitle); choose.append(number, label);
+      const favorite = document.createElement('button'); favorite.type = 'button'; favorite.className = 'station-favorite'; favorite.dataset.musicFavorite = t.id;
+      favorite.setAttribute('aria-label', `${musicFavorites.has(t.id) ? 'Quitar' : 'Guardar'} mix ${t.title} ${musicFavorites.has(t.id) ? 'de' : 'en'} favoritos`);
+      favorite.setAttribute('aria-pressed', String(musicFavorites.has(t.id))); favorite.append(icon('heart')); row.append(choose, favorite); return row;
+    }));
+    $('empty-music').hidden = visible.length > 0;
+    $('empty-music').textContent = query || genre ? 'No hay mixes con estos filtros. Prueba otra búsqueda.' : 'Guarda tus mixes con el corazón para encontrarlos aquí.';
+    restoreListFocus(ui.musicList, active);
   }
   function renderFavorite() {
-    const selected = favorites.has(current.id);
+    const selected = isMusic() ? musicFavorites.has(track?.id) : favorites.has(current.id);
     ui.favorite.setAttribute('aria-pressed', String(selected));
-    ui.favorite.querySelector('span').textContent = selected ? 'Guardada en favoritas' : 'Guardar en favoritas';
+    ui.favorite.querySelector('span').textContent = selected ? 'Guardado en favoritos' : 'Guardar en favoritos';
   }
-  function renderStation() {
+  function renderSelection() {
+    const music = isMusic(), selected = item(); if (!selected) return;
+    ui.player.dataset.content = mode;
     ui.title.replaceChildren();
-    current.title.forEach((part, i) => { if (i) ui.title.append(document.createTextNode(' '), document.createElement('br')); ui.title.append(document.createTextNode(part)); });
-    ui.location.textContent = current.location.toUpperCase();
-    ui.frequency.textContent = current.frequency + ' ';
-    const band = document.createElement('span'); band.textContent = current.band; ui.frequency.append(band);
-    ui.description.textContent = current.description;
-    ui.tags.replaceChildren(...current.tags.map(tag => { const span = document.createElement('span'); span.textContent = tag; return span; }));
-    ui.cover.src = current.image; ui.cover.alt = 'Logo de ' + current.name; ui.cover.dataset.logo = current.id;
-    ui.cover.style.setProperty('--cover-bg', current.background);
-    ui.caption.textContent = current.caption; ui.format.textContent = current.format + ' · LIVE';
-    ui.counter.textContent = String(STATIONS.indexOf(current) + 1).padStart(2, '0') + ' / ' + String(STATIONS.length).padStart(2, '0');
-    ui.official.href = current.website;
-    ui.official.setAttribute('aria-label', 'Abrir web oficial de ' + current.name + ' en otra pestaña');
-    renderFavorite(); renderList();
+    const headings = music ? [track.title] : current.title;
+    headings.forEach((part, i) => { if (i) ui.title.append(document.createTextNode(' '), document.createElement('br')); ui.title.append(document.createTextNode(part)); });
+    ui.location.textContent = music ? genreName(track.genre).toUpperCase() + ' · TU COLECCIÓN' : current.location.toUpperCase();
+    ui.frequency.replaceChildren(document.createTextNode(music ? genreName(track.genre) : current.frequency + ' '));
+    if (!music) { const band = document.createElement('span'); band.textContent = current.band; ui.frequency.append(band); }
+    ui.description.textContent = music ? track.subtitle : current.description;
+    ui.tags.replaceChildren(...(music ? ['MP3', 'Mix completo'] : current.tags).map(text => { const span = document.createElement('span'); span.textContent = text; return span; }));
+    ui.cover.src = music ? track.artwork : current.image; ui.cover.alt = music ? 'KOVAX Radios · Mi música' : 'Logo de ' + current.name;
+    ui.cover.dataset.logo = music ? 'music' : current.id; ui.cover.style.setProperty('--cover-bg', music ? '#101214' : current.background);
+    ui.caption.textContent = music ? 'TU COLECCIÓN. A TU RITMO.' : current.caption;
+    ui.format.textContent = music ? 'MP3 · ARCHIVO' : current.format + ' · LIVE';
+    $('player-kind').textContent = music ? 'MI MÚSICA' : 'RADIO EN DIRECTO';
+    const list = music ? TRACKS : STATIONS;
+    ui.counter.textContent = `${String(list.indexOf(selected) + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+    ui.official.href = music ? track.url : current.website;
+    $('source-link-text').textContent = music ? 'Abrir MP3' : 'Web de la emisora';
+    ui.official.setAttribute('aria-label', music ? 'Abrir archivo MP3 en otra pestaña' : 'Abrir web oficial de ' + current.name + ' en otra pestaña');
+    $('previous-station').setAttribute('aria-label', music ? 'Mix anterior' : 'Emisora anterior');
+    $('next-station').setAttribute('aria-label', music ? 'Mix siguiente' : 'Emisora siguiente');
+    $('previous-station').title = music ? 'Mix anterior' : 'Emisora anterior'; $('next-station').title = music ? 'Mix siguiente' : 'Emisora siguiente';
+    ui.stop.setAttribute('aria-label', music ? 'Detener música' : 'Detener transmisión');
+    renderFavorite(); renderList(); renderMusicList(); updateProgress();
   }
   function setState(next, message) {
     state = next; ui.player.dataset.state = next;
-    const playing = next === 'playing'; const loading = next === 'loading';
+    const playing = next === 'playing', loading = next === 'loading';
     ui.playIcon.setAttribute('href', playing ? '#i-pause' : loading ? '#i-stop' : '#i-play');
     ui.playText.textContent = playing ? 'Pausar' : loading ? 'Cancelar' : 'Reproducir';
-    ui.play.setAttribute('aria-label', playing ? 'Pausar ' + current.name : loading ? 'Cancelar conexión' : 'Reproducir ' + current.name);
+    ui.play.setAttribute('aria-label', playing ? 'Pausar ' + itemName() : loading ? 'Cancelar conexión' : 'Reproducir ' + itemName());
     ui.stop.disabled = !['playing', 'loading', 'paused'].includes(next);
-    ui.status.textContent = message;
-    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : next === 'paused' ? 'paused' : 'none';
+    if (message) ui.status.textContent = message;
+    if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = playing ? 'playing' : next === 'paused' ? 'paused' : 'none'; } catch { /* Optional integration. */ } }
   }
-  function releaseAudio() {
-    request++; clearTimeout(loadTimeout);
-    audio.pause(); audio.removeAttribute('src'); audio.load();
+  function rememberPosition() {
+    if (audio.dataset.trackId && audio.readyState >= 1 && Number.isFinite(audio.currentTime) && !audio.ended) positions.set(audio.dataset.trackId, audio.currentTime);
   }
-  function clearSleep() {
-    sleepDeadline = 0; clearTimeout(sleepTimeout); ui.timer.value = '0'; ui.countdown.textContent = '';
+  function releaseAudio(remember = true) {
+    if (remember) rememberPosition();
+    request++; playIntent = false; clearTimeout(loadTimeout);
+    audio.pause(); audio.removeAttribute('src'); delete audio.dataset.trackId; audio.load();
   }
-  function stop(message = 'Transmisión detenida. Tú decides cuándo volver.') {
-    releaseAudio(); clearSleep(); ui.error.hidden = true; setState('idle', message);
+  function clearSleep() { sleepDeadline = 0; clearTimeout(sleepTimeout); ui.timer.value = '0'; ui.countdown.textContent = ''; }
+  function stop(message) {
+    releaseAudio(false); if (isMusic() && track) positions.set(track.id, 0);
+    clearSleep(); ui.error.hidden = true; setState('idle', message || (isMusic() ? 'Mix detenido. Puedes empezar de nuevo.' : 'Transmisión detenida. Tú decides cuándo volver.'));
+    updateProgress(); savePreferences();
   }
   function pause() {
-    releaseAudio(); ui.error.hidden = true;
-    setState('paused', 'En pausa. Al volver, escucharás la señal en directo.');
+    if (isMusic()) { playIntent = false; clearTimeout(loadTimeout); audio.pause(); rememberPosition(); }
+    else releaseAudio();
+    ui.error.hidden = true; setState('paused', isMusic() ? 'En pausa. Continúa donde lo dejaste.' : 'En pausa. Al volver, escucharás la señal en directo.'); savePreferences();
   }
   function fail(message) {
     releaseAudio(); ui.errorText.textContent = message; ui.error.hidden = false;
-    setState('error', 'No se pudo conectar con la emisora.');
+    setState('error', isMusic() ? 'No se pudo cargar el MP3.' : 'No se pudo conectar con la emisora.'); updateProgress();
   }
   function armTimeout(token) {
     clearTimeout(loadTimeout);
-    loadTimeout = setTimeout(() => {
-      if (token === request) fail('La emisora está tardando en responder. Revisa tu conexión o vuelve a intentarlo.');
-    }, 20000);
+    loadTimeout = setTimeout(() => { if (token === request && playIntent) fail(isMusic() ? 'El MP3 está tardando en responder. Revisa tu conexión o vuelve a intentarlo.' : 'La emisora está tardando en responder. Revisa tu conexión o vuelve a intentarlo.'); }, 25000);
+  }
+  function formatTime(value) {
+    if (!Number.isFinite(value) || value < 0) return '--:--';
+    const seconds = Math.floor(value), hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds / 60) % 60;
+    return (hours ? hours + ':' + String(minutes).padStart(2, '0') : String(minutes)) + ':' + String(seconds % 60).padStart(2, '0');
+  }
+  function positionState() {
+    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+    try {
+      if (isMusic() && Number.isFinite(audio.duration) && audio.duration > 0 && audio.getAttribute('src')) navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate, position: Math.min(audio.currentTime, audio.duration) });
+      else navigator.mediaSession.setPositionState();
+    } catch { /* Some browsers expose only part of Media Session. */ }
+  }
+  function updateProgress() {
+    if (!isMusic() || !track) return;
+    const loaded = audio.dataset.trackId === track.id && audio.getAttribute('src');
+    const duration = loaded && Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : durations.get(track.id);
+    if (loaded && Number.isFinite(audio.duration) && audio.duration > 0) durations.set(track.id, audio.duration);
+    const position = loaded ? audio.currentTime : positions.get(track.id) || 0;
+    ui.seek.disabled = !(loaded && Number.isFinite(duration) && duration > 0 && audio.readyState >= 1);
+    ui.seek.max = String(duration || 1); ui.seek.value = String(Math.min(position, duration || position));
+    ui.seek.style.setProperty('--progress', (duration ? Math.min(100, position / duration * 100) : 0) + '%');
+    ui.elapsed.textContent = formatTime(position); ui.duration.textContent = formatTime(duration);
+    ui.seek.setAttribute('aria-valuetext', `${formatTime(position)} de ${formatTime(duration)}`); positionState();
+  }
+  function seekTo(seconds) {
+    if (!isMusic() || !Number.isFinite(audio.duration) || audio.duration <= 0 || !audio.getAttribute('src')) return;
+    try { audio.currentTime = Math.max(0, Math.min(seconds, audio.duration)); rememberPosition(); updateProgress(); } catch { /* An unavailable range leaves playback untouched. */ }
   }
   function mediaMetadata() {
-    if (!('mediaSession' in navigator) || !('MediaMetadata' in window)) return;
+    if (!('mediaSession' in navigator)) return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: current.name + ' · En directo', artist: current.frequency + ' ' + current.band + ' · ' + current.location, album: 'KOVAX Radio', artwork: [{ src: new URL(current.image, document.baseURI).href, type: current.image.endsWith('.svg') ? 'image/svg+xml' : 'image/png' }] });
-    } catch { /* Unsupported artwork must not prevent playback. */ }
+      const music = isMusic(), src = music ? track.artwork : current.image;
+      if ('MediaMetadata' in window) navigator.mediaSession.metadata = new MediaMetadata({ title: music ? track.title : current.name + ' · En directo', artist: music ? track.subtitle : current.frequency + ' ' + current.band + ' · ' + current.location, album: music ? 'KOVAX · Mi música' : 'KOVAX Radio', artwork: [{ src: new URL(src, document.baseURI).href, type: src.endsWith('.svg') ? 'image/svg+xml' : 'image/png' }] });
+      for (const [action, handler] of Object.entries({ seekto: data => seekTo(data.seekTime), seekbackward: data => seekTo(audio.currentTime - (data.seekOffset || 10)), seekforward: data => seekTo(audio.currentTime + (data.seekOffset || 10)) })) {
+        try { navigator.mediaSession.setActionHandler(action, music ? handler : null); } catch { /* Unsupported action. */ }
+      }
+      positionState();
+    } catch { /* Artwork support cannot block audio. */ }
+  }
+  function requestPlay(a, token) {
+    playIntent = true; ui.error.hidden = true;
+    setState('loading', isMusic() ? 'Cargando tu mix…' : 'Conectando con ' + current.name + '…'); armTimeout(token); mediaMetadata();
+    a.play().catch(error => {
+      if (token !== request || audio !== a || !playIntent) return;
+      fail(error.name === 'NotAllowedError' ? 'El navegador necesita que pulses reproducir para iniciar el audio.' : isMusic() ? 'No pudimos abrir este MP3. Reintenta o abre el archivo; el enlace de MediaFire podría haber cambiado.' : 'No pudimos reproducir esta señal. Revisa tu conexión y vuelve a intentar.');
+    });
   }
   function play() {
-    releaseAudio(); ui.error.hidden = true;
+    if (!item()) return;
     if (!navigator.onLine) { fail('Estás sin conexión. Conéctate a Internet y vuelve a intentar.'); return; }
+    if (isMusic() && audio.dataset.trackId === track.id && audio.getAttribute('src') && !audio.error && !audio.ended) { requestPlay(audio, request); return; }
+    releaseAudio(); ui.error.hidden = true;
     const replacement = document.createElement('audio'); replacement.id = 'radio-audio'; replacement.preload = 'none'; replacement.setAttribute('playsinline', '');
     audio.replaceWith(replacement); audio = replacement;
-    const a = audio; const token = request;
+    const a = audio, token = request, music = isMusic(), selectedTrack = track;
+    if (music) a.dataset.trackId = track.id;
     try { a.volume = volume / 100; } catch { /* iOS uses hardware volume. */ }
     a.muted = muted || volume === 0;
     const active = () => token === request && audio === a;
-    a.addEventListener('playing', () => { if (!active()) return; clearTimeout(loadTimeout); setState('playing', 'Escuchando en directo.'); });
-    a.addEventListener('waiting', () => { if (!active()) return; setState('loading', 'Recuperando la señal…'); armTimeout(token); });
-    a.addEventListener('error', () => { if (!active()) return; fail('La señal no está disponible en este momento. Prueba de nuevo o abre la web de la emisora.'); });
-    a.addEventListener('ended', () => { if (active()) fail('La transmisión terminó. Pulsa volver a intentar para conectar otra vez.'); });
-    a.addEventListener('pause', () => { if (active() && state === 'playing') { clearTimeout(loadTimeout); setState('paused', 'Reproducción pausada.'); } });
-    setState('loading', 'Conectando con ' + current.name + '…'); mediaMetadata(); armTimeout(token);
-    a.src = current.stream;
-    a.play().catch(error => {
-      if (!active()) return;
-      fail(error.name === 'NotAllowedError' ? 'El navegador necesita que pulses reproducir para iniciar el audio.' : 'No pudimos reproducir esta señal. Revisa tu conexión y vuelve a intentar.');
+    a.addEventListener('loadedmetadata', () => {
+      if (!active() || !music) return;
+      const saved = positions.get(selectedTrack.id) || 0;
+      if (saved > 0 && Number.isFinite(a.duration) && saved < a.duration - 1) { try { a.currentTime = saved; } catch { /* Resume is best effort. */ } }
+      else if (saved) positions.set(selectedTrack.id, 0);
+      updateProgress();
     });
+    a.addEventListener('durationchange', () => { if (active() && music) updateProgress(); });
+    a.addEventListener('timeupdate', () => { if (active() && music) updateProgress(); });
+    a.addEventListener('playing', () => { if (!active() || !playIntent) return; clearTimeout(loadTimeout); setState('playing', music ? 'Tu mix está sonando.' : 'Escuchando en directo.'); updateProgress(); });
+    a.addEventListener('waiting', () => { if (!active() || !playIntent) return; setState('loading', music ? 'Cargando audio…' : 'Recuperando la señal…'); armTimeout(token); });
+    a.addEventListener('error', () => { if (!active()) return; fail(music ? 'Este MP3 no está disponible. Prueba de nuevo; si continúa, habrá que actualizar su enlace de MediaFire.' : 'La señal no está disponible en este momento. Prueba de nuevo o abre la web de la emisora.'); });
+    a.addEventListener('ended', () => { if (!active()) return; if (music) handleMusicEnded(); else fail('La transmisión terminó. Pulsa volver a intentar para conectar otra vez.'); });
+    a.addEventListener('pause', () => { if (active() && playIntent && !a.ended) { playIntent = false; clearTimeout(loadTimeout); rememberPosition(); setState('paused', 'Reproducción pausada.'); } });
+    a.src = music ? track.url : current.stream; requestPlay(a, token);
   }
-  function togglePlayback() { if (state === 'playing') pause(); else if (state === 'loading') stop(); else play(); }
+  function togglePlayback() {
+    if (state === 'playing') pause();
+    else if (state === 'loading') { releaseAudio(); ui.error.hidden = true; setState('paused', 'Carga cancelada. Pulsa reproducir para continuar.'); updateProgress(); savePreferences(); }
+    else play();
+  }
+  function revealPlayer(reveal) { if (reveal && window.matchMedia('(max-width: 760px)').matches) ui.player.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
   function selectStation(id, reveal = false) {
-    const station = STATIONS.find(s => s.id === id); if (!station) return;
-    current = station; renderStation(); savePreferences(); play();
-    if (reveal && window.matchMedia('(max-width: 760px)').matches) ui.player.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const selected = STATIONS.find(s => s.id === id); if (!selected) return;
+    releaseAudio(); current = selected; renderSelection(); savePreferences(); play(); revealPlayer(reveal);
   }
-  function stepStation(direction) { selectStation(STATIONS[(STATIONS.indexOf(current) + direction + STATIONS.length) % STATIONS.length].id); }
-  function toggleFavorite(id) {
-    if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
-    savePreferences(); renderFavorite(); renderList();
+  function shuffledOthers() {
+    const ids = TRACKS.filter(t => t.id !== track?.id).map(t => t.id);
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    return ids;
+  }
+  function selectTrack(id, reveal = false, navigation = false) {
+    const selected = TRACKS.find(t => t.id === id); if (!selected) return;
+    releaseAudio(); track = selected;
+    if (!navigation) { shuffleBag = shuffledOthers(); history = []; }
+    renderSelection(); savePreferences(); play(); revealPlayer(reveal);
+  }
+  function nextTrack(automatic = false) {
+    if (!track || !TRACKS.length) return;
+    let selected;
+    if (automatic && repeat === 'one') selected = track.id;
+    else if (shuffle) {
+      if (!shuffleBag.length) { if (automatic && repeat === 'off') { stop('Lista terminada. Puedes volver a escucharla.'); return; } shuffleBag = shuffledOthers(); }
+      selected = shuffleBag.shift() || (repeat === 'all' ? track.id : undefined);
+    } else {
+      const index = TRACKS.indexOf(track) + 1;
+      if (automatic && index === TRACKS.length && repeat === 'off') { stop('Lista terminada. Puedes volver a escucharla.'); return; }
+      selected = TRACKS[index % TRACKS.length].id;
+    }
+    if (!selected) { stop('Lista terminada. Puedes volver a escucharla.'); return; }
+    history.push(track.id); selectTrack(selected, false, true);
+  }
+  function previousTrack() {
+    if (shuffle) { const id = history.pop(); if (id) { if (!shuffleBag.includes(track.id)) shuffleBag.unshift(track.id); selectTrack(id, false, true); return; } }
+    selectTrack(TRACKS[(TRACKS.indexOf(track) - 1 + TRACKS.length) % TRACKS.length].id, false, true);
+  }
+  function handleMusicEnded() { positions.set(track.id, 0); nextTrack(true); }
+  function stepSelection(direction) { if (isMusic()) { if (direction < 0) previousTrack(); else nextTrack(); } else selectStation(STATIONS[(STATIONS.indexOf(current) + direction + STATIONS.length) % STATIONS.length].id); }
+  function toggleFavorite(id, music = false) {
+    const collection = music ? musicFavorites : favorites; if (collection.has(id)) collection.delete(id); else collection.add(id);
+    savePreferences(); renderFavorite(); renderList(); renderMusicList();
+  }
+  function renderOptions() {
+    $('shuffle-button').setAttribute('aria-pressed', String(shuffle));
+    const text = { off: 'No repetir', all: 'Repetir lista', one: 'Repetir mix' }[repeat];
+    $('repeat-text').textContent = text; $('repeat-button').setAttribute('aria-label', text); $('repeat-button').classList.toggle('active', repeat !== 'off');
+  }
+  function renderMode() {
+    const music = isMusic(); document.body.dataset.mode = mode;
+    $('radio-library').hidden = music; $('music-library').hidden = !music;
+    $('music-progress').hidden = !music; $('music-options').hidden = !music;
+    document.querySelectorAll('[data-mode]').forEach(button => { if (button.tagName === 'BUTTON') button.setAttribute('aria-pressed', String(button.dataset.mode === mode)); });
+    $('brand-mode').textContent = music ? 'MÚSICA' : 'RADIO';
+    $('welcome-eyebrow').textContent = music ? 'TU COLECCIÓN, TU MOMENTO' : 'PONLE SONIDO A TU DÍA';
+    $('welcome-title').replaceChildren(document.createTextNode(music ? 'Escucha a tu ' : 'Encuentra tu '));
+    const emphasis = document.createElement('em'); emphasis.textContent = music ? 'ritmo.' : 'frecuencia.'; $('welcome-title').append(emphasis);
+    $('welcome-description').textContent = music ? 'Cuatro mixes de salsa para quedarte un rato.' : 'Música, noticias y compañía. Tú eliges qué suena.';
+    $('mode-note').textContent = music ? 'Un mix completo. Pausa, avanza y vuelve a tus momentos.' : 'Una señal en vivo, sin adelantar ni retroceder.';
+    renderSelection(); renderOptions();
+  }
+  function changeMode(next) {
+    if (next === mode || !['radio', 'music'].includes(next) || (next === 'music' && !TRACKS.length)) return;
+    releaseAudio(); mode = next; ui.error.hidden = true; renderMode();
+    setState('idle', isMusic() ? 'Elige un mix y dale play.' : 'Elige una emisora y dale play.'); mediaMetadata(); savePreferences();
   }
   function renderVolume() {
     const silent = muted || volume === 0;
     ui.volume.value = String(volume); ui.volumeValue.textContent = silent ? '0%' : isIOS ? 'iOS' : Math.round(volume) + '%';
     ui.volume.style.background = `linear-gradient(to right, var(--accent) 0% ${silent ? 0 : volume}%, #454a4c ${silent ? 0 : volume}% 100%)`;
-    ui.volumeIcon.setAttribute('href', silent ? '#i-mute' : '#i-volume'); ui.mute.setAttribute('aria-pressed', String(silent));
-    ui.mute.setAttribute('aria-label', silent ? 'Activar sonido' : 'Silenciar');
-    try { audio.volume = volume / 100; } catch { /* iOS uses hardware volume. */ }
-    audio.muted = silent;
+    ui.volumeIcon.setAttribute('href', silent ? '#i-mute' : '#i-volume'); ui.mute.setAttribute('aria-pressed', String(silent)); ui.mute.setAttribute('aria-label', silent ? 'Activar sonido' : 'Silenciar');
+    try { audio.volume = volume / 100; } catch { /* iOS uses hardware volume. */ } audio.muted = silent;
   }
   function checkSleep() {
-    if (!sleepDeadline) return;
-    const remaining = Math.ceil((sleepDeadline - Date.now()) / 1000);
+    if (!sleepDeadline) return; const remaining = Math.ceil((sleepDeadline - Date.now()) / 1000);
     if (remaining <= 0) { stop('Temporizador finalizado. Que tengas un buen descanso.'); return; }
     ui.countdown.textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
   }
-  function updateClock() {
-    $('local-clock').textContent = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
-    $('local-clock').dateTime = new Date().toISOString();
-  }
-  ui.list.addEventListener('click', event => {
-    const favorite = event.target.closest('[data-favorite]');
-    const station = event.target.closest('[data-station]');
-    if (favorite) toggleFavorite(favorite.dataset.favorite); else if (station) selectStation(station.dataset.station, true);
-  });
-  ui.search.addEventListener('input', renderList);
+  function updateClock() { const now = new Date(); $('local-clock').textContent = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hour12: false }).format(now); $('local-clock').dateTime = now.toISOString(); }
+  ui.list.addEventListener('click', event => { const favorite = event.target.closest('[data-favorite]'), selected = event.target.closest('[data-station]'); if (favorite) toggleFavorite(favorite.dataset.favorite); else if (selected) selectStation(selected.dataset.station, true); });
+  ui.musicList.addEventListener('click', event => { const favorite = event.target.closest('[data-music-favorite]'), selected = event.target.closest('[data-track]'); if (favorite) toggleFavorite(favorite.dataset.musicFavorite, true); else if (selected) selectTrack(selected.dataset.track, true); });
+  ui.search.addEventListener('input', renderList); ui.musicSearch.addEventListener('input', renderMusicList);
   $('station-region').addEventListener('change', event => { region = event.target.value; renderList(); });
-  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
-    filter = button.dataset.filter;
-    document.querySelectorAll('[data-filter]').forEach(b => { const active = b === button; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
-    renderList();
-  }));
-  ui.favorite.addEventListener('click', () => toggleFavorite(current.id));
-  ui.play.addEventListener('click', togglePlayback); ui.stop.addEventListener('click', () => stop());
-  $('retry-button').addEventListener('click', play);
-  $('previous-station').addEventListener('click', () => stepStation(-1)); $('next-station').addEventListener('click', () => stepStation(1));
+  $('music-genre').addEventListener('change', event => { genre = event.target.value; renderMusicList(); });
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter; document.querySelectorAll('[data-filter]').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); }); renderList(); }));
+  document.querySelectorAll('[data-music-filter]').forEach(button => button.addEventListener('click', () => { musicFilter = button.dataset.musicFilter; document.querySelectorAll('[data-music-filter]').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); }); renderMusicList(); }));
+  document.querySelectorAll('button[data-mode]').forEach(button => button.addEventListener('click', () => changeMode(button.dataset.mode)));
+  ui.favorite.addEventListener('click', () => toggleFavorite(item().id, isMusic()));
+  ui.play.addEventListener('click', togglePlayback); ui.stop.addEventListener('click', () => stop()); $('retry-button').addEventListener('click', play);
+  $('previous-station').addEventListener('click', () => stepSelection(-1)); $('next-station').addEventListener('click', () => stepSelection(1));
+  ui.seek.addEventListener('input', () => seekTo(Number(ui.seek.value)));
+  $('shuffle-button').addEventListener('click', () => { shuffle = !shuffle; shuffleBag = shuffledOthers(); history = []; renderOptions(); savePreferences(); });
+  $('repeat-button').addEventListener('click', () => { repeat = { off: 'all', all: 'one', one: 'off' }[repeat]; renderOptions(); savePreferences(); });
   ui.volume.addEventListener('input', () => { volume = Number(ui.volume.value); muted = false; renderVolume(); savePreferences(); });
   ui.mute.addEventListener('click', () => { if (volume === 0) { volume = 70; muted = false; } else muted = !muted; renderVolume(); });
-  ui.timer.addEventListener('change', () => {
-    clearTimeout(sleepTimeout);
-    const minutes = Number(ui.timer.value);
-    sleepDeadline = minutes ? Date.now() + minutes * 60000 : 0;
-    if (minutes) sleepTimeout = setTimeout(checkSleep, minutes * 60000); else ui.countdown.textContent = '';
-    checkSleep();
-  });
+  ui.timer.addEventListener('change', () => { clearTimeout(sleepTimeout); const minutes = Number(ui.timer.value); sleepDeadline = minutes ? Date.now() + minutes * 60000 : 0; if (minutes) sleepTimeout = setTimeout(checkSleep, minutes * 60000); else ui.countdown.textContent = ''; checkSleep(); });
   document.addEventListener('visibilitychange', () => { checkSleep(); updateClock(); });
-  document.addEventListener('keydown', event => {
-    if (event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('button, a, input, select, textarea, summary, [contenteditable]')) return;
-    event.preventDefault(); togglePlayback();
-  });
+  document.addEventListener('keydown', event => { if (event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('button, a, input, select, textarea, summary, [contenteditable]')) return; event.preventDefault(); togglePlayback(); });
   window.addEventListener('offline', () => { if (state === 'playing' || state === 'loading') fail('Se perdió la conexión a Internet. Al recuperarla, pulsa volver a intentar.'); });
-  window.addEventListener('pagehide', () => { releaseAudio(); clearSleep(); setState('idle', 'Todo listo. Dale play.'); });
+  window.addEventListener('pagehide', () => { releaseAudio(); clearSleep(); savePreferences(); setState('idle', 'Todo listo. Dale play.'); });
   if ('mediaSession' in navigator) {
-    const handlers = { play, pause, stop: () => stop(), previoustrack: () => stepStation(-1), nexttrack: () => stepStation(1) };
-    Object.entries(handlers).forEach(([action, handler]) => { try { navigator.mediaSession.setActionHandler(action, handler); } catch { /* Browser support varies. */ } });
+    for (const [action, handler] of Object.entries({ play, pause, stop: () => stop(), previoustrack: () => stepSelection(-1), nexttrack: () => stepSelection(1) })) { try { navigator.mediaSession.setActionHandler(action, handler); } catch { /* Optional action. */ } }
   }
   if (isIOS) { ui.volume.disabled = true; $('mobile-volume-note').hidden = false; }
-  $('station-count').textContent = String(STATIONS.length).padStart(2, '0');
-  [...new Set(STATIONS.map(s => s.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).forEach(name => {
-    const option = document.createElement('option'); option.value = name; option.textContent = name; $('station-region').append(option);
-  });
-  renderStation(); renderVolume(); updateClock();
+  $('station-count').textContent = String(STATIONS.length).padStart(2, '0'); $('music-count').textContent = String(TRACKS.length).padStart(2, '0');
+  [...new Set(STATIONS.map(s => s.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).forEach(name => { const option = document.createElement('option'); option.value = name; option.textContent = name; $('station-region').append(option); });
+  for (const category of CATALOG.genres) { const count = TRACKS.filter(t => t.genre === category.id).length; const option = document.createElement('option'); option.value = category.id; option.textContent = `${category.name} · ${count || 'Próximamente'}`; option.disabled = !count; $('music-genre').append(option); }
+  shuffleBag = shuffledOthers(); renderMode(); renderVolume(); updateClock(); setState('idle', 'Todo listo. Dale play.');
   setInterval(() => { checkSleep(); updateClock(); }, 1000);
 })();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Escucha 16 emisoras peruanas en KOVAX Radios: señales de Lima, Arequipa, Puno y Espinar, Cusco. Música y noticias en directo.">
+  <meta name="description" content="KOVAX Radios: 16 emisoras peruanas y tu colección de mixes MP3. Cambia entre Radio y Mi música, con favoritas, volumen y controles de reproducción.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#101214">
   <meta name="application-name" content="KOVAX Radios">
@@ -16,10 +16,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/radio/icons/kovax-radios-apple-180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/radio/icons/kovax-radios-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/images/radio/icons/kovax-radios-192.png">
-  <link rel="stylesheet" href="assets/css/radio.css?v=emisoras-15">
-  <script src="assets/js/radio.js?v=emisoras-16" defer></script>
+  <link rel="stylesheet" href="assets/css/radio.css?v=mi-musica-1">
+  <script src="assets/js/music-catalog.js?v=mi-musica-1" defer></script>
+  <script src="assets/js/radio.js?v=mi-musica-1" defer></script>
 </head>
-<body>
+<body data-mode="radio">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-radio" viewBox="0 0 24 24"><path d="m4 6 15-4M3 8h18v13H3zM7 12h5M7 16h3"/><circle cx="16.5" cy="14.5" r="2.5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
@@ -33,16 +34,20 @@
     <symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5ZM16 9l6 6m0-6-6 6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="5.5" cy="18.5" rx="3.5" ry="2.5"/><ellipse cx="17.5" cy="15.5" rx="3.5" ry="2.5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 3M3 19h3c2 0 3-2 4-4m4-6c1-2 2-4 4-4h3m-4-3 4 3-4 4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 0 1-2 2H3"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 4H4v16h16v-6"/></symbol>
   </svg>
   <a class="skip-link" href="#reproductor">Ir al reproductor</a>
   <header class="topbar">
-    <a class="radio-brand" href="radio.html" aria-label="KOVAX Radio, inicio"><img class="brand-icon brand-logo" src="assets/images/radio/icons/kovax-radios-192.png" width="192" height="192" alt="" decoding="async"><span>KOVA<b>X</b><em>RADIO</em></span></a>
+    <a class="radio-brand" href="radio.html" aria-label="KOVAX Radio, inicio"><img class="brand-icon brand-logo" src="assets/images/radio/icons/kovax-radios-192.png" width="192" height="192" alt="" decoding="async"><span>KOVA<b>X</b><em id="brand-mode">RADIO</em></span></a>
     <span class="topbar-note">UN PEQUEÑO DESCANSO, UNA BUENA FRECUENCIA.</span>
     <a class="back-link" href="index.html"><svg class="icon"><use href="#i-arrow"/></svg><span>Volver a KOVAX</span></a>
   </header>
   <main class="app-layout">
-    <aside class="library" aria-labelledby="library-title">
+    <aside class="library" aria-label="Biblioteca de audio">
+      <div id="radio-library">
       <div class="library-head"><div><span class="eyebrow">TU DIAL · PERÚ</span><h2 id="library-title">Emisoras<span id="station-count">16</span></h2></div><svg class="icon"><use href="#i-radio"/></svg></div>
       <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Buscar emisora</span><input id="station-search" type="search" placeholder="Emisora, ciudad o frecuencia…" autocomplete="off" maxlength="80"></label>
       <div class="filters" role="group" aria-label="Filtrar emisoras"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Todas</button><button type="button" class="filter" data-filter="favorites" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg>Favoritas</button></div>
@@ -51,23 +56,40 @@
       <div class="station-list" id="station-list" aria-label="Lista de emisoras"></div>
       <p class="empty-list" id="empty-list" hidden>No encontramos esa emisora. Prueba otro nombre.</p>
       <div class="library-foot"><span class="small-dot"></span><p>Radios de Perú.<br><strong>Para acompañar lo que haces.</strong></p></div>
+      </div>
+      <div id="music-library" hidden>
+        <div class="library-head"><div><span class="eyebrow">TU COLECCIÓN</span><h2>Mi música<span id="music-count">04</span></h2></div><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></div>
+        <label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Buscar música</span><input id="music-search" type="search" placeholder="Busca un mix o artista…" autocomplete="off" maxlength="80"></label>
+        <div class="filters" role="group" aria-label="Filtrar música"><button type="button" class="filter active" data-music-filter="all" aria-pressed="true">Todos</button><button type="button" class="filter" data-music-filter="favorites" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Favoritos</button></div>
+        <label class="region-control" for="music-genre"><span>Género</span><select id="music-genre"><option value="">Todos los géneros</option></select></label>
+        <p class="station-results" id="music-results" role="status" aria-live="polite">4 mixes para escuchar</p>
+        <div class="station-list music-list" id="music-list" aria-label="Lista de música"></div>
+        <p class="empty-list" id="empty-music" hidden>No hay mixes con estos filtros.</p>
+        <div class="library-foot"><span class="small-dot"></span><p>Tu primera colección: <strong>Mix de salsas.</strong><br>Más géneros se sumarán aquí.</p></div>
+      </div>
     </aside>
     <div class="listening-room">
-      <section class="welcome" aria-labelledby="welcome-title"><div><p class="eyebrow">PONLE SONIDO A TU DÍA</p><h1 id="welcome-title">Encuentra tu <em>frecuencia.</em></h1><p>Música, noticias y compañía. Tú eliges qué suena.</p></div><div class="local-time"><span>HORA DE PERÚ</span><time id="local-clock">--:--</time><small>UTC −5</small></div></section>
+      <div class="mode-switch" role="group" aria-label="Modo de reproducción"><button type="button" data-mode="radio" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg>Radio</button><button type="button" data-mode="music" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Mi música</button></div>
+      <section class="welcome" aria-labelledby="welcome-title"><div><p class="eyebrow" id="welcome-eyebrow">PONLE SONIDO A TU DÍA</p><h1 id="welcome-title">Encuentra tu <em>frecuencia.</em></h1><p id="welcome-description">Música, noticias y compañía. Tú eliges qué suena.</p></div><div class="local-time"><span>HORA DE PERÚ</span><time id="local-clock">--:--</time><small>UTC −5</small></div></section>
       <section class="player" id="reproductor" aria-labelledby="station-title" data-state="idle">
-        <div class="player-topline"><span class="live-label"><span></span>RADIO EN DIRECTO</span><span class="player-counter" id="player-counter">01 / 16</span></div>
+        <div class="player-topline"><span class="live-label"><span></span><span id="player-kind">RADIO EN DIRECTO</span></span><span class="player-counter" id="player-counter">01 / 16</span></div>
         <div class="player-main">
           <div class="cover-stage"><div class="cover-orbit" aria-hidden="true"></div><img class="station-cover" id="station-cover" src="assets/images/radio/melodia.png" width="600" height="600" alt="Logo de Radio Melodía"><span class="cover-caption" id="cover-caption">DESDE AREQUIPA, PARA TI.</span></div>
           <div class="station-info"><p class="eyebrow" id="station-location">AREQUIPA · PERÚ</p><h2 id="station-title">Radio<br>Melodía</h2><p class="station-frequency" id="station-frequency">104.3 <span>FM</span></p><p class="station-description" id="station-description">La radio que te acompaña desde Arequipa.</p><div class="station-tags" id="station-tags"><span>Variedad</span><span>Noticias</span></div><button class="favorite-button" id="favorite-current" type="button" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg><span>Guardar en favoritas</span></button></div>
         </div>
         <div class="playback-status"><div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="playback-status" role="status" aria-live="polite">Todo listo. Dale play.</p><span id="audio-format">MP3 · LIVE</span></div>
+        <div class="music-progress" id="music-progress" hidden>
+          <label class="sr-only" for="music-seek">Posición de reproducción</label><input id="music-seek" type="range" min="0" max="1" step="1" value="0" disabled aria-valuetext="Sin audio cargado">
+          <div class="music-timing"><span id="music-elapsed">0:00</span><span id="music-duration">--:--</span></div>
+        </div>
+        <div class="music-options" id="music-options" hidden><button type="button" id="shuffle-button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>Aleatorio</button><button type="button" id="repeat-button" aria-label="Repetición desactivada" title="Cambiar entre no repetir, repetir lista y repetir mix"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg><span id="repeat-text">No repetir</span></button></div>
         <div class="transport"><div class="transport-buttons"><button class="icon-button" id="previous-station" type="button" aria-label="Emisora anterior" title="Emisora anterior"><svg class="icon"><use href="#i-prev"/></svg></button><button class="play-button" id="play-button" type="button" aria-label="Reproducir Radio Melodía"><svg class="icon"><use id="play-icon" href="#i-play"/></svg><span id="play-text">Reproducir</span></button><button class="icon-button" id="stop-button" type="button" aria-label="Detener transmisión" title="Detener transmisión" disabled><svg class="icon"><use href="#i-stop"/></svg></button><button class="icon-button" id="next-station" type="button" aria-label="Emisora siguiente" title="Emisora siguiente"><svg class="icon"><use href="#i-next"/></svg></button></div><div class="volume-control"><button class="icon-button" id="mute-button" type="button" aria-label="Silenciar" aria-pressed="false"><svg class="icon"><use id="volume-icon" href="#i-volume"/></svg></button><label class="sr-only" for="volume-slider">Volumen</label><input id="volume-slider" type="range" min="0" max="100" step="1" value="70"><output id="volume-value" for="volume-slider">70%</output></div></div>
         <p class="mobile-volume-note" id="mobile-volume-note" hidden>En iPhone y iPad, ajusta el volumen con los botones del dispositivo.</p>
         <div class="stream-error" id="stream-error" role="alert" hidden><p id="stream-error-text"></p><button class="retry-button" id="retry-button" type="button">Volver a intentar</button></div>
-        <div class="player-bottom"><div class="sleep-control"><svg class="icon"><use href="#i-moon"/></svg><label for="sleep-timer">Apagar en</label><select id="sleep-timer"><option value="0">Sin temporizador</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">60 minutos</option><option value="90">90 minutos</option></select><output id="sleep-countdown" for="sleep-timer" aria-live="off"></output></div><a class="official-link" id="official-link" href="https://radiomelodia.com.pe/" target="_blank" rel="noopener noreferrer">Web de la emisora<svg class="icon"><use href="#i-external"/></svg></a></div>
+        <div class="player-bottom"><div class="sleep-control"><svg class="icon"><use href="#i-moon"/></svg><label for="sleep-timer">Apagar en</label><select id="sleep-timer"><option value="0">Sin temporizador</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">60 minutos</option><option value="90">90 minutos</option></select><output id="sleep-countdown" for="sleep-timer" aria-live="off"></output></div><a class="official-link" id="official-link" href="https://radiomelodia.com.pe/" target="_blank" rel="noopener noreferrer"><span id="source-link-text">Web de la emisora</span><svg class="icon"><use href="#i-external"/></svg></a></div>
       </section>
-      <div class="room-notes"><p><span class="small-dot"></span>Una señal en vivo, sin adelantar ni retroceder.</p><p class="keyboard-tip"><kbd>Espacio</kbd> reproducir / pausar</p></div>
-      <details class="about-radio"><summary>Acerca de este rincón de KOVAX <span>+</span></summary><div><p>Un espacio para escuchar radio mientras haces una pausa. Las señales y los logotipos pertenecen a sus respectivas emisoras; el audio se reproduce desde sus servidores y puede incluir su publicidad.</p><p>El volumen, tus favoritas y la última emisora se recuerdan en este navegador. Al volver, la reproducción comienza cuando tú pulsas play. La escucha utiliza tu conexión a Internet.</p><p>Señales: <a href="https://radiomelodia.com.pe/" target="_blank" rel="noopener noreferrer">Radio Melodía</a> · <a href="https://audioplayer.pe/oxigeno" target="_blank" rel="noopener noreferrer">Oxígeno</a> · <a href="https://www.laochentera.com/" target="_blank" rel="noopener noreferrer">La Ochentera</a> · <a href="https://www.radiomagica.pe/radioenvivo/" target="_blank" rel="noopener noreferrer">Mágica</a> · <a href="https://rpp.pe/audio" target="_blank" rel="noopener noreferrer">RPP Noticias</a> · <a href="https://player.radioexitosa.pe/" target="_blank" rel="noopener noreferrer">Exitosa</a> · <a href="https://www.radiopanamericana.com/radio/" target="_blank" rel="noopener noreferrer">Panamericana</a> · <a href="https://audioplayer.pe/studio92" target="_blank" rel="noopener noreferrer">Studio 92</a> · <a href="https://audioplayer.pe/megamix" target="_blank" rel="noopener noreferrer">MegaMix</a> · <a href="https://audioplayer.pe/felicidad" target="_blank" rel="noopener noreferrer">Felicidad</a> · <a href="https://audioplayer.pe/corazon" target="_blank" rel="noopener noreferrer">Corazón</a> · <a href="https://www.lainolvidable.pe/radioenvivo/" target="_blank" rel="noopener noreferrer">La Inolvidable</a> · <a href="https://pachamamaradio.org/" target="_blank" rel="noopener noreferrer">Pachamama Radio</a> · <a href="https://radioondaazul.com/radio-online/" target="_blank" rel="noopener noreferrer">Radio Onda Azul</a> · <a href="https://laprimeradeespinar.com/" target="_blank" rel="noopener noreferrer">La Primera de Espinar</a> · <a href="https://www.planeta.pe/radioenvivo/" target="_blank" rel="noopener noreferrer">Radio Planeta</a>.</p></div></details>
+      <div class="room-notes"><p><span class="small-dot"></span><span id="mode-note">Una señal en vivo, sin adelantar ni retroceder.</span></p><p class="keyboard-tip"><kbd>Espacio</kbd> reproducir / pausar</p></div>
+      <details class="about-radio"><summary>Acerca de este rincón de KOVAX <span>+</span></summary><div><p>Un espacio para escuchar radio mientras haces una pausa. Las señales y los logotipos pertenecen a sus respectivas emisoras; el audio se reproduce desde sus servidores y puede incluir su publicidad.</p><p>El volumen, tus favoritas y tu última selección se recuerdan en este navegador. Al volver, la reproducción comienza cuando tú pulsas play. La escucha utiliza tu conexión a Internet.</p><p>Mi música empieza con cuatro mixes de salsa. Los MP3 se reproducen desde los enlaces de MediaFire que se han compartido para esta colección. Si un enlace deja de funcionar, lo indicaremos para poder actualizarlo.</p><p>Señales: <a href="https://radiomelodia.com.pe/" target="_blank" rel="noopener noreferrer">Radio Melodía</a> · <a href="https://audioplayer.pe/oxigeno" target="_blank" rel="noopener noreferrer">Oxígeno</a> · <a href="https://www.laochentera.com/" target="_blank" rel="noopener noreferrer">La Ochentera</a> · <a href="https://www.radiomagica.pe/radioenvivo/" target="_blank" rel="noopener noreferrer">Mágica</a> · <a href="https://rpp.pe/audio" target="_blank" rel="noopener noreferrer">RPP Noticias</a> · <a href="https://player.radioexitosa.pe/" target="_blank" rel="noopener noreferrer">Exitosa</a> · <a href="https://www.radiopanamericana.com/radio/" target="_blank" rel="noopener noreferrer">Panamericana</a> · <a href="https://audioplayer.pe/studio92" target="_blank" rel="noopener noreferrer">Studio 92</a> · <a href="https://audioplayer.pe/megamix" target="_blank" rel="noopener noreferrer">MegaMix</a> · <a href="https://audioplayer.pe/felicidad" target="_blank" rel="noopener noreferrer">Felicidad</a> · <a href="https://audioplayer.pe/corazon" target="_blank" rel="noopener noreferrer">Corazón</a> · <a href="https://www.lainolvidable.pe/radioenvivo/" target="_blank" rel="noopener noreferrer">La Inolvidable</a> · <a href="https://pachamamaradio.org/" target="_blank" rel="noopener noreferrer">Pachamama Radio</a> · <a href="https://radioondaazul.com/radio-online/" target="_blank" rel="noopener noreferrer">Radio Onda Azul</a> · <a href="https://laprimeradeespinar.com/" target="_blank" rel="noopener noreferrer">La Primera de Espinar</a> · <a href="https://www.planeta.pe/radioenvivo/" target="_blank" rel="noopener noreferrer">Radio Planeta</a>.</p></div></details>
       <footer class="radio-footer"><span>KOVAX RADIO</span><span>Hecho para bajar el ritmo. Y subir el volumen.</span></footer>
     </div>
   </main>

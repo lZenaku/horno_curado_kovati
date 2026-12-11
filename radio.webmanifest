@@ -2,7 +2,7 @@
   "id": "./radio.html",
   "name": "KOVAX Radios",
   "short_name": "KOVAX Radios",
-  "description": "16 emisoras peruanas de Lima, Arequipa, Puno y Espinar, Cusco. Música y noticias en directo.",
+  "description": "Emisoras peruanas en directo y tu colección de mixes MP3. Cambia entre Radio y Mi música.",
   "lang": "es-PE",
   "dir": "ltr",
   "start_url": "./radio.html",
