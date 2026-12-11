@@ -2,7 +2,7 @@
   "id": "./radio.html",
   "name": "KOVAX Radios",
   "short_name": "KOVAX Radios",
-  "description": "Emisoras de Perú en directo: Melodía, Oxígeno, La Ochentera, Mágica y RPP.",
+  "description": "15 emisoras peruanas de Lima, Arequipa, Puno y Espinar, Cusco. Música y noticias en directo.",
   "lang": "es-PE",
   "dir": "ltr",
   "start_url": "./radio.html",
@@ -11,7 +11,10 @@
   "theme_color": "#101214",
   "background_color": "#101214",
   "prefer_related_applications": false,
-  "categories": ["music", "entertainment"],
+  "categories": [
+    "music",
+    "entertainment"
+  ],
   "icons": [
     {
       "src": "assets/images/radio/icons/kovax-radios-192.png",

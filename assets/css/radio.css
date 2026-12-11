@@ -16,3 +16,6 @@
 /* KOVAX Radios: user-supplied brand artwork, shared with the home-screen icon. */
 .brand-icon.brand-logo{display:block;object-fit:contain;width:46px;height:46px;border:0;border-radius:0;background:transparent}
 @media(max-width:760px){.brand-icon.brand-logo{width:40px;height:40px}}
+
+.region-control{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.region-control select{flex:1;min-width:0;padding:9px 8px;background:#16191b;color:var(--text);border:1px solid var(--line);border-radius:7px;font-size:11px}.station-results{color:var(--muted);font-size:10px;margin:13px 0 11px}.station-label strong{overflow-wrap:anywhere}.station-info h2{overflow-wrap:break-word}
+@media(min-width:761px){.library{align-self:start;position:sticky;top:24px}.station-list{max-height:clamp(220px,calc(100dvh - 390px),650px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#575b58 transparent}.library-foot{margin-top:24px}}
