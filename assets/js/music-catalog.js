@@ -24,7 +24,7 @@ window.KOVAX_MUSIC_CATALOG = {
       "id": "salsa-romantica-trio",
       "title": "Salsa romántica",
       "subtitle": "Eddie Santiago · Mickey Taveras · Jerry Rivera",
-      "url": "https://download1475.mediafire.com/zf7bbok6b3ygm668MAQXRgpWczTFFg31MnYJ6dQPQ1P6u5N_n-OJHjrIFlPWrkcpCqUwdVhV-b6zG6pLIvV5P07cDnM15KzBjoI8zjtgNefExq375u__gEZDb3QRqT3-UH2-mGLWJqtC2hASiQZiat2PE3WzRv2Mp5lUwvfzlTq7/mvtf85ge70qq8ck/MIX+DE+SALSA+ROM%C3%81NTICA+%28Eddy+Santiago%2C+Mickey+Taveras%2C+Jerry+rivera%29.mp3",
+      "url": "https://download1475.mediafire.com/xpa14ft0aowgaLW-eKpbINKkM1KJTQ3t1683MmXwuix6uUE21JGwLnHh4n46j1fMdN2v6_DB0NpoRQ8x-PAUjRd8IvCTw62G3Lgg9nktdMj-pgjwNEci8J8yErPIsHKg1xIckLb60K5f7UIAhsE1SAvv09pLI2zdaFEvQPYQ7tFX/mvtf85ge70qq8ck/MIX+DE+SALSA+ROM%C3%81NTICA+%28Eddy+Santiago%2C+Mickey+Taveras%2C+Jerry+rivera%29.mp3",
       "genre": "mix-salsas",
       "order": 1,
       "artwork": "assets/images/radio/icons/kovax-radios-512.png"
