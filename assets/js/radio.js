@@ -145,7 +145,7 @@
         "Actualidad"
       ],
       "caption": "LA ACTUALIDAD, MÁS CERCA DE TI.",
-      "image": "assets/images/radio/exitosa.png",
+      "image": "assets/images/radio/exitosa955.png",
       "background": "#ffffff",
       "stream": "https://neptuno-2-audio.mediaserver.digital/79525baf-b0f5-4013-a8bd-3c5c293c6561",
       "format": "AAC",
@@ -374,6 +374,31 @@
       "stream": "https://s7.reliastream.com/proxy/macanud2?mp=/stream",
       "format": "MP3",
       "website": "https://laprimeradeespinar.com/"
+    },
+    {
+      "id": "planeta",
+      "name": "Radio Planeta",
+      "title": [
+        "Radio",
+        "Planeta"
+      ],
+      "frequency": "107.7",
+      "band": "FM",
+      "country": "Perú",
+      "region": "Lima",
+      "city": "Lima",
+      "location": "Lima · Perú",
+      "description": "Pop y rock en inglés para acompañar tu día.",
+      "tags": [
+        "Pop",
+        "En inglés"
+      ],
+      "caption": "TU MÚSICA EN INGLÉS.",
+      "image": "assets/images/radio/planeta.png",
+      "background": "#000000",
+      "stream": "https://mdstrm.com/audio/6839e274f40e6b9832e37633/icecast.audio",
+      "format": "AAC",
+      "website": "https://www.planeta.pe/radioenvivo/"
     }
   ];
   const $ = id => document.getElementById(id);

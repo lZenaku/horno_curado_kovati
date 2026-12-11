@@ -64,3 +64,7 @@ Logotipos originales descargados de las webs y reproductores oficiales:
 - pachamama.png: https://pachamamaradio.org/wp-content/uploads/2026/05/logo-verde.png
 - ondaazul.png: https://radioondaazul.com/wp-content/uploads/2019/05/logo_radio_onda_azul@2x.png
 - primera.png: https://laprimeradeespinar.com/wp-content/uploads/2026/02/logo-la-primera-2026.png
+
+## Radio Planeta y actualización de Exitosa — 11 de diciembre de 2026
+
+Se añadió Radio Planeta 107.7 FM (Lima) como emisora 16. Señal comprobada con respuesta HTTP 200 y bytes AAC: https://mdstrm.com/audio/6839e274f40e6b9832e37633/icecast.audio. Identificador obtenido del reproductor oficial https://www.planeta.pe/radioenvivo/, que redirige a https://www.oigo.com/planeta/radioenvivo/. Las imágenes de Planeta (edición navideña) y Exitosa 95.5 FM fueron proporcionadas por el usuario y se incorporaron sin alterarlas. La imagen nueva de Exitosa tiene una ruta distinta para evitar reutilizar la imagen anterior en caché. No se modificaron los controles de reproducción.
