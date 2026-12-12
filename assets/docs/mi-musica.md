@@ -23,3 +23,11 @@ Los cuatro ids de archivo, en orden, son 1KL3IPaRWqxqXgG1X1ogWTXa_bnFP_25l, 1Wm6
 Las futuras pistas con una URL MP3 directa sin provider de Drive mantienen el reproductor nativo: pausa y posición, avance, aleatorio, repetición y Media Session. Las emisoras peruanas y GTA siguen usando un solo elemento audio y sus controles habituales. Cambiar a Drive libera primero esa conexión; salir de Drive elimina el visor antes de volver a la radio. Los temas y catálogos de radio y GTA se conservan.
 
 El temporizador de KOVAX funciona también con Drive porque detiene el visor eliminándolo. Si el sistema suspende la página, se comprueba la fecha límite al recuperar visibilidad, igual que con el audio nativo.
+
+## Al compás de mi caballo · Variados
+
+Se añade la categoría Variados y una quinta pista, id al-compas-de-mi-caballo, con el título compartido por el usuario. No se atribuye artista ni género específico sin información de la fuente. La pista usa kind:song, el logo KOVAX existente y reproducción HTMLAudio nativa desde el enlace MP3 de Padlet aportado por el usuario, conservando su parámetro de acceso. No se descarga ni se vuelve a alojar el audio; website permite abrir la misma fuente.
+
+La fuente respondió HTTP 206, audio/mpeg, con cabecera ID3 y 4 934 145 bytes totales. El registro de lectura parcial es work/caballo-audio-check.json. La disponibilidad depende de Padlet y de que el enlace compartido siga vigente.
+
+Los textos de la biblioteca se actualizan a «pistas» para incluir canciones y mixes. Los MP3 directos muestran la etiqueta Canción, barra de avance, pausa, volumen, repetición y aleatorio. Los cuatro mixes previos mantienen sus ids, géneros y enlaces de Drive. Al cambiar de proveedor, selectTrack vuelve a renderizar el modo para actualizar los controles, las notas y el volumen; se elimina el iframe o se libera el audio anterior antes de reproducir la nueva pista. No cambia la sincronización de GTA VI ni los catálogos de radio y GTA.

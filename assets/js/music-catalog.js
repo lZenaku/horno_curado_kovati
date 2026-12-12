@@ -1,6 +1,6 @@
-// Google Drive public previews use the provider player, without temporary download URLs.
+// Public Drive previews and direct audio tracks share the music library.
 window.KOVAX_MUSIC_CATALOG = {
-  "version": 2,
+  "version": 3,
   "genres": [
     {
       "id": "mix-salsas",
@@ -17,6 +17,10 @@ window.KOVAX_MUSIC_CATALOG = {
     {
       "id": "rock-en",
       "name": "Rock en inglés"
+    },
+    {
+      "id": "variados",
+      "name": "Variados"
     }
   ],
   "tracks": [
@@ -71,6 +75,18 @@ window.KOVAX_MUSIC_CATALOG = {
       "website": "https://drive.google.com/file/d/1c6XqTctuS96ZH3Gs1KeiMMp2xB56Zi8g/view",
       "provider": "google-drive",
       "preview": "https://drive.google.com/file/d/1c6XqTctuS96ZH3Gs1KeiMMp2xB56Zi8g/preview"
+    },
+    {
+      "id": "al-compas-de-mi-caballo",
+      "title": "Al compás de mi caballo",
+      "subtitle": "Selección personal · Padlet",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/967ab33bf0e4423c674b5af79227ad3a/Al_Comp_s_De_Mi_Caballo.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJea-FQWiokEUknpBaA47911SAoK8b-iAoRK5kAs5gASHrXsUDonJWMLjL1yyzHIoaHF4MfrLwXtu_ylazR70FZo9sqbOx_g4Maidcn00JlAHBOa742jHIxxR5vsteI8couL1-5zUkoMzxsgOnV7RnCA==",
+      "genre": "variados",
+      "order": 5,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/967ab33bf0e4423c674b5af79227ad3a/Al_Comp_s_De_Mi_Caballo.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJea-FQWiokEUknpBaA47911SAoK8b-iAoRK5kAs5gASHrXsUDonJWMLjL1yyzHIoaHF4MfrLwXtu_ylazR70FZo9sqbOx_g4Maidcn00JlAHBOa742jHIxxR5vsteI8couL1-5zUkoMzxsgOnV7RnCA==",
+      "kind": "song"
     }
   ]
 };
