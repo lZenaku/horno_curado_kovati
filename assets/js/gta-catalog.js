@@ -1,6 +1,6 @@
-// Add games and stations here. Streams are served directly by gtaradio.net.
+// Add games and stations here. Audio is served by each station provider.
 window.KOVAX_GTA_CATALOG = {
-  "version": 5,
+  "version": 6,
   "games": [
     {
       "id": "iii",
@@ -25,6 +25,11 @@ window.KOVAX_GTA_CATALOG = {
     {
       "id": "v",
       "name": "GTA V"
+    },
+    {
+      "id": "vi",
+      "name": "GTA VI",
+      "unit": "selecciones"
     }
   ],
   "stations": [
@@ -1734,6 +1739,645 @@ window.KOVAX_GTA_CATALOG = {
       "stream": "https://audio.gtaradio.net/vcs/emotion",
       "format": "MP3",
       "website": "https://gtaradio.net/en/vcs"
+    },
+    {
+      "id": "vi-flash-fm",
+      "game": "vi",
+      "name": "Flash FM",
+      "title": [
+        "Flash FM"
+      ],
+      "genre": "Pop contemporáneo",
+      "tags": [
+        "Pop contemporáneo"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/flash-fm.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/p331__yVXW0.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/flash-fm/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-cocoteo-fm",
+      "game": "vi",
+      "name": "Cocoteo FM",
+      "title": [
+        "Cocoteo FM"
+      ],
+      "genre": "Pop Latino · Trap",
+      "tags": [
+        "Pop Latino",
+        "Trap"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/cocoteo-fm.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/FD186kT3-H4.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/cocoteo-fm/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-dirty-south-classics",
+      "game": "vi",
+      "name": "Dirty South Classics",
+      "title": [
+        "Dirty South Classics"
+      ],
+      "genre": "Hip-Hop · Trap",
+      "tags": [
+        "Hip-Hop",
+        "Trap"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/dirty-south-classics.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/6x0mbfqxkJU.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/dirty-south-classics/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-back-country-radio",
+      "game": "vi",
+      "name": "Back Country Radio",
+      "title": [
+        "Back Country Radio"
+      ],
+      "genre": "Country",
+      "tags": [
+        "Country"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/back-country-radio.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/zraN7Fv0GJM.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/back-country-radio/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-afrobank-fm",
+      "game": "vi",
+      "name": "AfroBank FM",
+      "title": [
+        "AfroBank FM"
+      ],
+      "genre": "Afro-Pop",
+      "tags": [
+        "Afro-Pop"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/afrobank-fm.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/7vuW7yNLUnQ.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/afrobank-fm/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-the-chamber-106-6",
+      "game": "vi",
+      "name": "The Chamber 106.6",
+      "title": [
+        "The Chamber 106.6"
+      ],
+      "genre": "Heavy Metal · Hard Rock",
+      "tags": [
+        "Heavy Metal",
+        "Hard Rock"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/the-chamber-106-6.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/fqMm_h9VKPc.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/the-chamber-106-6/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-vice-city-fm",
+      "game": "vi",
+      "name": "Vice City FM",
+      "title": [
+        "Vice City FM"
+      ],
+      "genre": "Pop · New wave · Synth-pop",
+      "tags": [
+        "Pop",
+        "New wave",
+        "Synth-pop"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/vice-city-fm.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/ZF_ae0Nyb5A.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/vice-city-fm/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-v-rock",
+      "game": "vi",
+      "name": "V-Rock",
+      "title": [
+        "V-Rock"
+      ],
+      "genre": "Rock clásico y Pop rock",
+      "tags": [
+        "Rock clásico y Pop rock"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/v-rock.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/-RwK09PE-lw.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/v-rock/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-emotion-98-3",
+      "game": "vi",
+      "name": "Emotion 98.3",
+      "title": [
+        "Emotion 98.3"
+      ],
+      "genre": "Baladas · Soft-Rock",
+      "tags": [
+        "Baladas",
+        "Soft-Rock"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/emotion-98-3.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/lRnmUTFZMBg.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/emotion-98-3/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-vcrr",
+      "game": "vi",
+      "name": "VCRR",
+      "title": [
+        "VCRR"
+      ],
+      "genre": "Rap · Hip Hop",
+      "tags": [
+        "Rap",
+        "Hip Hop"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/vcrr.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/LxdLqlBJIV0.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/vcrr/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-honey-fm",
+      "game": "vi",
+      "name": "Honey FM",
+      "title": [
+        "Honey FM"
+      ],
+      "genre": "R&B contemporáneo",
+      "tags": [
+        "R&B contemporáneo"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/honey-fm.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/W_e5eUNgIqE.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/honey-fm/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-stockyard-fm",
+      "game": "vi",
+      "name": "Stockyard FM",
+      "title": [
+        "Stockyard FM"
+      ],
+      "genre": "Dance-Pop",
+      "tags": [
+        "Dance-Pop"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/stockyard-fm.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/kyaZvQSUF4k.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/stockyard-fm/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-worldwide-fm",
+      "game": "vi",
+      "name": "Worldwide FM",
+      "title": [
+        "Worldwide FM"
+      ],
+      "genre": "Jazz-funk · Lounge · World",
+      "tags": [
+        "Jazz-funk",
+        "Lounge",
+        "World"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/worldwide-fm.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/5EEEOXYH4f4.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/worldwide-fm/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-circoloco-records-radio",
+      "game": "vi",
+      "name": "CircoLoco Records Radio",
+      "title": [
+        "CircoLoco Records Radio"
+      ],
+      "genre": "House contemporáneo",
+      "tags": [
+        "House contemporáneo"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/circoloco-records-radio.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/FOAnBR8LugM.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/circoloco-records-radio/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-kaleidoscope-fm",
+      "game": "vi",
+      "name": "Kaleidoscope FM",
+      "title": [
+        "Kaleidoscope FM"
+      ],
+      "genre": "World",
+      "tags": [
+        "World"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/kaleidoscope-fm.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/vSgT06Fwrb4.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/kaleidoscope-fm/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-radio-la-ola",
+      "game": "vi",
+      "name": "Radio La Ola",
+      "title": [
+        "Radio La Ola"
+      ],
+      "genre": "Salsa y Jazz Latino",
+      "tags": [
+        "Salsa y Jazz Latino"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/radio-la-ola.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/GqLYAUj9Gco.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/radio-la-ola/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-radio-on-u",
+      "game": "vi",
+      "name": "Radio On-U",
+      "title": [
+        "Radio On-U"
+      ],
+      "genre": "Reggae",
+      "tags": [
+        "Reggae"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/radio-on-u.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/HCpVk2SHjTs.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/radio-on-u/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-gloriana-blues-radio",
+      "game": "vi",
+      "name": "Gloriana Blues Radio",
+      "title": [
+        "Gloriana Blues Radio"
+      ],
+      "genre": "Blues",
+      "tags": [
+        "Blues"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/gloriana-blues-radio.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/9Rxk96-0pFM.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/gloriana-blues-radio/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-leonida-jazz-radio",
+      "game": "vi",
+      "name": "Leonida Jazz Radio",
+      "title": [
+        "Leonida Jazz Radio"
+      ],
+      "genre": "Jazz clásico",
+      "tags": [
+        "Jazz clásico"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/leonida-jazz-radio.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/13V3vbCH4cw.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/leonida-jazz-radio/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-symphony-fm",
+      "game": "vi",
+      "name": "Symphony FM",
+      "title": [
+        "Symphony FM"
+      ],
+      "genre": "Clásica",
+      "tags": [
+        "Clásica"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/symphony-fm.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/adG_RoLgOfo.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/symphony-fm/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-the-vault-radio",
+      "game": "vi",
+      "name": "The Vault Radio",
+      "title": [
+        "The Vault Radio"
+      ],
+      "genre": "Dance",
+      "tags": [
+        "Dance"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/the-vault-radio.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/GHQk-Ju5mME.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/the-vault-radio/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-thrillbilly-mud-club-radio",
+      "game": "vi",
+      "name": "Thrillbilly Mud Club Radio",
+      "title": [
+        "Thrillbilly Mud Club Radio"
+      ],
+      "genre": "Metal y Hip-Hop",
+      "tags": [
+        "Metal y Hip-Hop"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/thrillbilly-mud-club-radio.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/3aHdUYVFH9g.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/thrillbilly-mud-club-radio/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-wktt",
+      "game": "vi",
+      "name": "WKTT",
+      "title": [
+        "WKTT"
+      ],
+      "genre": "Radio hablada",
+      "tags": [
+        "Radio hablada"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/wktt.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/Yo0JCZsmN4E.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/wktt/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-the-wipe",
+      "game": "vi",
+      "name": "The Wipe",
+      "title": [
+        "The Wipe"
+      ],
+      "genre": "Radio de charlas",
+      "tags": [
+        "Radio de charlas"
+      ],
+      "description": "Leonida y Vice City, en el catálogo de GTA VI de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/the-wipe.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/ur_PsGA1D4U.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/the-wipe/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-the-sniper-of-la-perle",
+      "game": "vi",
+      "name": "The Sniper of La Perle",
+      "title": [
+        "The Sniper of La Perle"
+      ],
+      "genre": "Kompa y Hip-Hop Haitiano-Estadounidense",
+      "tags": [
+        "Kompa y Hip-Hop Haitiano-Estadounidense"
+      ],
+      "description": "Mix de kompa y hip-hop del catálogo de gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/the-sniper-of-la-perle.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/zYTQuZuzSqY.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/the-sniper-of-la-perle/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-drunk-kings",
+      "game": "vi",
+      "name": "Drunk Kings",
+      "title": [
+        "Drunk Kings"
+      ],
+      "genre": "Pódcast",
+      "tags": [
+        "Pódcast"
+      ],
+      "description": "Pódcast del catálogo de GTA VI en gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/drunk-kings.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/7sqUadYuiyM.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/drunk-kings/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-final-act",
+      "game": "vi",
+      "name": "Final Act",
+      "title": [
+        "Final Act"
+      ],
+      "genre": "Pódcast",
+      "tags": [
+        "Pódcast"
+      ],
+      "description": "Pódcast del catálogo de GTA VI en gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/final-act.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/gzDouepDNR4.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/final-act/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-fuck-marry-murder",
+      "game": "vi",
+      "name": "Fuck, Marry, Murder",
+      "title": [
+        "Fuck, Marry, Murder"
+      ],
+      "genre": "Pódcast",
+      "tags": [
+        "Pódcast"
+      ],
+      "description": "Pódcast del catálogo de GTA VI en gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/fuck-marry-murder.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/yGq7Edtl-ps.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/fuck-marry-murder/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-the-safe-trap",
+      "game": "vi",
+      "name": "The Safe Trap",
+      "title": [
+        "The Safe Trap"
+      ],
+      "genre": "Pódcast",
+      "tags": [
+        "Pódcast"
+      ],
+      "description": "Pódcast del catálogo de GTA VI en gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/the-safe-trap.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/r49m8lWlv2U.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/the-safe-trap/",
+      "provider": "gtamusic.fun",
+      "recording": true
+    },
+    {
+      "id": "vi-vice-city-true-stories",
+      "game": "vi",
+      "name": "Vice City True Stories",
+      "title": [
+        "Vice City True Stories"
+      ],
+      "genre": "Pódcast",
+      "tags": [
+        "Pódcast"
+      ],
+      "description": "Pódcast del catálogo de GTA VI en gtamusic.fun.",
+      "caption": "LEONIDA · VICE CITY · GTA VI",
+      "image": "assets/images/radio/gta-vi/vice-city-true-stories.webp",
+      "background": "#f1e7ed",
+      "stream": "https://audio.gtamusic.fun/stations/B1pkLW8on_o.m4a",
+      "format": "AAC",
+      "website": "https://gtamusic.fun/gta-6-radio-stations/vice-city-true-stories/",
+      "provider": "gtamusic.fun",
+      "recording": true
     }
   ]
 };

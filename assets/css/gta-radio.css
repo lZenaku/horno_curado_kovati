@@ -83,3 +83,16 @@ body[data-mode=gta][data-gta-game=vcs] .cover-orbit:after{border-color:#bc96ed24
 body[data-mode=gta][data-gta-game=vcs] .library-foot .small-dot{background:#bc96ed}
 body[data-mode=gta][data-gta-game=vcs] #gta-library .library-foot a{color:#b1c6e9}
 body[data-mode=gta][data-gta-game=vcs] .cover-caption{color:#b6a5da}
+
+/* GTA VI: Leonida sunset, peach highlights over violet. */
+body[data-mode=gta][data-gta-game=vi]{--accent:#ffb894;--accent-soft:#422d40}
+body[data-mode=gta][data-gta-game=vi] .player:before{background:radial-gradient(ellipse at 18% 35%,#d97dcc24,transparent 60%),radial-gradient(ellipse at 85% 5%,#ff9b6b27,transparent 55%)}
+body[data-mode=gta][data-gta-game=vi] .player{border-color:#63445d}
+body[data-mode=gta][data-gta-game=vi] .station-row.selected{background:#3b2937;border-color:#b87598}
+body[data-mode=gta][data-gta-game=vi] .filter.active{border-color:#b87598}
+body[data-mode=gta][data-gta-game=vi] .play-button:hover{background:#ffd5b8}
+body[data-mode=gta][data-gta-game=vi] .cover-orbit{border-color:#f4a2d12c}
+body[data-mode=gta][data-gta-game=vi] .cover-orbit:after{border-color:#ffb89426}
+body[data-mode=gta][data-gta-game=vi] .library-foot .small-dot{background:#e89cce}
+body[data-mode=gta][data-gta-game=vi] #gta-library .library-foot a{color:#e6b2d3}
+body[data-mode=gta][data-gta-game=vi] .cover-caption{color:#eabbd4}

@@ -447,7 +447,8 @@
   const item = () => isMusic() ? track : signal();
   const itemName = () => isMusic() ? track?.title || 'Mi música' : signal()?.name || 'GTA Radio';
   const gameName = id => GTA_CATALOG.games.find(g => g.id === id)?.name || 'GTA Radio';
-  const gameLabel = id => ['iii', 'iv', 'v'].includes(id) ? gameName(id) : gameName(id).replace(/^GTA /, '');
+  const gameLabel = id => ['iii', 'iv', 'v', 'vi'].includes(id) ? gameName(id) : gameName(id).replace(/^GTA /, '');
+  const gameUnit = id => GTA_CATALOG.games.find(g => g.id === id)?.unit || 'emisoras';
   const genreName = id => CATALOG.genres.find(g => g.id === id)?.name || 'Mi música';
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function savePreferences() {
@@ -510,7 +511,7 @@
     const root = $('gta-list'), active = document.activeElement, query = normalize($('gta-search').value.trim());
     const gameStations = GTA_STATIONS.filter(s => s.game === gtaGame);
     const visible = gameStations.filter(s => (gtaFilter !== 'favorites' || gtaFavorites.has(s.id)) && normalize([s.name, s.genre, s.description, gameName(s.game)].join(' ')).includes(query));
-    $('gta-results').textContent = visible.length === gameStations.length ? `${gameStations.length} emisoras de ${gameName(gtaGame)}` : `${visible.length} de ${gameStations.length} emisoras`;
+    $('gta-results').textContent = visible.length === gameStations.length ? `${gameStations.length} ${gameUnit(gtaGame)} de ${gameName(gtaGame)}` : `${visible.length} de ${gameStations.length} ${gameUnit(gtaGame)}`;
     root.replaceChildren(...visible.map(s => {
       const row = document.createElement('div'); row.className = 'station-row' + (gtaCurrent?.id === s.id ? ' selected' : '');
       const choose = document.createElement('button'); choose.type = 'button'; choose.className = 'station-choice'; choose.dataset.gtaStation = s.id;
@@ -548,13 +549,13 @@
     ui.cover.src = music ? track.artwork : station.image; ui.cover.alt = music ? 'KOVAX Radios · Mi música' : 'Logo de ' + station.name;
     ui.cover.dataset.logo = music ? 'music' : gta ? 'gta' : station.id; ui.cover.style.setProperty('--cover-bg', music ? '#101214' : station.background);
     ui.caption.textContent = music ? 'TU COLECCIÓN. A TU RITMO.' : station.caption;
-    ui.format.textContent = isDrive() ? 'GOOGLE DRIVE' : music ? 'MP3 · ARCHIVO' : station.format + ' · LIVE';
-    $('player-kind').textContent = music ? 'MI MÚSICA' : gta ? 'GTA RADIO · EN DIRECTO' : 'RADIO EN DIRECTO';
+    ui.format.textContent = isDrive() ? 'GOOGLE DRIVE' : music ? 'MP3 · ARCHIVO' : station.format + (station.recording ? ' · BUCLE' : ' · LIVE');
+    $('player-kind').textContent = music ? 'MI MÚSICA' : gta ? station.recording ? 'GTA RADIO · GRABACIÓN' : 'GTA RADIO · EN DIRECTO' : 'RADIO EN DIRECTO';
     const list = music ? TRACKS : gta ? GTA_STATIONS.filter(s => s.game === gtaGame) : STATIONS;
     ui.counter.textContent = `${String(list.indexOf(selected) + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     ui.official.href = music ? track.website || track.url : station.website;
-    $('source-link-text').textContent = isDrive() ? 'Ver en Google Drive' : music ? 'Abrir MP3' : gta ? 'Fuente: gtaradio.net' : 'Web de la emisora';
-    ui.official.setAttribute('aria-label', isDrive() ? 'Abrir mix en Google Drive' : music ? 'Abrir archivo MP3 en otra pestaña' : gta ? 'Abrir ' + gameName(station.game) + ' en gtaradio.net' : 'Abrir web oficial de ' + station.name + ' en otra pestaña');
+    $('source-link-text').textContent = isDrive() ? 'Ver en Google Drive' : music ? 'Abrir MP3' : gta ? 'Fuente: ' + (station.provider || 'gtaradio.net') : 'Web de la emisora';
+    ui.official.setAttribute('aria-label', isDrive() ? 'Abrir mix en Google Drive' : music ? 'Abrir archivo MP3 en otra pestaña' : gta ? 'Abrir ' + gameName(station.game) + ' en ' + (station.provider || 'gtaradio.net') : 'Abrir web oficial de ' + station.name + ' en otra pestaña');
     $('previous-station').setAttribute('aria-label', music ? 'Mix anterior' : 'Emisora anterior');
     $('next-station').setAttribute('aria-label', music ? 'Mix siguiente' : 'Emisora siguiente');
     $('previous-station').title = music ? 'Mix anterior' : 'Emisora anterior'; $('next-station').title = music ? 'Mix siguiente' : 'Emisora siguiente';
@@ -610,7 +611,7 @@
     if (isDrive()) { stop('Reproductor detenido. Vuelve a cargarlo para escuchar.'); return; }
     if (isMusic()) { playIntent = false; clearTimeout(loadTimeout); audio.pause(); rememberPosition(); }
     else releaseAudio();
-    ui.error.hidden = true; setState('paused', isMusic() ? 'En pausa. Continúa donde lo dejaste.' : 'En pausa. Al volver, escucharás la señal en directo.'); savePreferences();
+    ui.error.hidden = true; setState('paused', isMusic() ? 'En pausa. Continúa donde lo dejaste.' : isGTA() && gtaCurrent.recording ? 'En pausa. Al volver, la grabación comenzará de nuevo.' : 'En pausa. Al volver, escucharás la señal en directo.'); savePreferences();
   }
   function fail(message) {
     releaseAudio(); ui.errorText.textContent = message; ui.error.hidden = false;
@@ -660,7 +661,7 @@
     try {
       for (const [action, handler] of Object.entries({ play, pause, stop: () => stop(), previoustrack: () => stepSelection(-1), nexttrack: () => stepSelection(1) })) { try { navigator.mediaSession.setActionHandler(action, handler); } catch { /* Optional action. */ } }
       const music = isMusic(), station = signal(), src = music ? track.artwork : station.image;
-      if ('MediaMetadata' in window) navigator.mediaSession.metadata = new MediaMetadata({ title: music ? track.title : station.name + ' · En directo', artist: music ? track.subtitle : isGTA() ? gameName(station.game) + ' · ' + station.genre : station.frequency + ' ' + station.band + ' · ' + station.location, album: music ? 'KOVAX · Mi música' : isGTA() ? 'KOVAX · GTA Radio' : 'KOVAX Radio', artwork: [{ src: new URL(src, document.baseURI).href, type: src.endsWith('.svg') ? 'image/svg+xml' : 'image/png' }] });
+      if ('MediaMetadata' in window) navigator.mediaSession.metadata = new MediaMetadata({ title: music ? track.title : station.name + (station.recording ? ' · GTA Radio' : ' · En directo'), artist: music ? track.subtitle : isGTA() ? gameName(station.game) + ' · ' + station.genre : station.frequency + ' ' + station.band + ' · ' + station.location, album: music ? 'KOVAX · Mi música' : isGTA() ? 'KOVAX · GTA Radio' : 'KOVAX Radio', artwork: [{ src: new URL(src, document.baseURI).href, type: src.endsWith('.svg') ? 'image/svg+xml' : src.endsWith('.webp') ? 'image/webp' : 'image/png' }] });
       for (const [action, handler] of Object.entries({ seekto: data => seekTo(data.seekTime), seekbackward: data => seekTo(audio.currentTime - (data.seekOffset || 10)), seekforward: data => seekTo(audio.currentTime + (data.seekOffset || 10)) })) {
         try { navigator.mediaSession.setActionHandler(action, music ? handler : null); } catch { /* Unsupported action. */ }
       }
@@ -684,6 +685,7 @@
     const replacement = document.createElement('audio'); replacement.id = 'radio-audio'; replacement.preload = 'none'; replacement.setAttribute('playsinline', '');
     audio.replaceWith(replacement); audio = replacement;
     const a = audio, token = request, music = isMusic(), selectedTrack = track;
+    a.loop = isGTA() && signal().recording === true;
     if (music) a.dataset.trackId = track.id;
     try { a.volume = volume / 100; } catch { /* iOS uses hardware volume. */ }
     a.muted = muted || volume === 0;
@@ -697,7 +699,7 @@
     });
     a.addEventListener('durationchange', () => { if (active() && music) updateProgress(); });
     a.addEventListener('timeupdate', () => { if (active() && music) updateProgress(); });
-    a.addEventListener('playing', () => { if (!active() || !playIntent) return; clearTimeout(loadTimeout); setState('playing', music ? 'Tu mix está sonando.' : 'Escuchando en directo.'); updateProgress(); });
+    a.addEventListener('playing', () => { if (!active() || !playIntent) return; clearTimeout(loadTimeout); setState('playing', music ? 'Tu mix está sonando.' : a.loop ? 'Escuchando GTA Radio.' : 'Escuchando en directo.'); updateProgress(); });
     a.addEventListener('waiting', () => { if (!active() || !playIntent) return; setState('loading', music ? 'Cargando audio…' : 'Recuperando la señal…'); armTimeout(token); });
     a.addEventListener('error', () => { if (!active()) return; fail(music ? 'Este MP3 no está disponible. Reintenta o abre el enlace de la fuente.' : 'La señal no está disponible en este momento. Prueba de nuevo o abre la web de la emisora.'); });
     a.addEventListener('ended', () => { if (!active()) return; if (music) handleMusicEnded(); else fail('La transmisión terminó. Pulsa volver a intentar para conectar otra vez.'); });
@@ -785,12 +787,13 @@
     $('welcome-eyebrow').textContent = music ? 'TU COLECCIÓN, TU MOMENTO' : gta ? 'OTRA CIUDAD, OTRA FRECUENCIA' : 'PONLE SONIDO A TU DÍA';
     $('welcome-title').replaceChildren(document.createTextNode(music ? 'Escucha a tu ' : gta ? 'Vuelve a ' : 'Encuentra tu '));
     const emphasis = document.createElement('em'); emphasis.textContent = music ? 'ritmo.' : gta ? gameLabel(gtaGame) + '.' : 'frecuencia.'; $('welcome-title').append(emphasis);
-    $('welcome-description').textContent = music ? 'Cuatro mixes de salsa para quedarte un rato.' : gta ? `${GTA_STATIONS.filter(s => s.game === gtaGame).length} emisoras. El dial de siempre, a un play de distancia.` : 'Música, noticias y compañía. Tú eliges qué suena.';
-    $('mode-note').textContent = isDrive() ? 'Pausa, avance y volumen en Drive. El cambio de mix o de modo detiene el audio.' : music ? 'Un mix completo. Pausa, avanza y vuelve a tus momentos.' : gta ? 'Señal continua de gtaradio.net. Al volver, sintonizas lo que está sonando.' : 'Una señal en vivo, sin adelantar ni retroceder.';
+    $('welcome-description').textContent = music ? 'Cuatro mixes de salsa para quedarte un rato.' : gta ? gtaGame === 'vi' ? '30 selecciones de gtamusic.fun: emisoras, mix y pódcasts.' : `${GTA_STATIONS.filter(s => s.game === gtaGame).length} emisoras. El dial de siempre, a un play de distancia.` : 'Música, noticias y compañía. Tú eliges qué suena.';
+    $('mode-note').textContent = isDrive() ? 'Pausa, avance y volumen en Drive. El cambio de mix o de modo detiene el audio.' : music ? 'Un mix completo. Pausa, avanza y vuelve a tus momentos.' : gta ? gtaCurrent.recording ? 'Catálogo no oficial de gtamusic.fun. Grabaciones en bucle; al volver comienzan de nuevo.' : 'Señal continua de gtaradio.net. Al volver, sintonizas lo que está sonando.' : 'Una señal en vivo, sin adelantar ni retroceder.';
     $('gta-game').value = gtaGame;
     $('gta-count').textContent = String(GTA_STATIONS.filter(s => s.game === gtaGame).length).padStart(2, '0');
     $('gta-game-name').textContent = gameLabel(gtaGame);
     $('gta-source').href = gtaCurrent?.website || 'https://gtaradio.net/en';
+    $('gta-source').textContent = (gtaCurrent?.provider || 'gtaradio.net') + ' ↗';
     renderSelection(); renderOptions(); renderVolume();
   }
   function changeMode(next) {
@@ -845,7 +848,7 @@
   $('station-count').textContent = String(STATIONS.length).padStart(2, '0'); $('music-count').textContent = String(TRACKS.length).padStart(2, '0');
   [...new Set(STATIONS.map(s => s.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')).forEach(name => { const option = document.createElement('option'); option.value = name; option.textContent = name; $('station-region').append(option); });
   for (const category of CATALOG.genres) { const count = TRACKS.filter(t => t.genre === category.id).length; const option = document.createElement('option'); option.value = category.id; option.textContent = `${category.name} · ${count || 'Próximamente'}`; option.disabled = !count; $('music-genre').append(option); }
-  for (const game of GTA_CATALOG.games) { const count = GTA_STATIONS.filter(s => s.game === game.id).length; const option = document.createElement('option'); option.value = game.id; option.textContent = `${game.name} · ${count ? count + ' emisoras' : 'Próximamente'}`; option.disabled = !count; $('gta-game').append(option); }
+  for (const game of GTA_CATALOG.games) { const count = GTA_STATIONS.filter(s => s.game === game.id).length; const option = document.createElement('option'); option.value = game.id; option.textContent = `${game.name} · ${count ? count + ' ' + gameUnit(game.id) : 'Próximamente'}`; option.disabled = !count; $('gta-game').append(option); }
   shuffleBag = shuffledOthers(); renderMode(); renderVolume(); updateClock(); setState('idle', 'Todo listo. Dale play.');
   if (isDrive()) loadDrive();
   setInterval(() => { checkSleep(); updateClock(); }, 1000);

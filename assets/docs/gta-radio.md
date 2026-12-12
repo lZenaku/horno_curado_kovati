@@ -95,3 +95,48 @@ Los logos de V provienen de los archivos originales enlazados en [Radios de Gran
 | Music Locker Radio | [Logo original](https://static.wikia.nocookie.net/esgta/images/6/63/MusicLockerRadio-Logo.png/revision/latest?cb=20201211035806) |
 | Media Player | [Logo original](https://static.wikia.nocookie.net/esgta/images/e/ea/ReproductorLogoGTAO.png/revision/latest?cb=20210728195932) |
 | MOTOMAMI Los Santos | [Logo original](https://static.wikia.nocookie.net/esgta/images/4/41/MOTOMAMI_Los_Santos_logo_GTA-O.svg/revision/latest?cb=20240710154510) |
+
+## GTA VI: catálogo de gtamusic.fun
+
+Se añaden las 30 selecciones publicadas en [GTA 6 Radio Stations, gtamusic.fun](https://gtamusic.fun/gta-6-radio-stations/): 24 emisoras, el mix The Sniper of La Perle y cinco pódcasts. El catálogo procede del objeto vi del módulo público index-CG3IUaCO.js. Su reproductor construye la fuente nativa con https://audio.gtamusic.fun/stations/ seguido del identificador yt y .m4a (funciones Do y Et). Las 30 fuentes respondieron HTTP 206, audio/mp4, con cabecera M4A válida. Solo se leyó una muestra y se canceló la conexión; no se copia el audio al repositorio. El registro local es work/vi-stream-checks.json. La disponibilidad depende del proveedor.
+
+Las fuentes son grabaciones completas. Solo las nuevas entradas llevan recording:true; el elemento de audio se crea con loop para repetirlas, y se etiqueta como grabación, sin presentarlas como una señal en directo. Al pausar y reanudar se inicia de nuevo. Los demás juegos mantienen su comportamiento de señal continua. El proveedor y los enlaces del reproductor siguen a la selección actual; al salir de VI vuelven a gtaradio.net. Los pódcasts llevan su género y se pueden buscar por ese término. El selector muestra «30 selecciones» para incluir estos formatos.
+
+Se usan los 10 logos disponibles en la tabla de [Radios de Grand Theft Auto VI, Grand Theft Encyclopedia](https://gta.fandom.com/es/wiki/Radios_de_Grand_Theft_Auto_VI). Para las otras 20 entradas se conserva la imagen del proveedor, cuya página de créditos indica que parte de su material es de fans. Todos se alojan localmente en gta-vi/. La wiki avisa que su artículo está en desarrollo y puede contener información especulativa; KOVAX identifica esta selección como catálogo no oficial de gtamusic.fun, sin afirmar confirmación por Rockstar. Los logotipos y audios pertenecen a sus respectivos titulares. La paleta de VI combina violeta con durazno, inspirada en el atardecer de Leonida.
+
+Se conservan las 86 entradas anteriores, sus imágenes e identificadores, las radios peruanas y el catálogo de Google Drive. Favoritos, búsqueda, volumen, temporizador y Media Session se comparten con el reproductor existente.
+
+### Fuentes de los logos de GTA VI
+
+| Selección | Procedencia | Archivo original |
+| --- | --- | --- |
+| Flash FM | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/e/e9/Flash_FM_Logo_GTA-VI.png/revision/latest?cb=20261008201626) |
+| Cocoteo FM | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/f/f6/Cocoteo_FM_Logo.png/revision/latest?cb=20261008182500) |
+| Dirty South Classics | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/9/94/Dirty_South_Classics_Logo.png/revision/latest?cb=20261008181121) |
+| Back Country Radio | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/6/6e/Back_Country_Radio_Logo.png/revision/latest?cb=20261008174929) |
+| AfroBank FM | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/a/ab/AfroBank_FM_Logo.png/revision/latest?cb=20261008183355) |
+| The Chamber 106.6 | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/f/ff/The_Chamber_106.6_Logo.png/revision/latest?cb=20261008175954) |
+| Vice City FM | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/vice-city-fm.webp) |
+| V-Rock | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/4/4c/VROCKGTAVI.webp/revision/latest?cb=20261119183303) |
+| Emotion 98.3 | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/emotion-98-3.webp) |
+| VCRR | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/vcrr.webp) |
+| Honey FM | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/9/9d/HoneyFM.webp/revision/latest?cb=20261129055518) |
+| Stockyard FM | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/stockyard-fm.webp) |
+| Worldwide FM | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/worldwide-fm.webp) |
+| CircoLoco Records Radio | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/1/19/Circolocoradio.webp/revision/latest?cb=20261126162350) |
+| Kaleidoscope FM | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/kaleidoscope-fm.webp) |
+| Radio La Ola | Grand Theft Encyclopedia | [Logo](https://static.wikia.nocookie.net/esgta/images/0/09/LaOla-GTAVI-Logo.webp/revision/latest?cb=20261123014724) |
+| Radio On-U | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/radio-on-u.webp) |
+| Gloriana Blues Radio | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/gloriana-blues-radio.webp) |
+| Leonida Jazz Radio | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/leonida-jazz-radio.webp) |
+| Symphony FM | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/symphony-fm.webp) |
+| The Vault Radio | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/the-vault-radio.webp) |
+| Thrillbilly Mud Club Radio | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/thrillbilly-mud-club-radio.webp) |
+| WKTT | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/wktt.webp) |
+| The Wipe | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/the-wipe.webp) |
+| The Sniper of La Perle | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/the-sniper-of-la-perle.webp) |
+| Drunk Kings | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/drunk-kings.webp) |
+| Final Act | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/final-act.webp) |
+| Fuck, Marry, Murder | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/fuck-marry-murder.webp) |
+| The Safe Trap | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/the-safe-trap.webp) |
+| Vice City True Stories | gtamusic.fun | [Logo](https://gtamusic.fun/logos/vi/vice-city-true-stories.webp) |
