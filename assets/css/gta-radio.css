@@ -35,3 +35,27 @@ body[data-mode=gta][data-gta-game=sa] .cover-orbit:after{border-color:#c6a57115}
 body[data-mode=gta][data-gta-game=sa] .library-foot .small-dot{background:#b5d88b}
 body[data-mode=gta][data-gta-game=sa] #gta-library .library-foot a{color:#c6cbb1}
 body[data-mode=gta][data-gta-game=sa] .cover-caption{color:#c3b490}
+
+/* Liberty City: amber for GTA III, cool steel and charcoal for GTA IV. */
+body[data-mode=gta][data-gta-game=iii]{--accent:#f2cf77;--accent-soft:#352e22}
+body[data-mode=gta][data-gta-game=iii] .player:before{background:radial-gradient(ellipse at 18% 35%,#bc89301c,transparent 60%),radial-gradient(ellipse at 85% 5%,#657a9117,transparent 55%)}
+body[data-mode=gta][data-gta-game=iii] .player{border-color:#554a35}
+body[data-mode=gta][data-gta-game=iii] .station-row.selected{background:#302a20;border-color:#7b6841}
+body[data-mode=gta][data-gta-game=iii] .filter.active{border-color:#7b6841}
+body[data-mode=gta][data-gta-game=iii] .play-button:hover{background:#ffe1a0}
+body[data-mode=gta][data-gta-game=iii] .cover-orbit{border-color:#f2cf771d}
+body[data-mode=gta][data-gta-game=iii] .cover-orbit:after{border-color:#8cacc51a}
+body[data-mode=gta][data-gta-game=iii] .library-foot .small-dot{background:#f2cf77}
+body[data-mode=gta][data-gta-game=iii] #gta-library .library-foot a{color:#d7c6a7}
+body[data-mode=gta][data-gta-game=iii] .cover-caption{color:#c8b88f}
+body[data-mode=gta][data-gta-game=iv]{--accent:#cad7e3;--accent-soft:#29313a}
+body[data-mode=gta][data-gta-game=iv] .player:before{background:radial-gradient(ellipse at 18% 35%,#93a8bb16,transparent 60%),radial-gradient(ellipse at 85% 5%,#ded6c00b,transparent 55%)}
+body[data-mode=gta][data-gta-game=iv] .player{border-color:#48505a}
+body[data-mode=gta][data-gta-game=iv] .station-row.selected{background:#282f35;border-color:#657787}
+body[data-mode=gta][data-gta-game=iv] .filter.active{border-color:#657787}
+body[data-mode=gta][data-gta-game=iv] .play-button:hover{background:#e2eaf0}
+body[data-mode=gta][data-gta-game=iv] .cover-orbit{border-color:#cad7e31d}
+body[data-mode=gta][data-gta-game=iv] .cover-orbit:after{border-color:#e0ded115}
+body[data-mode=gta][data-gta-game=iv] .library-foot .small-dot{background:#cad7e3}
+body[data-mode=gta][data-gta-game=iv] #gta-library .library-foot a{color:#c1ced9}
+body[data-mode=gta][data-gta-game=iv] .cover-caption{color:#b8c2cb}

@@ -1,6 +1,6 @@
 // Add games and stations here. Streams are served directly by gtaradio.net.
 window.KOVAX_GTA_CATALOG = {
-  "version": 2,
+  "version": 3,
   "games": [
     {
       "id": "iii",
@@ -427,6 +427,609 @@ window.KOVAX_GTA_CATALOG = {
       "stream": "https://audio.gtaradio.net/sa/wctr",
       "format": "MP3",
       "website": "https://gtaradio.net/en/sa"
+    },
+    {
+      "id": "iii-head",
+      "game": "iii",
+      "name": "Head Radio",
+      "title": [
+        "Head Radio"
+      ],
+      "genre": "Pop · Soft rock",
+      "tags": [
+        "Pop",
+        "Soft rock"
+      ],
+      "description": "Liberty City vuelve a sonar. Elige tu frecuencia y dale play.",
+      "caption": "LIBERTY CITY · GTA III",
+      "image": "assets/images/radio/gta-iii/head.png",
+      "background": "#f3ecd7",
+      "stream": "https://audio.gtaradio.net/3/head",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/3"
+    },
+    {
+      "id": "iii-class",
+      "game": "iii",
+      "name": "Double Clef FM",
+      "title": [
+        "Double Clef FM"
+      ],
+      "genre": "Clásica",
+      "tags": [
+        "Clásica"
+      ],
+      "description": "Liberty City vuelve a sonar. Elige tu frecuencia y dale play.",
+      "caption": "LIBERTY CITY · GTA III",
+      "image": "assets/images/radio/gta-iii/class.png",
+      "background": "#f3ecd7",
+      "stream": "https://audio.gtaradio.net/3/class",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/3"
+    },
+    {
+      "id": "iii-kjah",
+      "game": "iii",
+      "name": "K-JAH",
+      "title": [
+        "K-JAH"
+      ],
+      "genre": "Dub · Reggae",
+      "tags": [
+        "Dub",
+        "Reggae"
+      ],
+      "description": "Liberty City vuelve a sonar. Elige tu frecuencia y dale play.",
+      "caption": "LIBERTY CITY · GTA III",
+      "image": "assets/images/radio/gta-iii/kjah.png",
+      "background": "#f3ecd7",
+      "stream": "https://audio.gtaradio.net/3/kjah",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/3"
+    },
+    {
+      "id": "iii-rise",
+      "game": "iii",
+      "name": "Rise FM",
+      "title": [
+        "Rise FM"
+      ],
+      "genre": "Trance",
+      "tags": [
+        "Trance"
+      ],
+      "description": "Liberty City vuelve a sonar. Elige tu frecuencia y dale play.",
+      "caption": "LIBERTY CITY · GTA III",
+      "image": "assets/images/radio/gta-iii/rise.png",
+      "background": "#f3ecd7",
+      "stream": "https://audio.gtaradio.net/3/rise",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/3"
+    },
+    {
+      "id": "iii-lips",
+      "game": "iii",
+      "name": "Lips 106",
+      "title": [
+        "Lips 106"
+      ],
+      "genre": "Pop · Retro",
+      "tags": [
+        "Pop",
+        "Retro"
+      ],
+      "description": "Liberty City vuelve a sonar. Elige tu frecuencia y dale play.",
+      "caption": "LIBERTY CITY · GTA III",
+      "image": "assets/images/radio/gta-iii/lips.png",
+      "background": "#f3ecd7",
+      "stream": "https://audio.gtaradio.net/3/lips",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/3"
+    },
+    {
+      "id": "iii-game",
+      "game": "iii",
+      "name": "Game FM",
+      "title": [
+        "Game FM"
+      ],
+      "genre": "Hip-hop",
+      "tags": [
+        "Hip-hop"
+      ],
+      "description": "Liberty City vuelve a sonar. Elige tu frecuencia y dale play.",
+      "caption": "LIBERTY CITY · GTA III",
+      "image": "assets/images/radio/gta-iii/game.png",
+      "background": "#f3ecd7",
+      "stream": "https://audio.gtaradio.net/3/game",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/3"
+    },
+    {
+      "id": "iii-msx",
+      "game": "iii",
+      "name": "MSX FM",
+      "title": [
+        "MSX FM"
+      ],
+      "genre": "Drum and bass",
+      "tags": [
+        "Drum and bass"
+      ],
+      "description": "Liberty City vuelve a sonar. Elige tu frecuencia y dale play.",
+      "caption": "LIBERTY CITY · GTA III",
+      "image": "assets/images/radio/gta-iii/msx.png",
+      "background": "#f3ecd7",
+      "stream": "https://audio.gtaradio.net/3/msx",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/3"
+    },
+    {
+      "id": "iii-flash",
+      "game": "iii",
+      "name": "Flashback 95.6",
+      "title": [
+        "Flashback 95.6"
+      ],
+      "genre": "Pop de los 80",
+      "tags": [
+        "Pop de los 80"
+      ],
+      "description": "Liberty City vuelve a sonar. Elige tu frecuencia y dale play.",
+      "caption": "LIBERTY CITY · GTA III",
+      "image": "assets/images/radio/gta-iii/flash.png",
+      "background": "#f3ecd7",
+      "stream": "https://audio.gtaradio.net/3/flash",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/3"
+    },
+    {
+      "id": "iii-chat",
+      "game": "iii",
+      "name": "Chatterbox FM",
+      "title": [
+        "Chatterbox FM"
+      ],
+      "genre": "Radio hablada",
+      "tags": [
+        "Radio hablada"
+      ],
+      "description": "Liberty City vuelve a sonar. Elige tu frecuencia y dale play.",
+      "caption": "LIBERTY CITY · GTA III",
+      "image": "assets/images/radio/gta-iii/chat.png",
+      "background": "#f3ecd7",
+      "stream": "https://audio.gtaradio.net/3/chat",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/3"
+    },
+    {
+      "id": "iv-afro_beat",
+      "game": "iv",
+      "name": "International Funk 99",
+      "title": [
+        "International Funk 99"
+      ],
+      "genre": "Funk · Afrobeat",
+      "tags": [
+        "Funk",
+        "Afrobeat"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/afro_beat.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/afro_beat",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-babylon",
+      "game": "iv",
+      "name": "Tuff Gong Radio",
+      "title": [
+        "Tuff Gong Radio"
+      ],
+      "genre": "Reggae · Dub",
+      "tags": [
+        "Reggae",
+        "Dub"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/babylon.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/babylon",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-the_vibe",
+      "game": "iv",
+      "name": "The Vibe 98.8",
+      "title": [
+        "The Vibe 98.8"
+      ],
+      "genre": "Soul · R&B",
+      "tags": [
+        "Soul",
+        "R&B"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/the_vibe.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/the_vibe",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-liberty_rock",
+      "game": "iv",
+      "name": "Liberty Rock Radio 97.8",
+      "title": [
+        "Liberty Rock Radio 97.8"
+      ],
+      "genre": "Rock clásico",
+      "tags": [
+        "Rock clásico"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/liberty_rock.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/liberty_rock",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-jazz_nation",
+      "game": "iv",
+      "name": "Jazz Nation Radio 108.5",
+      "title": [
+        "Jazz Nation Radio 108.5"
+      ],
+      "genre": "Jazz",
+      "tags": [
+        "Jazz"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/jazz_nation.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/jazz_nation",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-bobby_konders",
+      "game": "iv",
+      "name": "Massive B Soundsystem 96.9",
+      "title": [
+        "Massive B Soundsystem 96.9"
+      ],
+      "genre": "Dancehall",
+      "tags": [
+        "Dancehall"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/bobby_konders.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/bobby_konders",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-meditation",
+      "game": "iv",
+      "name": "Self Actualization FM",
+      "title": [
+        "Self Actualization FM"
+      ],
+      "genre": "Ambient · Chillout",
+      "tags": [
+        "Ambient",
+        "Chillout"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/meditation.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/meditation",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-k109_the_studio",
+      "game": "iv",
+      "name": "K109 The Studio",
+      "title": [
+        "K109 The Studio"
+      ],
+      "genre": "Disco",
+      "tags": [
+        "Disco"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/k109_the_studio.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/k109_the_studio",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-vcfm",
+      "game": "iv",
+      "name": "Vice City FM",
+      "title": [
+        "Vice City FM"
+      ],
+      "genre": "Pop de los 80",
+      "tags": [
+        "Pop de los 80"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/vcfm.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/vcfm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-wktt",
+      "game": "iv",
+      "name": "We Know The Truth",
+      "title": [
+        "We Know The Truth"
+      ],
+      "genre": "Radio hablada",
+      "tags": [
+        "Radio hablada"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/wktt.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/wktt",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-hardcore",
+      "game": "iv",
+      "name": "Liberty City Hardcore",
+      "title": [
+        "Liberty City Hardcore"
+      ],
+      "genre": "Hardcore · Metal",
+      "tags": [
+        "Hardcore",
+        "Metal"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/hardcore.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/hardcore",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-classical_ambient",
+      "game": "iv",
+      "name": "The Journey",
+      "title": [
+        "The Journey"
+      ],
+      "genre": "Ambient · Chillout",
+      "tags": [
+        "Ambient",
+        "Chillout"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/classical_ambient.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/classical_ambient",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-fusion_fm",
+      "game": "iv",
+      "name": "Fusion FM",
+      "title": [
+        "Fusion FM"
+      ],
+      "genre": "Jazz · Fusión",
+      "tags": [
+        "Jazz",
+        "Fusión"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/fusion_fm.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/fusion_fm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-beat_95",
+      "game": "iv",
+      "name": "The Beat 102.7",
+      "title": [
+        "The Beat 102.7"
+      ],
+      "genre": "Hip-hop · R&B",
+      "tags": [
+        "Hip-hop",
+        "R&B"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/beat_95.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/beat_95",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-ramjamfm",
+      "game": "iv",
+      "name": "Ram Jam FM",
+      "title": [
+        "Ram Jam FM"
+      ],
+      "genre": "Reggae · Dancehall",
+      "tags": [
+        "Reggae",
+        "Dancehall"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/ramjamfm.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/ramjamfm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-dance_rock",
+      "game": "iv",
+      "name": "Radio Broker",
+      "title": [
+        "Radio Broker"
+      ],
+      "genre": "Rock alternativo",
+      "tags": [
+        "Rock alternativo"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/dance_rock.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/dance_rock",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-vladivostok",
+      "game": "iv",
+      "name": "Vladivostok FM",
+      "title": [
+        "Vladivostok FM"
+      ],
+      "genre": "Europa del Este · Dance",
+      "tags": [
+        "Europa del Este",
+        "Dance"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/vladivostok.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/vladivostok",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-plr",
+      "game": "iv",
+      "name": "Public Liberty Radio",
+      "title": [
+        "Public Liberty Radio"
+      ],
+      "genre": "Radio hablada",
+      "tags": [
+        "Radio hablada"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/plr.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/plr",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-san_juan_sounds",
+      "game": "iv",
+      "name": "San Juan Sounds",
+      "title": [
+        "San Juan Sounds"
+      ],
+      "genre": "Latino · Reguetón",
+      "tags": [
+        "Latino",
+        "Reguetón"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/san_juan_sounds.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/san_juan_sounds",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-dance_mix",
+      "game": "iv",
+      "name": "Electro Choc",
+      "title": [
+        "Electro Choc"
+      ],
+      "genre": "Electro house",
+      "tags": [
+        "Electro house"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/dance_mix.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/dance_mix",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-ny_classics",
+      "game": "iv",
+      "name": "The Classics 104.1",
+      "title": [
+        "The Classics 104.1"
+      ],
+      "genre": "Hip-hop clásico",
+      "tags": [
+        "Hip-hop clásico"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/ny_classics.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/ny_classics",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "iv-lazlow",
+      "game": "iv",
+      "name": "Integrity 2.0",
+      "title": [
+        "Integrity 2.0"
+      ],
+      "genre": "Radio hablada",
+      "tags": [
+        "Radio hablada"
+      ],
+      "description": "El dial de Liberty City, con las señales de GTA IV y Episodes.",
+      "caption": "LIBERTY CITY · GTA IV + EPISODES",
+      "image": "assets/images/radio/gta-iv/lazlow.png",
+      "background": "#e8e8e3",
+      "stream": "https://audio.gtaradio.net/4/lazlow",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/4"
     }
   ]
 };

@@ -447,6 +447,7 @@
   const item = () => isMusic() ? track : signal();
   const itemName = () => isMusic() ? track?.title || 'Mi música' : signal()?.name || 'GTA Radio';
   const gameName = id => GTA_CATALOG.games.find(g => g.id === id)?.name || 'GTA Radio';
+  const gameLabel = id => ['iii', 'iv', 'v'].includes(id) ? gameName(id) : gameName(id).replace(/^GTA /, '');
   const genreName = id => CATALOG.genres.find(g => g.id === id)?.name || 'Mi música';
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function savePreferences() {
@@ -783,12 +784,12 @@
     $('brand-mode').textContent = music ? 'MÚSICA' : gta ? 'GTA RADIO' : 'RADIO';
     $('welcome-eyebrow').textContent = music ? 'TU COLECCIÓN, TU MOMENTO' : gta ? 'OTRA CIUDAD, OTRA FRECUENCIA' : 'PONLE SONIDO A TU DÍA';
     $('welcome-title').replaceChildren(document.createTextNode(music ? 'Escucha a tu ' : gta ? 'Vuelve a ' : 'Encuentra tu '));
-    const emphasis = document.createElement('em'); emphasis.textContent = music ? 'ritmo.' : gta ? gameName(gtaGame).replace(/^GTA /, '') + '.' : 'frecuencia.'; $('welcome-title').append(emphasis);
+    const emphasis = document.createElement('em'); emphasis.textContent = music ? 'ritmo.' : gta ? gameLabel(gtaGame) + '.' : 'frecuencia.'; $('welcome-title').append(emphasis);
     $('welcome-description').textContent = music ? 'Cuatro mixes de salsa para quedarte un rato.' : gta ? `${GTA_STATIONS.filter(s => s.game === gtaGame).length} emisoras. El dial de siempre, a un play de distancia.` : 'Música, noticias y compañía. Tú eliges qué suena.';
     $('mode-note').textContent = isDrive() ? 'Pausa, avance y volumen en Drive. El cambio de mix o de modo detiene el audio.' : music ? 'Un mix completo. Pausa, avanza y vuelve a tus momentos.' : gta ? 'Señal continua de gtaradio.net. Al volver, sintonizas lo que está sonando.' : 'Una señal en vivo, sin adelantar ni retroceder.';
     $('gta-game').value = gtaGame;
     $('gta-count').textContent = String(GTA_STATIONS.filter(s => s.game === gtaGame).length).padStart(2, '0');
-    $('gta-game-name').textContent = gameName(gtaGame).replace(/^GTA /, '');
+    $('gta-game-name').textContent = gameLabel(gtaGame);
     $('gta-source').href = gtaCurrent?.website || 'https://gtaradio.net/en';
     renderSelection(); renderOptions(); renderVolume();
   }
