@@ -59,3 +59,27 @@ body[data-mode=gta][data-gta-game=iv] .cover-orbit:after{border-color:#e0ded115}
 body[data-mode=gta][data-gta-game=iv] .library-foot .small-dot{background:#cad7e3}
 body[data-mode=gta][data-gta-game=iv] #gta-library .library-foot a{color:#c1ced9}
 body[data-mode=gta][data-gta-game=iv] .cover-caption{color:#b8c2cb}
+
+/* GTA V: Los Santos green; VCS: turquoise and violet neon, 1984. */
+body[data-mode=gta][data-gta-game=v]{--accent:#a9dfa1;--accent-soft:#23372b}
+body[data-mode=gta][data-gta-game=v] .player:before{background:radial-gradient(ellipse at 18% 35%,#5bb66b20,transparent 60%),radial-gradient(ellipse at 85% 5%,#e5d8a914,transparent 55%)}
+body[data-mode=gta][data-gta-game=v] .player{border-color:#3f5a49}
+body[data-mode=gta][data-gta-game=v] .station-row.selected{background:#22352b;border-color:#548467}
+body[data-mode=gta][data-gta-game=v] .filter.active{border-color:#548467}
+body[data-mode=gta][data-gta-game=v] .play-button:hover{background:#c8f0bc}
+body[data-mode=gta][data-gta-game=v] .cover-orbit{border-color:#a9dfa121}
+body[data-mode=gta][data-gta-game=v] .cover-orbit:after{border-color:#e5d8a91a}
+body[data-mode=gta][data-gta-game=v] .library-foot .small-dot{background:#a9dfa1}
+body[data-mode=gta][data-gta-game=v] #gta-library .library-foot a{color:#bed8b9}
+body[data-mode=gta][data-gta-game=v] .cover-caption{color:#b4cba8}
+body[data-mode=gta][data-gta-game=vcs]{--accent:#83e0e2;--accent-soft:#21363b}
+body[data-mode=gta][data-gta-game=vcs] .player:before{background:radial-gradient(ellipse at 18% 35%,#66cfdc21,transparent 60%),radial-gradient(ellipse at 85% 5%,#b17de729,transparent 55%)}
+body[data-mode=gta][data-gta-game=vcs] .player{border-color:#425463}
+body[data-mode=gta][data-gta-game=vcs] .station-row.selected{background:#25333f;border-color:#6b7eaf}
+body[data-mode=gta][data-gta-game=vcs] .filter.active{border-color:#6b7eaf}
+body[data-mode=gta][data-gta-game=vcs] .play-button:hover{background:#b1f0ee}
+body[data-mode=gta][data-gta-game=vcs] .cover-orbit{border-color:#83e0e225}
+body[data-mode=gta][data-gta-game=vcs] .cover-orbit:after{border-color:#bc96ed24}
+body[data-mode=gta][data-gta-game=vcs] .library-foot .small-dot{background:#bc96ed}
+body[data-mode=gta][data-gta-game=vcs] #gta-library .library-foot a{color:#b1c6e9}
+body[data-mode=gta][data-gta-game=vcs] .cover-caption{color:#b6a5da}

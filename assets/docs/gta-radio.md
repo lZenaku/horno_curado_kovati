@@ -26,7 +26,7 @@ GTA III y GTA IV se incorporan con las nueve y veintidós señales publicadas po
 
 Las imágenes originales se guardan en assets/images/radio/gta-iii/ y gta-iv/. Géneros contrastados con [Grand Theft Wiki, GTA III](https://www.grandtheftwiki.com/GTA_III_soundtrack) y [Grand Theft Wiki, GTA IV](https://www.grandtheftwiki.com/Radio_Stations_in_GTA_IV). Se conservan sin cambios las 20 entradas de Vice City y San Andreas y el catálogo de Google Drive. El motor compartido solo ajusta las etiquetas de los juegos con números romanos para mostrar «GTA III» y «GTA IV» completos en el encabezado y el pie. GTA III recibe acentos ámbar; GTA IV, gris acero sobre carbón. Las paletas existentes permanecen iguales y solo se activan los estilos del juego seleccionado.
 
-Editar assets/js/gta-catalog.js: games contiene los juegos; stations contiene sus emisoras. Cada emisora lleva id único, game (id de games), name, title (array), genre, tags, description, caption, image, background, stream HTTPS, format y website. El selector habilita un juego cuando existe al menos una emisora en su catálogo. Vice City Stories y GTA V siguen como Próximamente.
+Editar assets/js/gta-catalog.js: games contiene los juegos; stations contiene sus emisoras. Cada emisora lleva id único, game (id de games), name, title (array), genre, tags, description, caption, image, background, stream HTTPS, format y website. El selector habilita un juego cuando existe al menos una emisora en su catálogo. Vice City Stories y GTA V también están disponibles (9 y 26 señales).
 
 Después de modificar el catálogo, incrementar la versión del script en radio.html. No es necesario modificar los controles ni el catálogo de emisoras peruanas o el de MP3. La disponibilidad de las señales depende del proveedor; no se añaden proxies para eludir restricciones.
 
@@ -58,3 +58,40 @@ Los 19 logotipos del juego base se sustituyen por los archivos originales enlaza
 | Vice City FM | [PNG](https://static.wikia.nocookie.net/esgta/images/f/fc/Vice_City_FM.png/revision/latest?cb=20240624161145) |
 | Ram Jam FM | [PNG](https://static.wikia.nocookie.net/esgta/images/1/1b/RamJam_FM.png/revision/latest?cb=20230515094347) |
 | Self Actualization FM | [PNG](https://static.wikia.nocookie.net/esgta/images/f/fa/SelfActualizationFM.png/revision/latest?cb=20131226135854) |
+
+## GTA V y Vice City Stories
+
+Se incorporan las 26 señales que ofrece [gtaradio.net para GTA V](https://gtaradio.net/en/5), incluidas las de GTA Online, y las 9 de [Vice City Stories](https://gtaradio.net/en/vcs). Los nombres e identificadores de V proceden de los botones data-station de su reproductor público; 5-DPNFu9t7.js declara el host y la ruta /5/ID. VCS utiliza live-stations-DSOyoN5l.js y vcs-CcuVM3GD.js con /vcs/ID. Se comprobó HTTP 200 y audio/mpeg leyendo una muestra de cada señal y cancelando de inmediato; el audio no se almacena en GitHub. El registro local es work/v-vcs-stream-checks.json. Media Player es la señal que ofrece el proveedor para la selección de mixes de GTA Online; Self Radio no se incluye porque es música personalizada local, sin señal del proveedor.
+
+Los logos de V provienen de los archivos originales enlazados en [Radios de Grand Theft Auto V, Grand Theft Encyclopedia](https://gta.fandom.com/es/wiki/Radios_de_Grand_Theft_Auto_V), guardados en SVG y WebP bajo gta-v/. Los de VCS se guardan desde los recursos públicos del proveedor bajo gta-vcs/. GTA y los logotipos pertenecen a sus respectivos titulares. V recibe verde Los Santos sobre carbón; VCS, turquesa y violeta de neón. Se conserva el motor de reproducción, los favoritos y las 51 emisoras GTA previas, además de las radios peruanas y Mi música.
+
+### Archivos originales de los logos de GTA V
+
+| Emisora | Fuente |
+| --- | --- |
+| Los Santos Rock Radio | [Logo original](https://static.wikia.nocookie.net/esgta/images/e/e3/Los_Santos_Rock_Radio_logo_GTA-V.svg/revision/latest?cb=20240710144025) |
+| Non-Stop-Pop FM | [Logo original](https://static.wikia.nocookie.net/esgta/images/8/87/Non_Stop_Pop_FM_logo_GTA-V.svg/revision/latest?cb=20240710145314) |
+| Radio Los Santos | [Logo original](https://static.wikia.nocookie.net/esgta/images/8/83/Radio_Los_Santos_logo_GTA-V.svg/revision/latest?cb=20240710111144) |
+| Channel X | [Logo original](https://static.wikia.nocookie.net/esgta/images/5/5e/Radio_X_logo_GTA-V.svg/revision/latest?cb=20240710145842) |
+| West Coast Talk Radio | [Logo original](https://static.wikia.nocookie.net/esgta/images/f/ff/WCTR_95.6_logo_GTA-V.svg/revision/latest?cb=20240710150534) |
+| Rebel Radio | [Logo original](https://static.wikia.nocookie.net/esgta/images/d/da/Rebel_Radio_logo_GTA-V.svg/revision/latest?cb=20240710153056) |
+| Soulwax FM | [Logo original](https://static.wikia.nocookie.net/esgta/images/0/06/Soulwax_FM_logo_GTA-V.svg/revision/latest?cb=20240710152319) |
+| East Los FM | [Logo original](https://static.wikia.nocookie.net/esgta/images/d/d0/East_Los_FM_logo_GTA-V.svg/revision/latest?cb=20240710151923) |
+| West Coast Classics | [Logo original](https://static.wikia.nocookie.net/esgta/images/8/88/West_Coast_Classics_logo_GTA-V.svg/revision/latest?cb=20240710111649) |
+| Blaine County Radio | [Logo original](https://static.wikia.nocookie.net/esgta/images/0/05/Blaine_County_Talk_Radio_logo_GTA-V.svg/revision/latest?cb=20240710151140) |
+| The Blue Ark | [Logo original](https://static.wikia.nocookie.net/esgta/images/2/2e/The_Blue_Ark_logo_GTA-V.svg/revision/latest?cb=20240710124932) |
+| Worldwide FM | [Logo original](https://static.wikia.nocookie.net/esgta/images/2/25/Worldwide_FM_logo_GTA-V.svg/revision/latest?cb=20240710131318) |
+| FlyLo FM | [Logo original](https://static.wikia.nocookie.net/esgta/images/3/3b/FlyLo_FM_logo_GTA-V.svg/revision/latest?cb=20240710131734) |
+| The Lowdown 91.1 | [Logo original](https://static.wikia.nocookie.net/esgta/images/d/d1/The_Lowdown_91.1_logo_GTA-V.svg/revision/latest?cb=20240710123549) |
+| Radio Mirror Park | [Logo original](https://static.wikia.nocookie.net/esgta/images/3/39/Radio_Mirror_Park_logo_GTA-V.svg/revision/latest?cb=20240710133042) |
+| Space 103.2 | [Logo original](https://static.wikia.nocookie.net/esgta/images/a/a4/Space_103.2_logo_GTA-V.svg/revision/latest?cb=20240710133506) |
+| Vinewood Boulevard Radio | [Logo original](https://static.wikia.nocookie.net/esgta/images/a/a6/Vinewood_Boulevard_Radio_logo_GTA-V.svg/revision/latest?cb=20240710143339) |
+| The Lab | [Logo original](https://static.wikia.nocookie.net/esgta/images/5/53/The_Lab_logo_GTA-V.svg/revision/latest?cb=20240710153649) |
+| blonded Los Santos 97.8 FM | [Logo original](https://static.wikia.nocookie.net/esgta/images/b/bf/Blonded_Los_Santos_97.8_FM_logo_GTA-V.svg/revision/latest?cb=20240710154246) |
+| Los Santos Underground Radio | [Logo original](https://static.wikia.nocookie.net/esgta/images/7/76/LSUR_logo_GTA-O.svg/revision/latest?cb=20240710155951) |
+| iFruit Radio | [Logo original](https://static.wikia.nocookie.net/esgta/images/b/b6/IFruitRadio-GTAO.png/revision/latest?cb=20191212032214) |
+| Still Slipping Los Santos | [Logo original](https://static.wikia.nocookie.net/esgta/images/4/4c/Still_Slipping_Los_Santos_logo_GTA-O.svg/revision/latest?cb=20240710130324) |
+| Kult FM | [Logo original](https://static.wikia.nocookie.net/esgta/images/f/f7/KultFM-GTAO-Logo2.png/revision/latest?cb=20230515101114) |
+| Music Locker Radio | [Logo original](https://static.wikia.nocookie.net/esgta/images/6/63/MusicLockerRadio-Logo.png/revision/latest?cb=20201211035806) |
+| Media Player | [Logo original](https://static.wikia.nocookie.net/esgta/images/e/ea/ReproductorLogoGTAO.png/revision/latest?cb=20210728195932) |
+| MOTOMAMI Los Santos | [Logo original](https://static.wikia.nocookie.net/esgta/images/4/41/MOTOMAMI_Los_Santos_logo_GTA-O.svg/revision/latest?cb=20240710154510) |

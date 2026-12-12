@@ -1,6 +1,6 @@
 // Add games and stations here. Streams are served directly by gtaradio.net.
 window.KOVAX_GTA_CATALOG = {
-  "version": 4,
+  "version": 5,
   "games": [
     {
       "id": "iii",
@@ -1030,6 +1030,710 @@ window.KOVAX_GTA_CATALOG = {
       "stream": "https://audio.gtaradio.net/4/lazlow",
       "format": "MP3",
       "website": "https://gtaradio.net/en/4"
+    },
+    {
+      "id": "v-los-santos-rock-radio",
+      "game": "v",
+      "name": "Los Santos Rock Radio",
+      "title": [
+        "Los Santos Rock Radio"
+      ],
+      "genre": "Rock clásico · Pop Rock",
+      "tags": [
+        "Rock clásico",
+        "Pop Rock"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/los-santos-rock-radio-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/los-santos-rock-radio",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-non-stop-pop-fm",
+      "game": "v",
+      "name": "Non-Stop-Pop FM",
+      "title": [
+        "Non-Stop-Pop FM"
+      ],
+      "genre": "Pop 80's · 90's · 2000",
+      "tags": [
+        "Pop 80's",
+        "90's",
+        "2000"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/non-stop-pop-fm-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/non-stop-pop-fm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-radio-los-santos",
+      "game": "v",
+      "name": "Radio Los Santos",
+      "title": [
+        "Radio Los Santos"
+      ],
+      "genre": "Rap · Hip Hop",
+      "tags": [
+        "Rap",
+        "Hip Hop"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/radio-los-santos-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/radio-los-santos",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-channel-x",
+      "game": "v",
+      "name": "Channel X",
+      "title": [
+        "Channel X"
+      ],
+      "genre": "Punk rock · Hardcore punk",
+      "tags": [
+        "Punk rock",
+        "Hardcore punk"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/channel-x-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/channel-x",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-west-coast-talk-radio",
+      "game": "v",
+      "name": "West Coast Talk Radio",
+      "title": [
+        "West Coast Talk Radio"
+      ],
+      "genre": "Radio de Charlas",
+      "tags": [
+        "Radio de Charlas"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/west-coast-talk-radio-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/west-coast-talk-radio",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-rebel-radio",
+      "game": "v",
+      "name": "Rebel Radio",
+      "title": [
+        "Rebel Radio"
+      ],
+      "genre": "Country · Rockabilly · Rock Sureño",
+      "tags": [
+        "Country",
+        "Rockabilly",
+        "Rock Sureño"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/rebel-radio-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/rebel-radio",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-soulwax-fm",
+      "game": "v",
+      "name": "Soulwax FM",
+      "title": [
+        "Soulwax FM"
+      ],
+      "genre": "Electrónica y Techno",
+      "tags": [
+        "Electrónica y Techno"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/soulwax-fm-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/soulwax-fm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-east-los-fm",
+      "game": "v",
+      "name": "East Los FM",
+      "title": [
+        "East Los FM"
+      ],
+      "genre": "Electrónica · Hip Hop · Corridos · Rock Urbano · Ska",
+      "tags": [
+        "Electrónica",
+        "Hip Hop",
+        "Corridos"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/east-los-fm-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/east-los-fm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-west-coast-classics",
+      "game": "v",
+      "name": "West Coast Classics",
+      "title": [
+        "West Coast Classics"
+      ],
+      "genre": "Hip Hop'80s · '90s · Gangsta rap",
+      "tags": [
+        "Hip Hop'80s",
+        "'90s",
+        "Gangsta rap"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/west-coast-classics-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/west-coast-classics",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-blaine-county-radio",
+      "game": "v",
+      "name": "Blaine County Radio",
+      "title": [
+        "Blaine County Radio"
+      ],
+      "genre": "Radio de Charlas",
+      "tags": [
+        "Radio de Charlas"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/blaine-county-radio-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/blaine-county-radio",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-the-blue-ark",
+      "game": "v",
+      "name": "The Blue Ark",
+      "title": [
+        "The Blue Ark"
+      ],
+      "genre": "Reggae · Dub · Dancehall",
+      "tags": [
+        "Reggae",
+        "Dub",
+        "Dancehall"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/the-blue-ark-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/the-blue-ark",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-worldwide-fm",
+      "game": "v",
+      "name": "Worldwide FM",
+      "title": [
+        "Worldwide FM"
+      ],
+      "genre": "Jazz-funk · Lounge · World",
+      "tags": [
+        "Jazz-funk",
+        "Lounge",
+        "World"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/worldwide-fm-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/worldwide-fm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-flylo-fm",
+      "game": "v",
+      "name": "FlyLo FM",
+      "title": [
+        "FlyLo FM"
+      ],
+      "genre": "Electrónica · IDM · Experimental",
+      "tags": [
+        "Electrónica",
+        "IDM",
+        "Experimental"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/flylo-fm-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/flylo-fm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-the-lowdown-91-1",
+      "game": "v",
+      "name": "The Lowdown 91.1",
+      "title": [
+        "The Lowdown 91.1"
+      ],
+      "genre": "R&B · Soul",
+      "tags": [
+        "R&B",
+        "Soul"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/the-lowdown-91-1-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/the-lowdown-91-1",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-radio-mirror-park",
+      "game": "v",
+      "name": "Radio Mirror Park",
+      "title": [
+        "Radio Mirror Park"
+      ],
+      "genre": "Indie rock",
+      "tags": [
+        "Indie rock"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/radio-mirror-park-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/radio-mirror-park",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-space-103-2",
+      "game": "v",
+      "name": "Space 103.2",
+      "title": [
+        "Space 103.2"
+      ],
+      "genre": "Funk",
+      "tags": [
+        "Funk"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/space-103-2-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/space-103-2",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-vinewood-boulevard-radio",
+      "game": "v",
+      "name": "Vinewood Boulevard Radio",
+      "title": [
+        "Vinewood Boulevard Radio"
+      ],
+      "genre": "Rock Alternativo",
+      "tags": [
+        "Rock Alternativo"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/vinewood-boulevard-radio-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/vinewood-boulevard-radio",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-the-lab",
+      "game": "v",
+      "name": "The Lab",
+      "title": [
+        "The Lab"
+      ],
+      "genre": "Dancehall · R&B",
+      "tags": [
+        "Dancehall",
+        "R&B"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/the-lab-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/the-lab",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-blonded-los-santos-97-8-fm",
+      "game": "v",
+      "name": "blonded Los Santos 97.8 FM",
+      "title": [
+        "blonded Los Santos 97.8 FM"
+      ],
+      "genre": "R&B · Soul · Rock psicodélico · Rap · Hip-Hop",
+      "tags": [
+        "R&B",
+        "Soul",
+        "Rock psicodélico"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/blonded-los-santos-97-8-fm-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/blonded-los-santos-97-8-fm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-los-santos-underground-radio",
+      "game": "v",
+      "name": "Los Santos Underground Radio",
+      "title": [
+        "Los Santos Underground Radio"
+      ],
+      "genre": "House · Electrónica · Techno",
+      "tags": [
+        "House",
+        "Electrónica",
+        "Techno"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/los-santos-underground-radio-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/los-santos-underground-radio",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-ifruit-radio",
+      "game": "v",
+      "name": "iFruit Radio",
+      "title": [
+        "iFruit Radio"
+      ],
+      "genre": "Rap · Cloud Rap · Hip-Hop",
+      "tags": [
+        "Rap",
+        "Cloud Rap",
+        "Hip-Hop"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/ifruit-radio-wiki.webp",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/ifruit-radio",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-still-slipping-los-santos",
+      "game": "v",
+      "name": "Still Slipping Los Santos",
+      "title": [
+        "Still Slipping Los Santos"
+      ],
+      "genre": "House · Techno y D&B",
+      "tags": [
+        "House",
+        "Techno y D&B"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/still-slipping-los-santos-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/still-slipping-los-santos",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-kult-fm",
+      "game": "v",
+      "name": "Kult FM",
+      "title": [
+        "Kult FM"
+      ],
+      "genre": "Subgeneros del rock",
+      "tags": [
+        "Subgeneros del rock"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/kult-fm-wiki.webp",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/kult-fm",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-music-locker-radio",
+      "game": "v",
+      "name": "Music Locker Radio",
+      "title": [
+        "Music Locker Radio"
+      ],
+      "genre": "House · Disco y Techno",
+      "tags": [
+        "House",
+        "Disco y Techno"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/music-locker-radio-wiki.webp",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/music-locker-radio",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-media-player",
+      "game": "v",
+      "name": "Media Player",
+      "title": [
+        "Media Player"
+      ],
+      "genre": "R&B · Disco · Electro · Funk · Hip-hop · House · Techno",
+      "tags": [
+        "R&B",
+        "Disco",
+        "Electro"
+      ],
+      "description": "La selección de mixes del reproductor de GTA Online, en la señal de gtaradio.net.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/media-player-wiki.webp",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/media-player",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "v-motomami-los-santos",
+      "game": "v",
+      "name": "MOTOMAMI Los Santos",
+      "title": [
+        "MOTOMAMI Los Santos"
+      ],
+      "genre": "R&B · Reggaeton · Pop · Electro",
+      "tags": [
+        "R&B",
+        "Reggaeton",
+        "Pop"
+      ],
+      "description": "Los Santos y Blaine County: las frecuencias de GTA V y GTA Online.",
+      "caption": "LOS SANTOS · GTA V + ONLINE",
+      "image": "assets/images/radio/gta-v/motomami-los-santos-wiki.svg",
+      "background": "#18241f",
+      "stream": "https://audio.gtaradio.net/5/motomami-los-santos",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/5"
+    },
+    {
+      "id": "vcs-flash",
+      "game": "vcs",
+      "name": "Flash FM",
+      "title": [
+        "Flash FM"
+      ],
+      "genre": "Pop · Rock",
+      "tags": [
+        "Pop",
+        "Rock"
+      ],
+      "description": "Vice City, 1984. El dial de Victor Vance entre neón, soul y sintetizadores.",
+      "caption": "VICE CITY STORIES · 1984",
+      "image": "assets/images/radio/gta-vcs/flash.png",
+      "background": "#e3f1ee",
+      "stream": "https://audio.gtaradio.net/vcs/flash",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/vcs"
+    },
+    {
+      "id": "vcs-vrock",
+      "game": "vcs",
+      "name": "V-Rock",
+      "title": [
+        "V-Rock"
+      ],
+      "genre": "Hard rock · Heavy metal",
+      "tags": [
+        "Hard rock",
+        "Heavy metal"
+      ],
+      "description": "Vice City, 1984. El dial de Victor Vance entre neón, soul y sintetizadores.",
+      "caption": "VICE CITY STORIES · 1984",
+      "image": "assets/images/radio/gta-vcs/vrock.png",
+      "background": "#e3f1ee",
+      "stream": "https://audio.gtaradio.net/vcs/vrock",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/vcs"
+    },
+    {
+      "id": "vcs-paradise",
+      "game": "vcs",
+      "name": "Paradise FM",
+      "title": [
+        "Paradise FM"
+      ],
+      "genre": "Disco · Funk",
+      "tags": [
+        "Disco",
+        "Funk"
+      ],
+      "description": "Vice City, 1984. El dial de Victor Vance entre neón, soul y sintetizadores.",
+      "caption": "VICE CITY STORIES · 1984",
+      "image": "assets/images/radio/gta-vcs/paradise.png",
+      "background": "#e3f1ee",
+      "stream": "https://audio.gtaradio.net/vcs/paradise",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/vcs"
+    },
+    {
+      "id": "vcs-vcpr",
+      "game": "vcs",
+      "name": "VCPR",
+      "title": [
+        "VCPR"
+      ],
+      "genre": "Radio hablada",
+      "tags": [
+        "Radio hablada"
+      ],
+      "description": "Vice City, 1984. El dial de Victor Vance entre neón, soul y sintetizadores.",
+      "caption": "VICE CITY STORIES · 1984",
+      "image": "assets/images/radio/gta-vcs/vcpr.png",
+      "background": "#e3f1ee",
+      "stream": "https://audio.gtaradio.net/vcs/vcpr",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/vcs"
+    },
+    {
+      "id": "vcs-vcfl",
+      "game": "vcs",
+      "name": "VCFL",
+      "title": [
+        "VCFL"
+      ],
+      "genre": "Soul · R&B",
+      "tags": [
+        "Soul",
+        "R&B"
+      ],
+      "description": "Vice City, 1984. El dial de Victor Vance entre neón, soul y sintetizadores.",
+      "caption": "VICE CITY STORIES · 1984",
+      "image": "assets/images/radio/gta-vcs/vcfl.png",
+      "background": "#e3f1ee",
+      "stream": "https://audio.gtaradio.net/vcs/vcfl",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/vcs"
+    },
+    {
+      "id": "vcs-wave",
+      "game": "vcs",
+      "name": "Wave 103",
+      "title": [
+        "Wave 103"
+      ],
+      "genre": "New wave · Synth-pop",
+      "tags": [
+        "New wave",
+        "Synth-pop"
+      ],
+      "description": "Vice City, 1984. El dial de Victor Vance entre neón, soul y sintetizadores.",
+      "caption": "VICE CITY STORIES · 1984",
+      "image": "assets/images/radio/gta-vcs/wave.png",
+      "background": "#e3f1ee",
+      "stream": "https://audio.gtaradio.net/vcs/wave",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/vcs"
+    },
+    {
+      "id": "vcs-fresh",
+      "game": "vcs",
+      "name": "Fresh FM",
+      "title": [
+        "Fresh FM"
+      ],
+      "genre": "Hip-hop · Electro",
+      "tags": [
+        "Hip-hop",
+        "Electro"
+      ],
+      "description": "Vice City, 1984. El dial de Victor Vance entre neón, soul y sintetizadores.",
+      "caption": "VICE CITY STORIES · 1984",
+      "image": "assets/images/radio/gta-vcs/fresh.png",
+      "background": "#e3f1ee",
+      "stream": "https://audio.gtaradio.net/vcs/fresh",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/vcs"
+    },
+    {
+      "id": "vcs-espant",
+      "game": "vcs",
+      "name": "Radio Espantoso",
+      "title": [
+        "Radio Espantoso"
+      ],
+      "genre": "Jazz latino · Salsa",
+      "tags": [
+        "Jazz latino",
+        "Salsa"
+      ],
+      "description": "Vice City, 1984. El dial de Victor Vance entre neón, soul y sintetizadores.",
+      "caption": "VICE CITY STORIES · 1984",
+      "image": "assets/images/radio/gta-vcs/espant.png",
+      "background": "#e3f1ee",
+      "stream": "https://audio.gtaradio.net/vcs/espant",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/vcs"
+    },
+    {
+      "id": "vcs-emotion",
+      "game": "vcs",
+      "name": "Emotion 98.3",
+      "title": [
+        "Emotion 98.3"
+      ],
+      "genre": "Baladas · Soft rock",
+      "tags": [
+        "Baladas",
+        "Soft rock"
+      ],
+      "description": "Vice City, 1984. El dial de Victor Vance entre neón, soul y sintetizadores.",
+      "caption": "VICE CITY STORIES · 1984",
+      "image": "assets/images/radio/gta-vcs/emotion.png",
+      "background": "#e3f1ee",
+      "stream": "https://audio.gtaradio.net/vcs/emotion",
+      "format": "MP3",
+      "website": "https://gtaradio.net/en/vcs"
     }
   ]
 };
