@@ -549,8 +549,8 @@
     ui.cover.src = music ? track.artwork : station.image; ui.cover.alt = music ? 'KOVAX Radios · Mi música' : 'Logo de ' + station.name;
     ui.cover.dataset.logo = music ? 'music' : gta ? 'gta' : station.id; ui.cover.style.setProperty('--cover-bg', music ? '#101214' : station.background);
     ui.caption.textContent = music ? 'TU COLECCIÓN. A TU RITMO.' : station.caption;
-    ui.format.textContent = isDrive() ? 'GOOGLE DRIVE' : music ? 'MP3 · ARCHIVO' : station.format + (station.recording ? ' · BUCLE' : ' · LIVE');
-    $('player-kind').textContent = music ? 'MI MÚSICA' : gta ? station.recording ? 'GTA RADIO · GRABACIÓN' : 'GTA RADIO · EN DIRECTO' : 'RADIO EN DIRECTO';
+    ui.format.textContent = isDrive() ? 'GOOGLE DRIVE' : music ? 'MP3 · ARCHIVO' : station.format + (station.recording ? ' · RADIO VIRTUAL' : ' · LIVE');
+    $('player-kind').textContent = music ? 'MI MÚSICA' : gta ? station.recording ? 'GTA RADIO · EMISORA VIRTUAL' : 'GTA RADIO · EN DIRECTO' : 'RADIO EN DIRECTO';
     const list = music ? TRACKS : gta ? GTA_STATIONS.filter(s => s.game === gtaGame) : STATIONS;
     ui.counter.textContent = `${String(list.indexOf(selected) + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
     ui.official.href = music ? track.website || track.url : station.website;
@@ -611,7 +611,7 @@
     if (isDrive()) { stop('Reproductor detenido. Vuelve a cargarlo para escuchar.'); return; }
     if (isMusic()) { playIntent = false; clearTimeout(loadTimeout); audio.pause(); rememberPosition(); }
     else releaseAudio();
-    ui.error.hidden = true; setState('paused', isMusic() ? 'En pausa. Continúa donde lo dejaste.' : isGTA() && gtaCurrent.recording ? 'En pausa. Al volver, la grabación comenzará de nuevo.' : 'En pausa. Al volver, escucharás la señal en directo.'); savePreferences();
+    ui.error.hidden = true; setState('paused', isMusic() ? 'En pausa. Continúa donde lo dejaste.' : isGTA() && gtaCurrent.recording ? 'En pausa. Al volver, sintonizarás el punto actual de la radio virtual.' : 'En pausa. Al volver, escucharás la señal en directo.'); savePreferences();
   }
   function fail(message) {
     releaseAudio(); ui.errorText.textContent = message; ui.error.hidden = false;
@@ -684,22 +684,31 @@
     releaseAudio(); ui.error.hidden = true;
     const replacement = document.createElement('audio'); replacement.id = 'radio-audio'; replacement.preload = 'none'; replacement.setAttribute('playsinline', '');
     audio.replaceWith(replacement); audio = replacement;
-    const a = audio, token = request, music = isMusic(), selectedTrack = track;
+    const a = audio, token = request, music = isMusic(), selectedTrack = track, selectedSignal = signal();
     a.loop = isGTA() && signal().recording === true;
     if (music) a.dataset.trackId = track.id;
     try { a.volume = volume / 100; } catch { /* iOS uses hardware volume. */ }
     a.muted = muted || volume === 0;
     const active = () => token === request && audio === a;
+    let broadcastSynchronized = false;
+    const synchronizeBroadcast = () => {
+      if (!active() || !a.loop || broadcastSynchronized || !Number.isFinite(a.duration) || a.duration <= 0) return;
+      const cycle = Number.isFinite(selectedSignal.broadcastDuration) && selectedSignal.broadcastDuration > 0 ? selectedSignal.broadcastDuration : a.duration;
+      const position = Math.min(Math.floor((Date.now() / 1000) % cycle), Math.max(0, a.duration - 0.25));
+      try { a.currentTime = position; broadcastSynchronized = true; } catch { /* Retry when the duration becomes available. */ }
+    };
     a.addEventListener('loadedmetadata', () => {
-      if (!active() || !music) return;
+      if (!active()) return;
+      if (a.loop) { synchronizeBroadcast(); return; }
+      if (!music) return;
       const saved = positions.get(selectedTrack.id) || 0;
       if (saved > 0 && Number.isFinite(a.duration) && saved < a.duration - 1) { try { a.currentTime = saved; } catch { /* Resume is best effort. */ } }
       else if (saved) positions.set(selectedTrack.id, 0);
       updateProgress();
     });
-    a.addEventListener('durationchange', () => { if (active() && music) updateProgress(); });
+    a.addEventListener('durationchange', () => { synchronizeBroadcast(); if (active() && music) updateProgress(); });
     a.addEventListener('timeupdate', () => { if (active() && music) updateProgress(); });
-    a.addEventListener('playing', () => { if (!active() || !playIntent) return; clearTimeout(loadTimeout); setState('playing', music ? 'Tu mix está sonando.' : a.loop ? 'Escuchando GTA Radio.' : 'Escuchando en directo.'); updateProgress(); });
+    a.addEventListener('playing', () => { if (!active() || !playIntent) return; clearTimeout(loadTimeout); setState('playing', music ? 'Tu mix está sonando.' : a.loop ? 'Escuchando radio virtual.' : 'Escuchando en directo.'); updateProgress(); });
     a.addEventListener('waiting', () => { if (!active() || !playIntent) return; setState('loading', music ? 'Cargando audio…' : 'Recuperando la señal…'); armTimeout(token); });
     a.addEventListener('error', () => { if (!active()) return; fail(music ? 'Este MP3 no está disponible. Reintenta o abre el enlace de la fuente.' : 'La señal no está disponible en este momento. Prueba de nuevo o abre la web de la emisora.'); });
     a.addEventListener('ended', () => { if (!active()) return; if (music) handleMusicEnded(); else fail('La transmisión terminó. Pulsa volver a intentar para conectar otra vez.'); });
@@ -788,7 +797,7 @@
     $('welcome-title').replaceChildren(document.createTextNode(music ? 'Escucha a tu ' : gta ? 'Vuelve a ' : 'Encuentra tu '));
     const emphasis = document.createElement('em'); emphasis.textContent = music ? 'ritmo.' : gta ? gameLabel(gtaGame) + '.' : 'frecuencia.'; $('welcome-title').append(emphasis);
     $('welcome-description').textContent = music ? 'Cuatro mixes de salsa para quedarte un rato.' : gta ? gtaGame === 'vi' ? '30 selecciones de gtamusic.fun: emisoras, mix y pódcasts.' : `${GTA_STATIONS.filter(s => s.game === gtaGame).length} emisoras. El dial de siempre, a un play de distancia.` : 'Música, noticias y compañía. Tú eliges qué suena.';
-    $('mode-note').textContent = isDrive() ? 'Pausa, avance y volumen en Drive. El cambio de mix o de modo detiene el audio.' : music ? 'Un mix completo. Pausa, avanza y vuelve a tus momentos.' : gta ? gtaCurrent.recording ? 'Catálogo no oficial de gtamusic.fun. Grabaciones en bucle; al volver comienzan de nuevo.' : 'Señal continua de gtaradio.net. Al volver, sintonizas lo que está sonando.' : 'Una señal en vivo, sin adelantar ni retroceder.';
+    $('mode-note').textContent = isDrive() ? 'Pausa, avance y volumen en Drive. El cambio de mix o de modo detiene el audio.' : music ? 'Un mix completo. Pausa, avanza y vuelve a tus momentos.' : gta ? gtaCurrent.recording ? 'Radio virtual del catálogo no oficial de gtamusic.fun. Sincronizada con la hora y en bucle.' : 'Señal continua de gtaradio.net. Al volver, sintonizas lo que está sonando.' : 'Una señal en vivo, sin adelantar ni retroceder.';
     $('gta-game').value = gtaGame;
     $('gta-count').textContent = String(GTA_STATIONS.filter(s => s.game === gtaGame).length).padStart(2, '0');
     $('gta-game-name').textContent = gameLabel(gtaGame);

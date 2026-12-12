@@ -1,6 +1,6 @@
 // Add games and stations here. Audio is served by each station provider.
 window.KOVAX_GTA_CATALOG = {
-  "version": 6,
+  "version": 7,
   "games": [
     {
       "id": "iii",
@@ -1759,7 +1759,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/flash-fm/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 19645
     },
     {
       "id": "vi-cocoteo-fm",
@@ -1781,7 +1782,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/cocoteo-fm/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 6205
     },
     {
       "id": "vi-dirty-south-classics",
@@ -1803,7 +1805,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/dirty-south-classics/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 10075
     },
     {
       "id": "vi-back-country-radio",
@@ -1824,7 +1827,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/back-country-radio/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 4984
     },
     {
       "id": "vi-afrobank-fm",
@@ -1845,7 +1849,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/afrobank-fm/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 8402
     },
     {
       "id": "vi-the-chamber-106-6",
@@ -1867,7 +1872,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/the-chamber-106-6/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 6641
     },
     {
       "id": "vi-vice-city-fm",
@@ -1890,7 +1896,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/vice-city-fm/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 22136
     },
     {
       "id": "vi-v-rock",
@@ -1911,7 +1918,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/v-rock/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 19235
     },
     {
       "id": "vi-emotion-98-3",
@@ -1933,7 +1941,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/emotion-98-3/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 10126
     },
     {
       "id": "vi-vcrr",
@@ -1955,7 +1964,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/vcrr/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 16107
     },
     {
       "id": "vi-honey-fm",
@@ -1976,7 +1986,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/honey-fm/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 19777
     },
     {
       "id": "vi-stockyard-fm",
@@ -1997,7 +2008,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/stockyard-fm/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 9492
     },
     {
       "id": "vi-worldwide-fm",
@@ -2020,7 +2032,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/worldwide-fm/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 7232
     },
     {
       "id": "vi-circoloco-records-radio",
@@ -2041,7 +2054,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/circoloco-records-radio/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 6478
     },
     {
       "id": "vi-kaleidoscope-fm",
@@ -2062,7 +2076,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/kaleidoscope-fm/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 5265
     },
     {
       "id": "vi-radio-la-ola",
@@ -2083,7 +2098,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/radio-la-ola/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 7852
     },
     {
       "id": "vi-radio-on-u",
@@ -2104,7 +2120,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/radio-on-u/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 3005
     },
     {
       "id": "vi-gloriana-blues-radio",
@@ -2125,7 +2142,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/gloriana-blues-radio/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 4834
     },
     {
       "id": "vi-leonida-jazz-radio",
@@ -2146,7 +2164,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/leonida-jazz-radio/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 10784
     },
     {
       "id": "vi-symphony-fm",
@@ -2167,7 +2186,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/symphony-fm/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 8230
     },
     {
       "id": "vi-the-vault-radio",
@@ -2188,7 +2208,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/the-vault-radio/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 5015
     },
     {
       "id": "vi-thrillbilly-mud-club-radio",
@@ -2209,7 +2230,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/thrillbilly-mud-club-radio/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 5021
     },
     {
       "id": "vi-wktt",
@@ -2230,7 +2252,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/wktt/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 6306
     },
     {
       "id": "vi-the-wipe",
@@ -2251,7 +2274,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/the-wipe/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 12019
     },
     {
       "id": "vi-the-sniper-of-la-perle",
@@ -2272,7 +2296,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/the-sniper-of-la-perle/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 2387
     },
     {
       "id": "vi-drunk-kings",
@@ -2293,7 +2318,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/drunk-kings/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 2414
     },
     {
       "id": "vi-final-act",
@@ -2314,7 +2340,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/final-act/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 3063
     },
     {
       "id": "vi-fuck-marry-murder",
@@ -2335,7 +2362,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/fuck-marry-murder/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 3947
     },
     {
       "id": "vi-the-safe-trap",
@@ -2356,7 +2384,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/the-safe-trap/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 2116
     },
     {
       "id": "vi-vice-city-true-stories",
@@ -2377,7 +2406,8 @@ window.KOVAX_GTA_CATALOG = {
       "format": "AAC",
       "website": "https://gtamusic.fun/gta-6-radio-stations/vice-city-true-stories/",
       "provider": "gtamusic.fun",
-      "recording": true
+      "recording": true,
+      "broadcastDuration": 1465
     }
   ]
 };
