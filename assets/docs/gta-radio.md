@@ -29,3 +29,32 @@ Las imágenes originales se guardan en assets/images/radio/gta-iii/ y gta-iv/. G
 Editar assets/js/gta-catalog.js: games contiene los juegos; stations contiene sus emisoras. Cada emisora lleva id único, game (id de games), name, title (array), genre, tags, description, caption, image, background, stream HTTPS, format y website. El selector habilita un juego cuando existe al menos una emisora en su catálogo. Vice City Stories y GTA V siguen como Próximamente.
 
 Después de modificar el catálogo, incrementar la versión del script en radio.html. No es necesario modificar los controles ni el catálogo de emisoras peruanas o el de MP3. La disponibilidad de las señales depende del proveedor; no se añaden proxies para eludir restricciones.
+
+## Logotipos de GTA IV
+
+Los 19 logotipos del juego base se sustituyen por los archivos originales enlazados en [Grand Theft Encyclopedia: Radios de Grand Theft Auto IV](https://gta.fandom.com/es/wiki/Radios_de_Grand_Theft_Auto_IV). Los tres de Episodes se obtienen de [Radios de Episodes from Liberty City](https://gta.fandom.com/es/wiki/Radios_de_Grand_Theft_Auto%3A_Episodes_From_Liberty_City). Se guardan los archivos servidos por Fandom en WebP y SVG en gta-iv/*-wiki, sin copiar audio ni cambiar las señales, los identificadores o los favoritos. Los logotipos pertenecen a sus respectivos titulares.
+
+| Emisora | Archivo original |
+| --- | --- |
+| Vladivostok FM | [PNG](https://static.wikia.nocookie.net/esgta/images/f/f3/Vladivostok_FM.png/revision/latest?cb=20160708044833) |
+| Public Liberty Radio | [PNG](https://static.wikia.nocookie.net/esgta/images/7/78/Public_Liberty_Radio_%28Charlas%29.png/revision/latest?cb=20090813211759) |
+| San Juan Sounds | [PNG](https://static.wikia.nocookie.net/esgta/images/4/42/San_Juan_Sounds.png/revision/latest?cb=20090724054808) |
+| Electro Choc | [PNG](https://static.wikia.nocookie.net/esgta/images/7/74/Electrochoc.png/revision/latest?cb=20230515085849) |
+| The Classics 104.1 | [SVG](https://static.wikia.nocookie.net/esgta/images/3/38/The_Classics.svg/revision/latest?cb=20230515093209) |
+| International Funk 99 | [PNG](https://static.wikia.nocookie.net/esgta/images/1/1b/If99.png/revision/latest?cb=20150701133142) |
+| Tuff Gong Radio | [SVG](https://static.wikia.nocookie.net/esgta/images/2/2d/Tuff_Gong.svg/revision/latest?cb=20230515092407) |
+| Integrity 2.0 | [PNG](https://static.wikia.nocookie.net/esgta/images/c/cd/Integrity_2.0.png/revision/latest?cb=20230515093538) |
+| The Vibe 98.8 | [PNG](https://static.wikia.nocookie.net/esgta/images/6/6d/The-vibe.png/revision/latest?cb=20230515093648) |
+| Liberty Rock Radio 97.8 | [PNG](https://static.wikia.nocookie.net/esgta/images/d/d5/Liberty_Rock.png/revision/latest?cb=20241228003800) |
+| Jazz Nation Radio 108.5 | [SVG](https://static.wikia.nocookie.net/esgta/images/0/06/Jazz_Nation_Radio.svg/revision/latest?cb=20090321203732) |
+| Massive B Soundsystem 96.9 | [PNG](https://static.wikia.nocookie.net/esgta/images/3/3e/Massive_B_Soundsystem.png/revision/latest?cb=20090321205001) |
+| K109 The Studio | [PNG](https://static.wikia.nocookie.net/esgta/images/6/6f/K109.png/revision/latest?cb=20240123225310) |
+| We Know The Truth | [PNG](https://static.wikia.nocookie.net/esgta/images/c/c2/WKTT.png/revision/latest?cb=20080521232803) |
+| Liberty City Hardcore | [PNG](https://static.wikia.nocookie.net/esgta/images/e/e0/Lchc.png/revision/latest?cb=20080516185618) |
+| The Journey | [PNG](https://static.wikia.nocookie.net/esgta/images/a/a5/The_Journey.png/revision/latest?cb=20230512181300) |
+| Fusion FM | [PNG](https://static.wikia.nocookie.net/esgta/images/b/b2/FusionFM.png/revision/latest?cb=20240129024909) |
+| The Beat 102.7 | [SVG](https://static.wikia.nocookie.net/esgta/images/c/c3/Beat_102.7.svg/revision/latest?cb=20230515092700) |
+| Radio Broker | [PNG](https://static.wikia.nocookie.net/esgta/images/c/cf/Radio_Broker.png/revision/latest?cb=20230515094121) |
+| Vice City FM | [PNG](https://static.wikia.nocookie.net/esgta/images/f/fc/Vice_City_FM.png/revision/latest?cb=20240624161145) |
+| Ram Jam FM | [PNG](https://static.wikia.nocookie.net/esgta/images/1/1b/RamJam_FM.png/revision/latest?cb=20230515094347) |
+| Self Actualization FM | [PNG](https://static.wikia.nocookie.net/esgta/images/f/fa/SelfActualizationFM.png/revision/latest?cb=20131226135854) |
