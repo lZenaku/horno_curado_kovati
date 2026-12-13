@@ -31,3 +31,19 @@ Se añade la categoría Variados y una quinta pista, id al-compas-de-mi-caballo,
 La fuente respondió HTTP 206, audio/mpeg, con cabecera ID3 y 4 934 145 bytes totales. El registro de lectura parcial es work/caballo-audio-check.json. La disponibilidad depende de Padlet y de que el enlace compartido siga vigente.
 
 Los textos de la biblioteca se actualizan a «pistas» para incluir canciones y mixes. Los MP3 directos muestran la etiqueta Canción, barra de avance, pausa, volumen, repetición y aleatorio. Los cuatro mixes previos mantienen sus ids, géneros y enlaces de Drive. Al cambiar de proveedor, selectTrack vuelve a renderizar el modo para actualizar los controles, las notas y el volumen; se elimina el iframe o se libera el audio anterior antes de reproducir la nueva pista. No cambia la sincronización de GTA VI ni los catálogos de radio y GTA.
+
+## David Guetta y Linkin Park
+
+Se añaden siete canciones desde los enlaces MP3 de Padlet compartidos por el usuario, conservando sus parámetros. Se habilita Rock en inglés con tres canciones de Linkin Park y se crea Electrónica con cuatro selecciones de David Guetta. Los títulos y artistas se normalizan a partir de los nombres de archivo. La colaboración de Bad se contrastó con el [vídeo del canal oficial de David Guetta](https://www.youtube.com/watch?v=oC-GflRB0y4). No se inventan álbumes ni ediciones.
+
+| Canción | Artistas | Categoría |
+| --- | --- | --- |
+| One Love | David Guetta · Estelle | Electrónica |
+| The World Is Mine | David Guetta | Electrónica |
+| Play Hard | David Guetta · Ne-Yo · Akon | Electrónica |
+| Faint | Linkin Park | Rock en inglés |
+| Given Up | Linkin Park | Rock en inglés |
+| What I've Done | Linkin Park | Rock en inglés |
+| Bad | David Guetta · Showtek · VASSY | Electrónica |
+
+Las siete fuentes respondieron HTTP 206 y audio/mpeg, con una lectura parcial cancelada tras comprobar la cabecera. El registro local es work/guetta-linkin-audio-checks.json. Se reproducen directamente desde Padlet, sin copiar archivos MP3 al repositorio. Se mantienen las cinco pistas anteriores, sus ids, enlaces y favoritos, además del reproductor de Drive y los catálogos de Radio y GTA. La biblioteca pasa a 12 pistas; el motor ya calcula los contadores, filtros, avance y controles de forma dinámica.
