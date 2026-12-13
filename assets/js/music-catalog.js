@@ -1,6 +1,6 @@
 // Public Drive previews and direct audio tracks share the music library.
 window.KOVAX_MUSIC_CATALOG = {
-  "version": 4,
+  "version": 5,
   "genres": [
     {
       "id": "mix-salsas",
@@ -25,6 +25,10 @@ window.KOVAX_MUSIC_CATALOG = {
     {
       "id": "electronica",
       "name": "Electrónica"
+    },
+    {
+      "id": "pop-new-wave",
+      "name": "Pop / New wave"
     }
   ],
   "tracks": [
@@ -174,6 +178,66 @@ window.KOVAX_MUSIC_CATALOG = {
       "artwork": "assets/images/radio/icons/kovax-radios-512.png",
       "source": "Padlet",
       "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/dc3639ed7e475c60c277c7b395b14e21/Bad__feat__Vassy_.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJSjbYhpm5RnsIvgyhskcxdKgeBJxcwaoPjCMSLcL9VBF7OwLq-4ufqCCtj7JXHX4qklEhy5_hMw0N-RyshWduZupWsJRE1fKgez_5ps2AeCKxfwlUAHm-FIkdod1fo7XO",
+      "kind": "song"
+    },
+    {
+      "id": "a-horse-with-no-name",
+      "title": "A Horse with No Name",
+      "subtitle": "America",
+      "genre": "rock-en",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/c67c7df48b694fba09e53ead53d761e2/A_Horse_With_No_Name.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJ5onnqysEo5y1eZfORjq89jRnnaFFdxrQj_IzbZrLBKLMRmacqMXtGe2LGP2De14tSjYVyGLfEOHwdiu1IAxE360Q-ZsEg7msH96v5XYwNHQuJ7chFEcbunzxYUEaxP4dsW7G_bxhTq6Ci0jAugkrug==",
+      "order": 13,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/c67c7df48b694fba09e53ead53d761e2/A_Horse_With_No_Name.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJ5onnqysEo5y1eZfORjq89jRnnaFFdxrQj_IzbZrLBKLMRmacqMXtGe2LGP2De14tSjYVyGLfEOHwdiu1IAxE360Q-ZsEg7msH96v5XYwNHQuJ7chFEcbunzxYUEaxP4dsW7G_bxhTq6Ci0jAugkrug==",
+      "kind": "song"
+    },
+    {
+      "id": "africa",
+      "title": "Africa",
+      "subtitle": "Toto",
+      "genre": "rock-en",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/f9f7db7a630e7580ab27c751f3afa297/Africa.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJ1mQhZjwJ_MqvetnBFW3ThRlOUnrXs-S-z7D0e22GR9KYu5idBvJ8BWdGOpUCEkeQ7RFHIkwk0t7k8g7gPxJZR35jmHPSm1x4BvP9NXubNgJvPkLxacY5xO-NiQcPOShr",
+      "order": 14,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/f9f7db7a630e7580ab27c751f3afa297/Africa.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJ1mQhZjwJ_MqvetnBFW3ThRlOUnrXs-S-z7D0e22GR9KYu5idBvJ8BWdGOpUCEkeQ7RFHIkwk0t7k8g7gPxJZR35jmHPSm1x4BvP9NXubNgJvPkLxacY5xO-NiQcPOShr",
+      "kind": "song"
+    },
+    {
+      "id": "atomic",
+      "title": "Atomic",
+      "subtitle": "Blondie · Remaster 2001",
+      "genre": "pop-new-wave",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/8a10ecb5b61b81da09d0840047c6620f/Atomic__2001_Digital_Remaster_.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJviw30R7QWeJ3WzHzEh36xxVCghGIaPdiA7GS4L8raZgV5VL6Z0LXpUKeTfd8Q4XaM88_0Av4Wc5fS3EmUcxjZnTB4v0u8jMsXLJiTNQ0mN4uau3BvXNN_I7T9y7KDhY-VdXASu8l3-KiClnlMFMgGQ==",
+      "order": 15,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/8a10ecb5b61b81da09d0840047c6620f/Atomic__2001_Digital_Remaster_.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJviw30R7QWeJ3WzHzEh36xxVCghGIaPdiA7GS4L8raZgV5VL6Z0LXpUKeTfd8Q4XaM88_0Av4Wc5fS3EmUcxjZnTB4v0u8jMsXLJiTNQ0mN4uau3BvXNN_I7T9y7KDhY-VdXASu8l3-KiClnlMFMgGQ==",
+      "kind": "song"
+    },
+    {
+      "id": "big-in-japan",
+      "title": "Big in Japan",
+      "subtitle": "Alphaville · Remaster",
+      "genre": "pop-new-wave",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/43622acbe7088b50e860c4fc52ad7cbb/Big_in_Japan__Remaster_.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJBWZiF5iglZrjntHwty9NEHLeQ2z2yFrj2wD9b8iLK6qvUvJu9ENFGRaBShWxOQJhQgkODFnWJTJwE9eVTzXhIco3EenebPsoTKQd8Vm7k7Ro7A4hqR_xuucl4dpPQfzo5Sob1y1ig2HqeZa8n7qnSg==",
+      "order": 16,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/43622acbe7088b50e860c4fc52ad7cbb/Big_in_Japan__Remaster_.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJBWZiF5iglZrjntHwty9NEHLeQ2z2yFrj2wD9b8iLK6qvUvJu9ENFGRaBShWxOQJhQgkODFnWJTJwE9eVTzXhIco3EenebPsoTKQd8Vm7k7Ro7A4hqR_xuucl4dpPQfzo5Sob1y1ig2HqeZa8n7qnSg==",
+      "kind": "song"
+    },
+    {
+      "id": "99-luftballons",
+      "title": "99 Luftballons",
+      "subtitle": "NENA",
+      "genre": "pop-new-wave",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/570d2ab49749fa53ac382be569475002/99_Luftballons.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJyHmfqNAaW3NXXOQZVKhru8oqUs6jZkId82-z_7ywtVQr1jT6q0XsLRAbKyFrh9aWHqOUaZdWHJLTJcE7ZhJWy1qHT0n64bawe7k9dN4qtdm4WhdKzoNg6FYF-dT6pd6D",
+      "order": 17,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/570d2ab49749fa53ac382be569475002/99_Luftballons.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJyHmfqNAaW3NXXOQZVKhru8oqUs6jZkId82-z_7ywtVQr1jT6q0XsLRAbKyFrh9aWHqOUaZdWHJLTJcE7ZhJWy1qHT0n64bawe7k9dN4qtdm4WhdKzoNg6FYF-dT6pd6D",
       "kind": "song"
     }
   ]

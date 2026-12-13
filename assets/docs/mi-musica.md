@@ -47,3 +47,17 @@ Se añaden siete canciones desde los enlaces MP3 de Padlet compartidos por el us
 | Bad | David Guetta · Showtek · VASSY | Electrónica |
 
 Las siete fuentes respondieron HTTP 206 y audio/mpeg, con una lectura parcial cancelada tras comprobar la cabecera. El registro local es work/guetta-linkin-audio-checks.json. Se reproducen directamente desde Padlet, sin copiar archivos MP3 al repositorio. Se mantienen las cinco pistas anteriores, sus ids, enlaces y favoritos, además del reproductor de Drive y los catálogos de Radio y GTA. La biblioteca pasa a 12 pistas; el motor ya calcula los contadores, filtros, avance y controles de forma dinámica.
+
+## Clásicos: America, Toto, Blondie, Alphaville y NENA
+
+Se añaden cinco pistas desde los enlaces MP3 de Padlet compartidos por el usuario. A Horse with No Name y Africa se agrupan en Rock en inglés. Atomic, Big in Japan y 99 Luftballons se agrupan en la nueva categoría Pop / New wave, que admite distintos idiomas. Las ediciones remasterizadas se indican según los nombres de archivo. Se conservan las doce pistas anteriores, sus ids, enlaces, favoritos y categorías, y no se modifica el motor de audio ni GTA. La biblioteca pasa a 17 pistas.
+
+| Canción | Artista / edición | Categoría |
+| --- | --- | --- |
+| A Horse with No Name | America | Rock en inglés |
+| Africa | Toto | Rock en inglés |
+| Atomic | Blondie · Remaster 2001 | Pop / New wave |
+| Big in Japan | Alphaville · Remaster | Pop / New wave |
+| 99 Luftballons | NENA | Pop / New wave |
+
+La atribución se contrasta con los metadatos ID3 de los archivos y con fuentes de los artistas: [America](https://www.youtube.com/watch?v=Tq4iM4aQcWs), [Blondie](https://www.youtube.com/watch?v=O_WLw_0DFQQ), [Alphaville / Rhino](https://www.youtube.com/watch?v=oBKaw8Tlgv4) y [NENA](https://www.nena.de/alben-ansicht/nena). Se leyeron únicamente fragmentos iniciales para validar audio y metadatos; no se alojan MP3 en el repositorio. El registro local es work/classics-five-audio-checks.json.
