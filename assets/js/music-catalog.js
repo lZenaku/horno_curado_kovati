@@ -1,6 +1,6 @@
-// Public Drive previews and direct audio tracks share the music library.
+// All tracks use the native KOVAX player with user-provided Padlet audio URLs.
 window.KOVAX_MUSIC_CATALOG = {
-  "version": 5,
+  "version": 6,
   "genres": [
     {
       "id": "mix-salsas",
@@ -36,53 +36,45 @@ window.KOVAX_MUSIC_CATALOG = {
       "id": "salsa-romantica-trio",
       "title": "Salsa romántica",
       "subtitle": "Eddie Santiago · Mickey Taveras · Jerry Rivera",
-      "url": "https://drive.google.com/file/d/1KL3IPaRWqxqXgG1X1ogWTXa_bnFP_25l/preview",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/7a275398be86f6073d024e96b5063318/MIX_DE_SALSA_ROM_NTICA__Eddy_Santiago__Mickey_Taveras__Jerry_rivera___1_.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJGWGxhipW7CKd3Uv9GJsZ4AEdo0hAwcAHBauyd1t82pi3x4r34QgAyv0CUMXjvSF_QykVooIjyJrZra2WliNLkrobdS4YB3NaXe4qZkY5rxP6qzlXrhyqT_rdI-zjras0x5mbC-ro8liW0LcxgeqNNRcLvbbvuRSs-yXMgZTAIsbIDIijPfjt6RXDLZwtACL_2m6kmADsRusWDuc1g6qgZw==",
       "genre": "mix-salsas",
       "order": 1,
       "artwork": "assets/images/radio/icons/kovax-radios-512.png",
-      "source": "Google Drive",
-      "website": "https://drive.google.com/file/d/1KL3IPaRWqxqXgG1X1ogWTXa_bnFP_25l/view",
-      "provider": "google-drive",
-      "preview": "https://drive.google.com/file/d/1KL3IPaRWqxqXgG1X1ogWTXa_bnFP_25l/preview"
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/7a275398be86f6073d024e96b5063318/MIX_DE_SALSA_ROM_NTICA__Eddy_Santiago__Mickey_Taveras__Jerry_rivera___1_.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJGWGxhipW7CKd3Uv9GJsZ4AEdo0hAwcAHBauyd1t82pi3x4r34QgAyv0CUMXjvSF_QykVooIjyJrZra2WliNLkrobdS4YB3NaXe4qZkY5rxP6qzlXrhyqT_rdI-zjras0x5mbC-ro8liW0LcxgeqNNRcLvbbvuRSs-yXMgZTAIsbIDIijPfjt6RXDLZwtACL_2m6kmADsRusWDuc1g6qgZw=="
     },
     {
       "id": "salsa-80",
       "title": "Salsa de los 80",
       "subtitle": "Mix de clásicos",
-      "url": "https://drive.google.com/file/d/1Wm6RghAa6LmUJ-PGQItfhTNdNdkOqUAe/preview",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/57d2009584ef0d5fe6d4f6b7d41d2813/Salsa_De_Los80_Mix__1_.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJwLzh9fdKlfGH668IuFTYmJY8z9xkPiQAMMt7jmpPVfVLI0AXREx8IiefCX2cMSPVXSS9Qux6iJV-pgbA135zMQi0RtsTIU6zrqUlrBVqPRzCqlDhMT3aIm3375mqeYGOPF0gTnoOoRltutpPU8JcPQ==",
       "genre": "mix-salsas",
       "order": 2,
       "artwork": "assets/images/radio/icons/kovax-radios-512.png",
-      "source": "Google Drive",
-      "website": "https://drive.google.com/file/d/1Wm6RghAa6LmUJ-PGQItfhTNdNdkOqUAe/view",
-      "provider": "google-drive",
-      "preview": "https://drive.google.com/file/d/1Wm6RghAa6LmUJ-PGQItfhTNdNdkOqUAe/preview"
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/57d2009584ef0d5fe6d4f6b7d41d2813/Salsa_De_Los80_Mix__1_.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJwLzh9fdKlfGH668IuFTYmJY8z9xkPiQAMMt7jmpPVfVLI0AXREx8IiefCX2cMSPVXSS9Qux6iJV-pgbA135zMQi0RtsTIU6zrqUlrBVqPRzCqlDhMT3aIm3375mqeYGOPF0gTnoOoRltutpPU8JcPQ=="
     },
     {
       "id": "salsa-romantica-80-90",
       "title": "Salsa romántica de los 80 y 90",
       "subtitle": "Mix de recuerdos",
-      "url": "https://drive.google.com/file/d/1m8ZVH6J-nzKyMoBqWA2D_VsDwTdfMpH-/preview",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/f776c720dd34dbd1a2c4d2b2931c7022/Salsa_Romantica_MIX_De_los_80_Y_90__v2.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJDUhW_rKiSYOMh6v13TjTF1fehRVdP8ukDnDyhHuwDHxxAOc0N4Q6cPEFH_phc8ccn4WC8fM36B_aXSkFWWg3cswXQFltOH0gCxt50Oxl5itPS6Lka4tIUVQ9Z8tx4KmVWRrakdaoHJxnYH6J4IA3sH7b7Zj7tvLNGV-MQTS4Oa4=",
       "genre": "mix-salsas",
       "order": 3,
       "artwork": "assets/images/radio/icons/kovax-radios-512.png",
-      "source": "Google Drive",
-      "website": "https://drive.google.com/file/d/1m8ZVH6J-nzKyMoBqWA2D_VsDwTdfMpH-/view",
-      "provider": "google-drive",
-      "preview": "https://drive.google.com/file/d/1m8ZVH6J-nzKyMoBqWA2D_VsDwTdfMpH-/preview"
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/f776c720dd34dbd1a2c4d2b2931c7022/Salsa_Romantica_MIX_De_los_80_Y_90__v2.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJDUhW_rKiSYOMh6v13TjTF1fehRVdP8ukDnDyhHuwDHxxAOc0N4Q6cPEFH_phc8ccn4WC8fM36B_aXSkFWWg3cswXQFltOH0gCxt50Oxl5itPS6Lka4tIUVQ9Z8tx4KmVWRrakdaoHJxnYH6J4IA3sH7b7Zj7tvLNGV-MQTS4Oa4="
     },
     {
       "id": "viejitas-bonitas-2",
       "title": "Viejitas pero bonitas",
       "subtitle": "Salsa romántica · Mix 2",
-      "url": "https://drive.google.com/file/d/1c6XqTctuS96ZH3Gs1KeiMMp2xB56Zi8g/preview",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/9cd5931e55fcaf2eb5fd6516fde97771/V_Viejitas_pero_bonitas_salsa_romantica_Eddie_Santiago_Willie_Gonzales_Jerry_Rivera__xitos_MIX_2.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJJOKyDm793Tka-vYAcOxFRCcDtM1CA5o4r7IQIFn_0sX-Nv5BboUoFdnOVBRNfUPJCkp6_lTRnSoz-0kfP6nmhTI5Hq7scvKHWQqTOf7aurcmyicbo3kMEBYs9NVWTIKqVXDwdDmM2u9tPK3TGWwO4z6J8n_pYa_fr_tl_lvPSC0ZH2csl8op3Wpvhl1kvIAIQmAH-nqP9NDwjAg-_sz4GGKdjp1AvMXT2T3bJATmjkw=",
       "genre": "mix-salsas",
       "order": 4,
       "artwork": "assets/images/radio/icons/kovax-radios-512.png",
-      "source": "Google Drive",
-      "website": "https://drive.google.com/file/d/1c6XqTctuS96ZH3Gs1KeiMMp2xB56Zi8g/view",
-      "provider": "google-drive",
-      "preview": "https://drive.google.com/file/d/1c6XqTctuS96ZH3Gs1KeiMMp2xB56Zi8g/preview"
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/9cd5931e55fcaf2eb5fd6516fde97771/V_Viejitas_pero_bonitas_salsa_romantica_Eddie_Santiago_Willie_Gonzales_Jerry_Rivera__xitos_MIX_2.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJJOKyDm793Tka-vYAcOxFRCcDtM1CA5o4r7IQIFn_0sX-Nv5BboUoFdnOVBRNfUPJCkp6_lTRnSoz-0kfP6nmhTI5Hq7scvKHWQqTOf7aurcmyicbo3kMEBYs9NVWTIKqVXDwdDmM2u9tPK3TGWwO4z6J8n_pYa_fr_tl_lvPSC0ZH2csl8op3Wpvhl1kvIAIQmAH-nqP9NDwjAg-_sz4GGKdjp1AvMXT2T3bJATmjkw="
     },
     {
       "id": "al-compas-de-mi-caballo",

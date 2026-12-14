@@ -1,63 +1,40 @@
 # KOVAX · Mi música
 
-## Google Drive
+## Estado actual
 
-Los cuatro mixes se reproducen con el visor público oficial de Drive incrustado en radio.html. Se usan las URL https://drive.google.com/file/d/FILE_ID/preview y los enlaces /view compartidos por el usuario. No se guardan enlaces firmados temporales, tokens ni contraseñas. No se copian archivos MP3 al repositorio ni se crea un proxy.
+La biblioteca contiene 17 pistas: cuatro mixes de salsa y trece canciones. Todas utilizan el reproductor HTMLAudio nativo de KOVAX y los enlaces MP3 de Padlet compartidos por el usuario, conservando sus parámetros de acceso. No se descargan ni se alojan los archivos de audio en GitHub.
 
-Se comprobaron los cuatro visores en el navegador: Salsa romántica (24:32), Salsa de los 80 (1:13:05), Salsa romántica de los 80 y 90 (1:16:12) y Viejitas pero bonitas (1:51:48). Inicialmente, los enlaces de descarga respondieron 206 con audio/mpeg a solicitudes de fragmentos, pero la carga directa del navegador fue rechazada con 403. La implementación final utiliza únicamente el reproductor oficial, que sí reprodujo los cuatro archivos dentro de KOVAX.
+Los cuatro mixes que usaban Google Drive ahora se reproducen desde Padlet. El catálogo no contiene provider:google-drive ni URL de preview, por lo que no se crea un iframe de Drive ni se ocultan los controles nativos. El adaptador de compatibilidad permanece inactivo en el motor existente.
 
-Drive controla reproducir, pausa, avance, volumen y la visualización de tiempo. La página padre no puede consultar ni manejar el audio de un iframe de otro origen. Por ello, los controles nativos de KOVAX de reproducción, volumen, progreso, aleatorio y repetición se ocultan para pistas de Drive. No se simulan estados de reproducción, duración ni sincronización. Anterior y siguiente recorren la colección en orden y cargan el visor del mix elegido; el siguiente mix se elige manualmente. El enlace «Ver en Google Drive» permanece disponible.
+## Mixes de salsa reemplazados
 
-Al cambiar de mix o modo, detener, salir de la página o finalizar el temporizador, KOVAX elimina el iframe y corta su audio. Solo hay un visor activo. Cargarlo requiere pulsar reproducir dentro del visor para escuchar; no se solicita reproducción automática. Tras detener, «Cargar reproductor de Drive» permite volver a abrirlo.
-
-El volumen y la posición dentro de Drive son responsabilidad de su reproductor. KOVAX no puede guardar ni restaurar esa posición o controlar el volumen del iframe. Los favoritos y la selección del mix se conservan porque se mantuvieron los cuatro ids anteriores. Las preferencias previas de Radio y GTA no cambian. Drive puede aplicar cuotas de tráfico o dejar de servir archivos si cambian los permisos; no se promete disponibilidad ilimitada.
-
-## Catálogo
-
-Editar assets/js/music-catalog.js. Cada género tiene id y name. Las pistas tienen id único, title, subtitle, genre, order y artwork. Para Drive, añadir provider: "google-drive", source: "Google Drive", preview con la URL /preview y website con la URL pública /view; url coincide con preview. No usar enlaces de descarga temporales. Los géneros vacíos siguen marcados como Próximamente y se habilitan al añadir pistas.
-
-Los cuatro ids de archivo, en orden, son 1KL3IPaRWqxqXgG1X1ogWTXa_bnFP_25l, 1Wm6RghAa6LmUJ-PGQItfhTNdNdkOqUAe, 1m8ZVH6J-nzKyMoBqWA2D_VsDwTdfMpH- y 1c6XqTctuS96ZH3Gs1KeiMMp2xB56Zi8g.
-
-## Audio nativo y radios
-
-Las futuras pistas con una URL MP3 directa sin provider de Drive mantienen el reproductor nativo: pausa y posición, avance, aleatorio, repetición y Media Session. Las emisoras peruanas y GTA siguen usando un solo elemento audio y sus controles habituales. Cambiar a Drive libera primero esa conexión; salir de Drive elimina el visor antes de volver a la radio. Los temas y catálogos de radio y GTA se conservan.
-
-El temporizador de KOVAX funciona también con Drive porque detiene el visor eliminándolo. Si el sistema suspende la página, se comprueba la fecha límite al recuperar visibilidad, igual que con el audio nativo.
-
-## Al compás de mi caballo · Variados
-
-Se añade la categoría Variados y una quinta pista, id al-compas-de-mi-caballo, con el título compartido por el usuario. No se atribuye artista ni género específico sin información de la fuente. La pista usa kind:song, el logo KOVAX existente y reproducción HTMLAudio nativa desde el enlace MP3 de Padlet aportado por el usuario, conservando su parámetro de acceso. No se descarga ni se vuelve a alojar el audio; website permite abrir la misma fuente.
-
-La fuente respondió HTTP 206, audio/mpeg, con cabecera ID3 y 4 934 145 bytes totales. El registro de lectura parcial es work/caballo-audio-check.json. La disponibilidad depende de Padlet y de que el enlace compartido siga vigente.
-
-Los textos de la biblioteca se actualizan a «pistas» para incluir canciones y mixes. Los MP3 directos muestran la etiqueta Canción, barra de avance, pausa, volumen, repetición y aleatorio. Los cuatro mixes previos mantienen sus ids, géneros y enlaces de Drive. Al cambiar de proveedor, selectTrack vuelve a renderizar el modo para actualizar los controles, las notas y el volumen; se elimina el iframe o se libera el audio anterior antes de reproducir la nueva pista. No cambia la sincronización de GTA VI ni los catálogos de radio y GTA.
-
-## David Guetta y Linkin Park
-
-Se añaden siete canciones desde los enlaces MP3 de Padlet compartidos por el usuario, conservando sus parámetros. Se habilita Rock en inglés con tres canciones de Linkin Park y se crea Electrónica con cuatro selecciones de David Guetta. Los títulos y artistas se normalizan a partir de los nombres de archivo. La colaboración de Bad se contrastó con el [vídeo del canal oficial de David Guetta](https://www.youtube.com/watch?v=oC-GflRB0y4). No se inventan álbumes ni ediciones.
-
-| Canción | Artistas | Categoría |
+| ID conservado | Título conservado | Archivo de Padlet |
 | --- | --- | --- |
-| One Love | David Guetta · Estelle | Electrónica |
-| The World Is Mine | David Guetta | Electrónica |
-| Play Hard | David Guetta · Ne-Yo · Akon | Electrónica |
-| Faint | Linkin Park | Rock en inglés |
-| Given Up | Linkin Park | Rock en inglés |
-| What I've Done | Linkin Park | Rock en inglés |
-| Bad | David Guetta · Showtek · VASSY | Electrónica |
+| salsa-romantica-trio | Salsa romántica | MIX_DE_SALSA_ROM_NTICA…Jerry_rivera___1_.mp3 |
+| salsa-80 | Salsa de los 80 | Salsa_De_Los80_Mix__1_.mp3 |
+| salsa-romantica-80-90 | Salsa romántica de los 80 y 90 | Salsa_Romantica_MIX_De_los_80_Y_90__v2.mp3 |
+| viejitas-bonitas-2 | Viejitas pero bonitas | V_Viejitas_pero_bonitas…MIX_2.mp3 |
 
-Las siete fuentes respondieron HTTP 206 y audio/mpeg, con una lectura parcial cancelada tras comprobar la cabecera. El registro local es work/guetta-linkin-audio-checks.json. Se reproducen directamente desde Padlet, sin copiar archivos MP3 al repositorio. Se mantienen las cinco pistas anteriores, sus ids, enlaces y favoritos, además del reproductor de Drive y los catálogos de Radio y GTA. La biblioteca pasa a 12 pistas; el motor ya calcula los contadores, filtros, avance y controles de forma dinámica.
+Se mantienen los cuatro ids, títulos, descripciones, categoría mix-salsas, orden y arte. Los favoritos y la última selección siguen asociados a los mismos ids. Solo se sustituyen las fuentes y se retiran provider y preview de esas cuatro entradas. Las otras trece pistas y los catálogos de Radio y GTA permanecen iguales.
 
-## Clásicos: America, Toto, Blondie, Alphaville y NENA
+Las nuevas fuentes respondieron HTTP 206 y audio/mpeg a una solicitud parcial, con cabecera ID3. Se canceló la conexión después de la muestra. El registro local es work/salsa-padlet-checks.json; las URL completas se mantienen únicamente en el catálogo. La disponibilidad depende de Padlet y de la vigencia del enlace compartido.
 
-Se añaden cinco pistas desde los enlaces MP3 de Padlet compartidos por el usuario. A Horse with No Name y Africa se agrupan en Rock en inglés. Atomic, Big in Japan y 99 Luftballons se agrupan en la nueva categoría Pop / New wave, que admite distintos idiomas. Las ediciones remasterizadas se indican según los nombres de archivo. Se conservan las doce pistas anteriores, sus ids, enlaces, favoritos y categorías, y no se modifica el motor de audio ni GTA. La biblioteca pasa a 17 pistas.
+## Reproductor y preferencias
 
-| Canción | Artista / edición | Categoría |
-| --- | --- | --- |
-| A Horse with No Name | America | Rock en inglés |
-| Africa | Toto | Rock en inglés |
-| Atomic | Blondie · Remaster 2001 | Pop / New wave |
-| Big in Japan | Alphaville · Remaster | Pop / New wave |
-| 99 Luftballons | NENA | Pop / New wave |
+Canciones y mixes comparten pausa y reanudación, barra de avance, tiempo transcurrido y duración real, volumen y silencio, anterior/siguiente, favoritos, aleatorio, repetición de pista o lista, temporizador y Media Session. Se utiliza un único elemento audio. Cambiar de pista o modo libera primero la reproducción anterior. La reproducción comienza con una acción del usuario.
 
-La atribución se contrasta con los metadatos ID3 de los archivos y con fuentes de los artistas: [America](https://www.youtube.com/watch?v=Tq4iM4aQcWs), [Blondie](https://www.youtube.com/watch?v=O_WLw_0DFQQ), [Alphaville / Rhino](https://www.youtube.com/watch?v=oBKaw8Tlgv4) y [NENA](https://www.nena.de/alben-ansicht/nena). Se leyeron únicamente fragmentos iniciales para validar audio y metadatos; no se alojan MP3 en el repositorio. El registro local es work/classics-five-audio-checks.json.
+Las preferencias se guardan en kovax-radio-v1. Los ids conservados permiten mantener favoritos y selección. La posición del audio nativo se recuerda al pausar o guardar preferencias y se puede restaurar al volver; Google Drive no permitía consultar esa posición, por lo que un mix sin posición previa empieza desde el inicio. Anterior y siguiente recorren la colección; los filtros organizan la lista visible.
+
+## Catálogo y categorías
+
+Editar assets/js/music-catalog.js. Cada categoría tiene id y name. Cada pista tiene id único, title, subtitle, url MP3, genre, order, artwork, source y website. Las canciones llevan kind:song; los mixes muestran Mix completo. La categoría se habilita automáticamente al incorporar pistas; los géneros vacíos siguen como Próximamente.
+
+| Categoría activa | Pistas |
+| --- | ---: |
+| Mix de salsas | 4 |
+| Variados | 1 |
+| Electrónica | 4 |
+| Rock en inglés | 5 |
+| Pop / New wave | 3 |
+
+Los nombres y artistas de las canciones se comprobaron a partir de los archivos y metadatos ID3. Registros locales: caballo-audio-check.json, guetta-linkin-audio-checks.json y classics-five-audio-checks.json. La colaboración de Bad se contrastó con el [canal oficial de David Guetta](https://www.youtube.com/watch?v=oC-GflRB0y4); otras referencias de atribución incluyen [America](https://www.youtube.com/watch?v=Tq4iM4aQcWs), [Blondie](https://www.youtube.com/watch?v=O_WLw_0DFQQ), [Alphaville / Rhino](https://www.youtube.com/watch?v=oBKaw8Tlgv4) y [NENA](https://www.nena.de/alben-ansicht/nena).
