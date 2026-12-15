@@ -54,3 +54,9 @@ Se incorporan los nueve enlaces de Links a canciones.txt compartidos por el usua
 | Burning Heart | Survivor | Rock en inglés |
 | Funkytown | Lipps, Inc. | Pop / New wave |
 | Call Me | Blondie | Pop / New wave |
+
+## Portadas incrustadas
+
+Se revisaron las etiquetas ID3 de las 26 pistas mediante solicitudes parciales de lectura, sin descargar sus audios completos. Catorce contienen una imagen APIC: se extrae el frontal cuando existe y, en su defecto, la primera imagen. Las portadas originales se guardan en assets/images/radio/music-covers. Hay 13 imágenes únicas; Eye of the Tiger y Burning Heart incluyen la misma portada de Rocky IV en los archivos proporcionados. Se conserva esa imagen tal como está incrustada.
+
+El campo artwork enlaza estas imágenes y se usa en el reproductor, las miniaturas de la biblioteca y Media Session. Los JPEG se declaran con su tipo correcto. Las pistas sin portada mantienen el logo de KOVAX en el reproductor y la numeración de la lista. Si una imagen falla, se restaura ese aspecto de reserva sin interrumpir el audio. No se cambian los enlaces MP3, ids, categorías, favoritos ni controles de reproducción. Registro local: work/music-cover-extraction.json.

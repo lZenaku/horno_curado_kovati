@@ -495,6 +495,11 @@
       const choose = document.createElement('button'); choose.type = 'button'; choose.className = 'station-choice'; choose.dataset.track = t.id;
       choose.setAttribute('aria-label', 'Escuchar pista: ' + t.title); choose.setAttribute('aria-pressed', String(track?.id === t.id));
       const number = document.createElement('span'); number.className = 'track-number'; number.textContent = String(TRACKS.indexOf(t) + 1).padStart(2, '0');
+      if (t.artwork.includes('/music-covers/')) {
+        const img = document.createElement('img'); img.src = t.artwork; img.alt = ''; img.width = 42; img.height = 42; img.loading = 'lazy'; img.decoding = 'async';
+        img.addEventListener('error', () => { number.classList.remove('has-cover'); number.textContent = String(TRACKS.indexOf(t) + 1).padStart(2, '0'); }, { once: true });
+        number.classList.add('has-cover'); number.replaceChildren(img);
+      }
       const label = document.createElement('span'); label.className = 'station-label';
       const title = document.createElement('strong'); title.textContent = t.title;
       const subtitle = document.createElement('small'); subtitle.textContent = t.subtitle;
@@ -546,7 +551,8 @@
     if (!music && !gta) { const band = document.createElement('span'); band.textContent = station.band; ui.frequency.append(band); }
     ui.description.textContent = music ? track.subtitle : station.description;
     ui.tags.replaceChildren(...(music ? ['MP3', track.kind === 'song' ? 'Canción' : 'Mix completo'] : station.tags).map(text => { const span = document.createElement('span'); span.textContent = text; return span; }));
-    ui.cover.src = music ? track.artwork : station.image; ui.cover.alt = music ? 'KOVAX Radios · Mi música' : 'Logo de ' + station.name;
+    ui.cover.onerror = music ? () => { ui.cover.onerror = null; ui.cover.src = 'assets/images/radio/icons/kovax-radios-512.png'; ui.cover.alt = 'KOVAX Radios · Mi música'; } : null;
+    ui.cover.src = music ? track.artwork : station.image; ui.cover.alt = music ? (track.artwork.includes('/music-covers/') ? 'Portada de ' + track.title : 'KOVAX Radios · Mi música') : 'Logo de ' + station.name;
     ui.cover.dataset.logo = music ? 'music' : gta ? 'gta' : station.id; ui.cover.style.setProperty('--cover-bg', music ? '#101214' : station.background);
     ui.caption.textContent = music ? 'TU COLECCIÓN. A TU RITMO.' : station.caption;
     ui.format.textContent = isDrive() ? 'GOOGLE DRIVE' : music ? 'MP3 · ARCHIVO' : station.format + (station.recording ? ' · RADIO VIRTUAL' : ' · LIVE');
@@ -661,7 +667,7 @@
     try {
       for (const [action, handler] of Object.entries({ play, pause, stop: () => stop(), previoustrack: () => stepSelection(-1), nexttrack: () => stepSelection(1) })) { try { navigator.mediaSession.setActionHandler(action, handler); } catch { /* Optional action. */ } }
       const music = isMusic(), station = signal(), src = music ? track.artwork : station.image;
-      if ('MediaMetadata' in window) navigator.mediaSession.metadata = new MediaMetadata({ title: music ? track.title : station.name + (station.recording ? ' · GTA Radio' : ' · En directo'), artist: music ? track.subtitle : isGTA() ? gameName(station.game) + ' · ' + station.genre : station.frequency + ' ' + station.band + ' · ' + station.location, album: music ? 'KOVAX · Mi música' : isGTA() ? 'KOVAX · GTA Radio' : 'KOVAX Radio', artwork: [{ src: new URL(src, document.baseURI).href, type: src.endsWith('.svg') ? 'image/svg+xml' : src.endsWith('.webp') ? 'image/webp' : 'image/png' }] });
+      if ('MediaMetadata' in window) navigator.mediaSession.metadata = new MediaMetadata({ title: music ? track.title : station.name + (station.recording ? ' · GTA Radio' : ' · En directo'), artist: music ? track.subtitle : isGTA() ? gameName(station.game) + ' · ' + station.genre : station.frequency + ' ' + station.band + ' · ' + station.location, album: music ? 'KOVAX · Mi música' : isGTA() ? 'KOVAX · GTA Radio' : 'KOVAX Radio', artwork: [{ src: new URL(src, document.baseURI).href, type: /\.jpe?g$/i.test(src) ? 'image/jpeg' : src.endsWith('.svg') ? 'image/svg+xml' : src.endsWith('.webp') ? 'image/webp' : 'image/png' }] });
       for (const [action, handler] of Object.entries({ seekto: data => seekTo(data.seekTime), seekbackward: data => seekTo(audio.currentTime - (data.seekOffset || 10)), seekforward: data => seekTo(audio.currentTime + (data.seekOffset || 10)) })) {
         try { navigator.mediaSession.setActionHandler(action, music ? handler : null); } catch { /* Unsupported action. */ }
       }
