@@ -410,7 +410,7 @@
     list: $('station-list'), search: $('station-search'), empty: $('empty-list'), player: $('reproductor'),
     title: $('station-title'), location: $('station-location'), frequency: $('station-frequency'), description: $('station-description'),
     tags: $('station-tags'), cover: $('station-cover'), caption: $('cover-caption'), counter: $('player-counter'), favorite: $('favorite-current'),
-    play: $('play-button'), playIcon: $('play-icon'), playText: $('play-text'), stop: $('stop-button'), status: $('playback-status'),
+    play: $('play-button'), playIcon: $('play-icon'), stop: $('stop-button'), status: $('playback-status'),
     format: $('audio-format'), official: $('official-link'), mute: $('mute-button'), volumeIcon: $('volume-icon'),
     volume: $('volume-slider'), volumeValue: $('volume-value'), error: $('stream-error'), errorText: $('stream-error-text'),
     timer: $('sleep-timer'), countdown: $('sleep-countdown'), musicList: $('music-list'), musicSearch: $('music-search'),
@@ -580,7 +580,6 @@
     state = next; ui.player.dataset.state = next;
     const playing = next === 'playing', loading = next === 'loading';
     ui.playIcon.setAttribute('href', playing ? '#i-pause' : loading ? '#i-stop' : '#i-play');
-    ui.playText.textContent = playing ? 'Pausar' : loading ? 'Cancelar' : 'Reproducir';
     ui.play.setAttribute('aria-label', playing ? 'Pausar ' + itemName() : loading ? 'Cancelar conexión' : 'Reproducir ' + itemName());
     ui.stop.disabled = isDrive() ? !driveFrame : !['playing', 'loading', 'paused'].includes(next);
     if (message) ui.status.textContent = message;

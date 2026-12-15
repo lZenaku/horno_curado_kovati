@@ -32,3 +32,17 @@
 
 /* Embedded MP3 artwork, with the original image proportions. */
 .music-list .track-number.has-cover{width:42px;height:42px;overflow:hidden;background:#101214;border-radius:7px}.music-list .track-number.has-cover img{display:block;width:100%;height:100%;object-fit:contain}
+
+.transport .play-button {
+  flex: 0 0 auto;
+  width: 60px;
+  min-width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.transport .play-button .icon {
+  width: 26px;
+  height: 26px;
+}
