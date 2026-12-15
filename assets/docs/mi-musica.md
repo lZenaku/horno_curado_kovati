@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-La biblioteca contiene 26 pistas: cuatro mixes de salsa y veintidós canciones. Todas utilizan el reproductor HTMLAudio nativo de KOVAX y los enlaces MP3 de Padlet compartidos por el usuario, conservando sus parámetros de acceso. No se descargan ni se alojan los archivos de audio en GitHub.
+La biblioteca contiene 28 pistas: cuatro mixes de salsa y veinticuatro canciones. Todas utilizan el reproductor HTMLAudio nativo de KOVAX y los enlaces MP3 de Padlet compartidos por el usuario, conservando sus parámetros de acceso. No se descargan ni se alojan los archivos de audio en GitHub.
 
 Los cuatro mixes que usaban Google Drive ahora se reproducen desde Padlet. El catálogo no contiene provider:google-drive ni URL de preview, por lo que no se crea un iframe de Drive ni se ocultan los controles nativos. El adaptador de compatibilidad permanece inactivo en el motor existente.
 
@@ -34,7 +34,7 @@ Editar assets/js/music-catalog.js. Cada categoría tiene id y name. Cada pista t
 | Mix de salsas | 4 |
 | Variados | 1 |
 | Electrónica | 4 |
-| Rock en inglés | 8 |
+| Rock en inglés | 10 |
 | Pop / New wave | 9 |
 
 Los nombres y artistas de las canciones se comprobaron a partir de los archivos y metadatos ID3. Registros locales: caballo-audio-check.json, guetta-linkin-audio-checks.json y classics-five-audio-checks.json. La colaboración de Bad se contrastó con el [canal oficial de David Guetta](https://www.youtube.com/watch?v=oC-GflRB0y4); otras referencias de atribución incluyen [America](https://www.youtube.com/watch?v=Tq4iM4aQcWs), [Blondie](https://www.youtube.com/watch?v=O_WLw_0DFQQ), [Alphaville / Rhino](https://www.youtube.com/watch?v=oBKaw8Tlgv4) y [NENA](https://www.nena.de/alben-ansicht/nena).

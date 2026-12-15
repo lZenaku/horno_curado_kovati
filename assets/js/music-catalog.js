@@ -1,6 +1,6 @@
 // All tracks use the native KOVAX player with user-provided Padlet audio URLs.
 window.KOVAX_MUSIC_CATALOG = {
-  "version": 8,
+  "version": 9,
   "genres": [
     {
       "id": "mix-salsas",
@@ -338,6 +338,30 @@ window.KOVAX_MUSIC_CATALOG = {
       "artwork": "assets/images/radio/music-covers/call-me.jpg",
       "source": "Padlet",
       "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/a1bb5524018b6bc9912f0988683f971c/Call_Me.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJEJtunMH2RS6IXOMLfDyyFgEgr-wfwcl5O8u7ooVOvEvP5hYVf16hnQQk1-5hql-48qr3c_4XGTAXlVim7wZacgASbUVduIf_5j7JnIAoXpsN-A3J3muaTpLJKeTx-Lja",
+      "kind": "song"
+    },
+    {
+      "id": "hold-the-line",
+      "title": "Hold the Line",
+      "subtitle": "Toto",
+      "genre": "rock-en",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/489356553fa0cba2d7e73e0bf7f9d3a9/Hold_the_Line.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJ7M7T75nospFbPzeTVB9WJGlx88ddxL5hOfb0FZ91hIsTu-5hKOV2hIi2kmVYqHXB3fG5TF3-cUIr1mcxWDk_2IphQZGc8ZWJJZSQSVx6NSEAdOVYSNHyFoOLuhatkcV5",
+      "order": 27,
+      "artwork": "assets/images/radio/music-covers/hold-the-line.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/489356553fa0cba2d7e73e0bf7f9d3a9/Hold_the_Line.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJ7M7T75nospFbPzeTVB9WJGlx88ddxL5hOfb0FZ91hIsTu-5hKOV2hIi2kmVYqHXB3fG5TF3-cUIr1mcxWDk_2IphQZGc8ZWJJZSQSVx6NSEAdOVYSNHyFoOLuhatkcV5",
+      "kind": "song"
+    },
+    {
+      "id": "i-wanna-rock",
+      "title": "I Wanna Rock",
+      "subtitle": "Twisted Sister",
+      "genre": "rock-en",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/9e19e7b515a1225ae9748418249c25e7/I_Wanna_Rock.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJAfjJPbC1czZdJ4yEfGsAWDBkVUzZJWwossOZqRR5HZSAsHsjVueFVkG70pkfwlaiJSgtv4YGMyJJ4DVzW2sHvM6Og5Gkws3HtWuKsgxbX8Cmu5NTFxx6qzEkg35d-ONy",
+      "order": 28,
+      "artwork": "assets/images/radio/music-covers/i-wanna-rock.jpg",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/9e19e7b515a1225ae9748418249c25e7/I_Wanna_Rock.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJAfjJPbC1czZdJ4yEfGsAWDBkVUzZJWwossOZqRR5HZSAsHsjVueFVkG70pkfwlaiJSgtv4YGMyJJ4DVzW2sHvM6Og5Gkws3HtWuKsgxbX8Cmu5NTFxx6qzEkg35d-ONy",
       "kind": "song"
     }
   ]
