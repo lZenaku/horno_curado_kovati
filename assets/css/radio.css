@@ -46,3 +46,35 @@
   width: 26px;
   height: 26px;
 }
+
+@media (min-width: 761px) {
+  .transport {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .transport-buttons {
+    gap: 12px;
+  }
+
+  .transport .volume-control input {
+    width: 104px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .transport {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .transport-buttons {
+    grid-column: 2;
+  }
+
+  .transport .volume-control {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
