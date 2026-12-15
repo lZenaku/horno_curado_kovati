@@ -19,9 +19,10 @@
   <link rel="stylesheet" href="assets/css/radio.css?v=music-covers-1">
   <link rel="stylesheet" href="assets/css/gta-radio.css?v=gta-vi-1">
   <link rel="stylesheet" href="assets/css/music-drive.css?v=drive-music-2">
+  <link rel="stylesheet" href="assets/css/vinyl-player.css?v=1">
   <script src="assets/js/music-catalog.js?v=music-covers-1" defer></script>
   <script src="assets/js/gta-catalog.js?v=gta-vi-sync-1" defer></script>
-  <script src="assets/js/radio.js?v=music-covers-1" defer></script>
+  <script src="assets/js/radio.js?v=vinyl-player-1" defer></script>
 </head>
 <body data-mode="radio">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -87,7 +88,7 @@
       <section class="player" id="reproductor" aria-labelledby="station-title" data-state="idle">
         <div class="player-topline"><span class="live-label"><span></span><span id="player-kind">RADIO EN DIRECTO</span></span><span class="player-counter" id="player-counter">01 / 16</span></div>
         <div class="player-main">
-          <div class="cover-stage"><div class="cover-orbit" aria-hidden="true"></div><img class="station-cover" id="station-cover" src="assets/images/radio/melodia.png" width="600" height="600" alt="Logo de Radio Melodía"><span class="cover-caption" id="cover-caption">DESDE AREQUIPA, PARA TI.</span></div>
+          <div class="cover-stage"><div class="cover-orbit" aria-hidden="true"></div><div class="record-sleeve"><div class="vinyl-record" aria-hidden="true"><img id="vinyl-record-image" width="640" height="640" alt="" decoding="async"></div><img class="station-cover" id="station-cover" src="assets/images/radio/melodia.png" width="600" height="600" alt="Logo de Radio Melodía"></div><span class="cover-caption" id="cover-caption">DESDE AREQUIPA, PARA TI.</span></div>
           <div class="station-info"><p class="eyebrow" id="station-location">AREQUIPA · PERÚ</p><h2 id="station-title">Radio<br>Melodía</h2><p class="station-frequency" id="station-frequency">104.3 <span>FM</span></p><p class="station-description" id="station-description">La radio que te acompaña desde Arequipa.</p><div class="station-tags" id="station-tags"><span>Variedad</span><span>Noticias</span></div><button class="favorite-button" id="favorite-current" type="button" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg><span>Guardar en favoritas</span></button></div>
         </div>
         <div class="playback-status"><div class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p id="playback-status" role="status" aria-live="polite">Todo listo. Dale play.</p><span id="audio-format">MP3 · LIVE</span></div>

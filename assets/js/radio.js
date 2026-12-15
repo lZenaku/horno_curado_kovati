@@ -543,6 +543,8 @@
   function renderSelection() {
     const music = isMusic(), gta = isGTA(), selected = item(), station = signal(); if (!selected) return;
     ui.player.dataset.content = mode;
+    const vinyl = $('vinyl-record-image');
+    if ((music || gta) && !vinyl.getAttribute('src')) vinyl.src = 'assets/images/radio/vinyl-record.webp';
     ui.title.replaceChildren();
     const headings = music ? [track.title] : station.title;
     headings.forEach((part, i) => { if (i) ui.title.append(document.createTextNode(' '), document.createElement('br')); ui.title.append(document.createTextNode(part)); });

@@ -1,0 +1,12 @@
+/* The sleeve stays still; only the supplied record follows playback. */
+.record-sleeve{position:relative;width:100%;max-width:256px;isolation:isolate}
+.vinyl-record{display:none}
+.player:is([data-content=music],[data-content=gta]) .cover-stage{width:100%;max-width:300px;justify-self:center}
+.player:is([data-content=music],[data-content=gta]) .record-sleeve{max-width:300px;aspect-ratio:1.28}
+.player:is([data-content=music],[data-content=gta]) .station-cover{position:absolute;top:0;left:0;z-index:2;width:76%;max-width:none;transform:none;transition:none}
+.player:is([data-content=music],[data-content=gta]) .vinyl-record{display:block;position:absolute;top:0;left:24%;z-index:1;width:76%;aspect-ratio:1;overflow:hidden;border-radius:50%;filter:drop-shadow(5px 9px 9px #0007);pointer-events:none;user-select:none}
+.vinyl-record img{display:block;position:absolute;top:-5%;left:-5%;width:110%;height:110%;max-width:none;object-fit:contain;animation:kovax-vinyl-spin 8s linear infinite;animation-play-state:paused;transform-origin:50% 50%}
+.player[data-state=playing] .vinyl-record img{animation-play-state:running}
+@keyframes kovax-vinyl-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:480px){.player:is([data-content=music],[data-content=gta]) .cover-stage{width:min(100%,260px);max-width:260px}}
+@media(prefers-reduced-motion:reduce){.vinyl-record img{animation:none}}
