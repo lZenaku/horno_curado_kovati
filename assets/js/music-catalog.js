@@ -1,6 +1,6 @@
 // All tracks use the native KOVAX player with user-provided Padlet audio URLs.
 window.KOVAX_MUSIC_CATALOG = {
-  "version": 6,
+  "version": 7,
   "genres": [
     {
       "id": "mix-salsas",
@@ -230,6 +230,114 @@ window.KOVAX_MUSIC_CATALOG = {
       "artwork": "assets/images/radio/icons/kovax-radios-512.png",
       "source": "Padlet",
       "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/570d2ab49749fa53ac382be569475002/99_Luftballons.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJyHmfqNAaW3NXXOQZVKhru8oqUs6jZkId82-z_7ywtVQr1jT6q0XsLRAbKyFrh9aWHqOUaZdWHJLTJcE7ZhJWy1qHT0n64bawe7k9dN4qtdm4WhdKzoNg6FYF-dT6pd6D",
+      "kind": "song"
+    },
+    {
+      "id": "eye-of-the-tiger",
+      "title": "Eye of the Tiger",
+      "subtitle": "Survivor",
+      "genre": "rock-en",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/aa38b8239beff23baf54242a1665434a/Eye_of_the_Tiger.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJnKojsBpgaf3_SwOlDE1XK17nDwdRWFFllmIMMMnv01SPiYb7VUHsidZtveROoljYhYD_n0jpoRdR6Z2F8BiTgwCByA03DGcssYLlW9-Yc6isJX2KZhjua1KTJPIWBGey",
+      "order": 18,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/aa38b8239beff23baf54242a1665434a/Eye_of_the_Tiger.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJnKojsBpgaf3_SwOlDE1XK17nDwdRWFFllmIMMMnv01SPiYb7VUHsidZtveROoljYhYD_n0jpoRdR6Z2F8BiTgwCByA03DGcssYLlW9-Yc6isJX2KZhjua1KTJPIWBGey",
+      "kind": "song"
+    },
+    {
+      "id": "wanna-be-startin-somethin",
+      "title": "Wanna Be Startin’ Somethin’",
+      "subtitle": "Michael Jackson",
+      "genre": "pop-new-wave",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/1b3f5159f878a732147f769e755ae778/Wanna_Be_Startin__Somethin.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJetkaTwHpcFUDlvcV1w2fH1bP6tQS5nThv_qVO9mkbsf0gV3DOmzv6gVueOHvnl6tYjV3UCK63ZU8lQ7ym6sSBE_uxGbpwXbBbn0Cclo_XqoSujsWEygdap1j5YYjQsI_nIIxAV1D7WnKB6wl0R1GvQ==",
+      "order": 19,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/1b3f5159f878a732147f769e755ae778/Wanna_Be_Startin__Somethin.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJetkaTwHpcFUDlvcV1w2fH1bP6tQS5nThv_qVO9mkbsf0gV3DOmzv6gVueOHvnl6tYjV3UCK63ZU8lQ7ym6sSBE_uxGbpwXbBbn0Cclo_XqoSujsWEygdap1j5YYjQsI_nIIxAV1D7WnKB6wl0R1GvQ==",
+      "kind": "song"
+    },
+    {
+      "id": "billie-jean",
+      "title": "Billie Jean",
+      "subtitle": "Michael Jackson",
+      "genre": "pop-new-wave",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/5c2542ff493727cd49818bc5a5bd536c/Billie_Jean.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJdwBMISol4MO_C7ZCQEudZZmSFCbAMT5dyYxajo0lhs7oKb2l6aiGI5S8MCBcFi3NxEyXa0kWbVUI_7t8BOWkK6_ivNILGue77qWzG0kvV-ckLtsYFUXMM9M-r4C2H3m3",
+      "order": 20,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/5c2542ff493727cd49818bc5a5bd536c/Billie_Jean.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJdwBMISol4MO_C7ZCQEudZZmSFCbAMT5dyYxajo0lhs7oKb2l6aiGI5S8MCBcFi3NxEyXa0kWbVUI_7t8BOWkK6_ivNILGue77qWzG0kvV-ckLtsYFUXMM9M-r4C2H3m3",
+      "kind": "song"
+    },
+    {
+      "id": "dont-you-want-me",
+      "title": "Don’t You Want Me",
+      "subtitle": "The Human League",
+      "genre": "pop-new-wave",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/8afad1457cf1a87996dbbc9bc508c218/Don_t_You_Want_Me.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJThX2smN3NmtwSuje_CuWza4x2jUEBx-64U4r1SP1WPygVb_bKi-zK6gEuhtkhuPvMF2vbXNG1ZKstcCiozGvOAdkAJOJJQiwl19siOVwsGWm-zijejSR0uYEYbrQQz4X",
+      "order": 21,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/8afad1457cf1a87996dbbc9bc508c218/Don_t_You_Want_Me.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJThX2smN3NmtwSuje_CuWza4x2jUEBx-64U4r1SP1WPygVb_bKi-zK6gEuhtkhuPvMF2vbXNG1ZKstcCiozGvOAdkAJOJJQiwl19siOVwsGWm-zijejSR0uYEYbrQQz4X",
+      "kind": "song"
+    },
+    {
+      "id": "japanese-boy",
+      "title": "Japanese Boy",
+      "subtitle": "Aneka",
+      "genre": "pop-new-wave",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/7f006dbb5925890bc06057318c2b0f37/Japanese_Boy.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJlRhTTjI3N6ToxOjztBu8bpZ1o_uwxfAlziz_i9vs0E8xhZ67hureJxalGSf-4KmCg7uVBzbJd8GiaZYe2EAwGTiX27k7vb7gsBGzjRSxD6e-aHqC01emA7E-VhfR2JpQ",
+      "order": 22,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/7f006dbb5925890bc06057318c2b0f37/Japanese_Boy.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJlRhTTjI3N6ToxOjztBu8bpZ1o_uwxfAlziz_i9vs0E8xhZ67hureJxalGSf-4KmCg7uVBzbJd8GiaZYe2EAwGTiX27k7vb7gsBGzjRSxD6e-aHqC01emA7E-VhfR2JpQ",
+      "kind": "song"
+    },
+    {
+      "id": "the-final-countdown",
+      "title": "The Final Countdown",
+      "subtitle": "Europe",
+      "genre": "rock-en",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/03fb13498b0c56a0d3197148152d1ad0/The_Final_Countdown.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJNhJspFXH1F_k6CkBPy13uEmPBF1b4qKFRhJYRVe27LF-VDrPmJspi2J-qTTtW3emZ8aLVMXi13R65iwj9On3uNR0AWbAdwOEmJAAaHqTYbMgVjMouWN2eY3jKdqukQng4RUDpX9CLpXu3pR5qTL3Dw==",
+      "order": 23,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/03fb13498b0c56a0d3197148152d1ad0/The_Final_Countdown.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJNhJspFXH1F_k6CkBPy13uEmPBF1b4qKFRhJYRVe27LF-VDrPmJspi2J-qTTtW3emZ8aLVMXi13R65iwj9On3uNR0AWbAdwOEmJAAaHqTYbMgVjMouWN2eY3jKdqukQng4RUDpX9CLpXu3pR5qTL3Dw==",
+      "kind": "song"
+    },
+    {
+      "id": "burning-heart",
+      "title": "Burning Heart",
+      "subtitle": "Survivor",
+      "genre": "rock-en",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/8188ba8853d0c04a762b19b9f8fac88e/Burning_Heart.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJiTECDhKQc3AZvx9BTczCkrm_G4mjM3PRwe0V3mEmFXR9Pj0Qd9lkXPEZsoq2RraQm7M_dKZKAd7D7-jXEI4Z6sDrdmzRB0P5mjteXPGXrHdBOrh3RpAA4hRqoXf5p8MZ",
+      "order": 24,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/8188ba8853d0c04a762b19b9f8fac88e/Burning_Heart.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJiTECDhKQc3AZvx9BTczCkrm_G4mjM3PRwe0V3mEmFXR9Pj0Qd9lkXPEZsoq2RraQm7M_dKZKAd7D7-jXEI4Z6sDrdmzRB0P5mjteXPGXrHdBOrh3RpAA4hRqoXf5p8MZ",
+      "kind": "song"
+    },
+    {
+      "id": "funkytown",
+      "title": "Funkytown",
+      "subtitle": "Lipps, Inc.",
+      "genre": "pop-new-wave",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/f7546410eb34962722e57ea804891a8e/Funkytown.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJcgGf5Q1TXpB70w4gNcu38PZ45hCv-_ooXETChhubjNoCArozwyfZWT9faGLkpHJuw0QabvxDO7SM2LLh-T2Xai1GWmFu_XCj4lTOM3JOx0Y1jCbTeIGgh9BhcRvMCBNc",
+      "order": 25,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/f7546410eb34962722e57ea804891a8e/Funkytown.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJcgGf5Q1TXpB70w4gNcu38PZ45hCv-_ooXETChhubjNoCArozwyfZWT9faGLkpHJuw0QabvxDO7SM2LLh-T2Xai1GWmFu_XCj4lTOM3JOx0Y1jCbTeIGgh9BhcRvMCBNc",
+      "kind": "song"
+    },
+    {
+      "id": "call-me",
+      "title": "Call Me",
+      "subtitle": "Blondie",
+      "genre": "pop-new-wave",
+      "url": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/a1bb5524018b6bc9912f0988683f971c/Call_Me.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJEJtunMH2RS6IXOMLfDyyFgEgr-wfwcl5O8u7ooVOvEvP5hYVf16hnQQk1-5hql-48qr3c_4XGTAXlVim7wZacgASbUVduIf_5j7JnIAoXpsN-A3J3muaTpLJKeTx-Lja",
+      "order": 26,
+      "artwork": "assets/images/radio/icons/kovax-radios-512.png",
+      "source": "Padlet",
+      "website": "https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/6832509513/a1bb5524018b6bc9912f0988683f971c/Call_Me.mp3?token=pn2fDTDCicU01Lfi7CKnwUljNpC2oPZHnr_IyIso5qw5oc5nPW_LEa2GOwT4yrj7AlcqiIl-aEdGB6lNDspMEy96LfHm3Xc1TjI4pBre21B7Wrx32W730ZjNPpkW_UrJEJtunMH2RS6IXOMLfDyyFgEgr-wfwcl5O8u7ooVOvEvP5hYVf16hnQQk1-5hql-48qr3c_4XGTAXlVim7wZacgASbUVduIf_5j7JnIAoXpsN-A3J3muaTpLJKeTx-Lja",
       "kind": "song"
     }
   ]

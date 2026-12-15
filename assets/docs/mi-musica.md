@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-La biblioteca contiene 17 pistas: cuatro mixes de salsa y trece canciones. Todas utilizan el reproductor HTMLAudio nativo de KOVAX y los enlaces MP3 de Padlet compartidos por el usuario, conservando sus parámetros de acceso. No se descargan ni se alojan los archivos de audio en GitHub.
+La biblioteca contiene 26 pistas: cuatro mixes de salsa y veintidós canciones. Todas utilizan el reproductor HTMLAudio nativo de KOVAX y los enlaces MP3 de Padlet compartidos por el usuario, conservando sus parámetros de acceso. No se descargan ni se alojan los archivos de audio en GitHub.
 
 Los cuatro mixes que usaban Google Drive ahora se reproducen desde Padlet. El catálogo no contiene provider:google-drive ni URL de preview, por lo que no se crea un iframe de Drive ni se ocultan los controles nativos. El adaptador de compatibilidad permanece inactivo en el motor existente.
 
@@ -15,7 +15,7 @@ Los cuatro mixes que usaban Google Drive ahora se reproducen desde Padlet. El ca
 | salsa-romantica-80-90 | Salsa romántica de los 80 y 90 | Salsa_Romantica_MIX_De_los_80_Y_90__v2.mp3 |
 | viejitas-bonitas-2 | Viejitas pero bonitas | V_Viejitas_pero_bonitas…MIX_2.mp3 |
 
-Se mantienen los cuatro ids, títulos, descripciones, categoría mix-salsas, orden y arte. Los favoritos y la última selección siguen asociados a los mismos ids. Solo se sustituyen las fuentes y se retiran provider y preview de esas cuatro entradas. Las otras trece pistas y los catálogos de Radio y GTA permanecen iguales.
+Se mantienen los cuatro ids, títulos, descripciones, categoría mix-salsas, orden y arte. Los favoritos y la última selección siguen asociados a los mismos ids. Solo se sustituyen las fuentes y se retiran provider y preview de esas cuatro entradas. Las otras veintidós pistas y los catálogos de Radio y GTA permanecen iguales.
 
 Las nuevas fuentes respondieron HTTP 206 y audio/mpeg a una solicitud parcial, con cabecera ID3. Se canceló la conexión después de la muestra. El registro local es work/salsa-padlet-checks.json; las URL completas se mantienen únicamente en el catálogo. La disponibilidad depende de Padlet y de la vigencia del enlace compartido.
 
@@ -34,7 +34,23 @@ Editar assets/js/music-catalog.js. Cada categoría tiene id y name. Cada pista t
 | Mix de salsas | 4 |
 | Variados | 1 |
 | Electrónica | 4 |
-| Rock en inglés | 5 |
-| Pop / New wave | 3 |
+| Rock en inglés | 8 |
+| Pop / New wave | 9 |
 
 Los nombres y artistas de las canciones se comprobaron a partir de los archivos y metadatos ID3. Registros locales: caballo-audio-check.json, guetta-linkin-audio-checks.json y classics-five-audio-checks.json. La colaboración de Bad se contrastó con el [canal oficial de David Guetta](https://www.youtube.com/watch?v=oC-GflRB0y4); otras referencias de atribución incluyen [America](https://www.youtube.com/watch?v=Tq4iM4aQcWs), [Blondie](https://www.youtube.com/watch?v=O_WLw_0DFQQ), [Alphaville / Rhino](https://www.youtube.com/watch?v=oBKaw8Tlgv4) y [NENA](https://www.nena.de/alben-ansicht/nena).
+
+## Canciones incorporadas desde el TXT
+
+Se incorporan los nueve enlaces de Links a canciones.txt compartidos por el usuario. Los títulos y artistas se comprobaron con los metadatos ID3 de una muestra inicial de cada MP3. Los nueve servidores respondieron HTTP 206 y audio/mpeg. Registro local: work/txt-tracks-audio-checks.json. Se conservan las 17 pistas anteriores y los géneros existentes.
+
+| Canción | Artista | Categoría |
+| --- | --- | --- |
+| Eye of the Tiger | Survivor | Rock en inglés |
+| Wanna Be Startin’ Somethin’ | Michael Jackson | Pop / New wave |
+| Billie Jean | Michael Jackson | Pop / New wave |
+| Don’t You Want Me | The Human League | Pop / New wave |
+| Japanese Boy | Aneka | Pop / New wave |
+| The Final Countdown | Europe | Rock en inglés |
+| Burning Heart | Survivor | Rock en inglés |
+| Funkytown | Lipps, Inc. | Pop / New wave |
+| Call Me | Blondie | Pop / New wave |
