@@ -22,7 +22,8 @@
   <link rel="stylesheet" href="assets/css/vinyl-player.css?v=2">
   <script src="assets/js/music-catalog.js?v=music-rock-two-1" defer></script>
   <script src="assets/js/gta-catalog.js?v=gta-vi-sync-1" defer></script>
-  <script src="assets/js/radio.js?v=round-play-1" defer></script>
+  <link rel="stylesheet" href="assets/css/radio-drawer.css?v=1">
+  <script src="assets/js/radio.js?v=library-drawer-1" defer></script>
 </head>
 <body data-mode="radio">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -46,11 +47,17 @@
   <a class="skip-link" href="#reproductor">Ir al reproductor</a>
   <header class="topbar">
     <a class="radio-brand" href="radio.html" aria-label="KOVAX Radio, inicio"><img class="brand-icon brand-logo" src="assets/images/radio/icons/kovax-radios-192.png" width="192" height="192" alt="" decoding="async"><span>KOVA<b>X</b><em id="brand-mode">RADIO</em></span></a>
+    <button class="radio-brand library-toggle" id="library-toggle" type="button" aria-expanded="false" aria-controls="audio-library" aria-label="KOVAX, abrir emisoras">
+      <img class="brand-icon brand-logo" src="assets/images/radio/icons/kovax-radios-192.png" width="192" height="192" alt="" decoding="async">
+      <span>KOVA<b>X</b></span><span class="library-menu-icon" aria-hidden="true">☰</span>
+    </button>
     <span class="topbar-note">UN PEQUEÑO DESCANSO, UNA BUENA FRECUENCIA.</span>
     <a class="back-link" href="index.html"><svg class="icon"><use href="#i-arrow"/></svg><span>Volver a KOVAX</span></a>
   </header>
   <main class="app-layout">
-    <aside class="library" aria-label="Biblioteca de audio">
+    <div class="library-backdrop" id="library-backdrop" aria-hidden="true"></div>
+    <aside class="library" id="audio-library" aria-label="Biblioteca de audio">
+      <button class="library-close" id="library-close" type="button" aria-label="Cerrar biblioteca"><span aria-hidden="true">×</span></button>
       <div id="radio-library">
       <div class="library-head"><div><span class="eyebrow">TU DIAL · PERÚ</span><h2 id="library-title">Emisoras<span id="station-count">16</span></h2></div><svg class="icon"><use href="#i-radio"/></svg></div>
       <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">Buscar emisora</span><input id="station-search" type="search" placeholder="Emisora, ciudad o frecuencia…" autocomplete="off" maxlength="80"></label>

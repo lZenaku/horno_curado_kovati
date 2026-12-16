@@ -416,6 +416,12 @@
     timer: $('sleep-timer'), countdown: $('sleep-countdown'), musicList: $('music-list'), musicSearch: $('music-search'),
     seek: $('music-seek'), elapsed: $('music-elapsed'), duration: $('music-duration')
   };
+  const library = $('audio-library');
+  const libraryToggle = $('library-toggle');
+  const libraryClose = $('library-close');
+  const mobileLibrary = window.matchMedia('(max-width: 760px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse)');
+  const libraryLabels = { radio: 'emisoras', music: 'mi colección', gta: 'el dial GTA' };
+  let libraryPageScroll = 0;
   const storageKey = 'kovax-radio-v1';
   let stored = {};
   try { stored = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch { /* Storage is optional. */ }
@@ -727,7 +733,40 @@
     else if (state === 'loading') { releaseAudio(); ui.error.hidden = true; setState('paused', 'Carga cancelada. Pulsa reproducir para continuar.'); updateProgress(); savePreferences(); }
     else play();
   }
-  function revealPlayer(reveal) { if (reveal && window.matchMedia('(max-width: 760px)').matches) ui.player.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
+  function labelLibraryToggle(open) {
+    libraryToggle.setAttribute('aria-label', `KOVAX, ${open ? 'cerrar' : 'abrir'} ${libraryLabels[mode]}`);
+  }
+
+  function setLibraryOpen(open) {
+    const root = document.documentElement;
+    const wasOpen = root.classList.contains('library-drawer-open');
+    open = open && mobileLibrary.matches;
+    if (open && !wasOpen) {
+      libraryPageScroll = window.scrollY;
+      root.style.setProperty('--library-scroll-offset', `${-libraryPageScroll}px`);
+    }
+    libraryToggle.setAttribute('aria-expanded', String(open));
+    labelLibraryToggle(open);
+    root.classList.toggle('library-drawer-open', open);
+    library.inert = mobileLibrary.matches && !open;
+    document.querySelector('.listening-room').inert = open;
+    document.querySelector('.back-link').inert = open;
+    document.querySelector('.skip-link').inert = open;
+    if (open) libraryClose.focus({ preventScroll: true });
+    else if (wasOpen) {
+      root.style.removeProperty('--library-scroll-offset');
+      window.scrollTo({ top: libraryPageScroll, behavior: 'instant' });
+      const focusTarget = mobileLibrary.matches ? libraryToggle : document.querySelector('.topbar a.radio-brand');
+      focusTarget.focus({ preventScroll: true });
+    }
+    return wasOpen;
+  }
+
+  function revealPlayer(reveal) {
+    if (!reveal || !mobileLibrary.matches) return;
+    if (setLibraryOpen(false) && !ui.play.hidden) ui.play.focus({ preventScroll: true });
+    ui.player.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
   function selectStation(id, reveal = false) {
     const selected = STATIONS.find(s => s.id === id); if (!selected) return;
     releaseAudio(); current = selected; renderSelection(); savePreferences(); play(); revealPlayer(reveal);
@@ -800,6 +839,7 @@
     $('music-progress').hidden = !music; $('music-options').hidden = !music;
     document.querySelectorAll('[data-mode]').forEach(button => { if (button.tagName === 'BUTTON') button.setAttribute('aria-pressed', String(button.dataset.mode === mode)); });
     $('brand-mode').textContent = music ? 'MÚSICA' : gta ? 'GTA RADIO' : 'RADIO';
+    labelLibraryToggle(libraryToggle.getAttribute('aria-expanded') === 'true');
     $('welcome-eyebrow').textContent = music ? 'TU COLECCIÓN, TU MOMENTO' : gta ? 'OTRA CIUDAD, OTRA FRECUENCIA' : 'PONLE SONIDO A TU DÍA';
     $('welcome-title').replaceChildren(document.createTextNode(music ? 'Escucha a tu ' : gta ? 'Vuelve a ' : 'Encuentra tu '));
     const emphasis = document.createElement('em'); emphasis.textContent = music ? 'ritmo.' : gta ? gameLabel(gtaGame) + '.' : 'frecuencia.'; $('welcome-title').append(emphasis);
@@ -815,6 +855,7 @@
   function changeMode(next) {
     if (next === mode || !['radio', 'music', 'gta'].includes(next) || (next === 'music' && !TRACKS.length) || (next === 'gta' && !GTA_STATIONS.length)) return;
     releaseAudio(); mode = next; ui.error.hidden = true; renderMode();
+    library.scrollTop = 0;
     setState('idle', isMusic() ? 'Elige una pista y dale play.' : 'Elige una emisora y dale play.'); mediaMetadata(); savePreferences();
     if (isDrive()) loadDrive();
   }
@@ -831,6 +872,18 @@
     ui.countdown.textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
   }
   function updateClock() { const now = new Date(); $('local-clock').textContent = new Intl.DateTimeFormat('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hour12: false }).format(now); $('local-clock').dateTime = now.toISOString(); }
+  document.documentElement.classList.add('library-drawer-enabled');
+  setLibraryOpen(false);
+  libraryToggle.addEventListener('click', () => setLibraryOpen(libraryToggle.getAttribute('aria-expanded') !== 'true'));
+  libraryClose.addEventListener('click', () => setLibraryOpen(false));
+  $('library-backdrop').addEventListener('click', () => setLibraryOpen(false));
+  mobileLibrary.addEventListener('change', () => setLibraryOpen(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && libraryToggle.getAttribute('aria-expanded') === 'true') {
+      event.preventDefault();
+      setLibraryOpen(false);
+    }
+  });
   ui.list.addEventListener('click', event => { const favorite = event.target.closest('[data-favorite]'), selected = event.target.closest('[data-station]'); if (favorite) toggleFavorite(favorite.dataset.favorite); else if (selected) selectStation(selected.dataset.station, true); });
   ui.musicList.addEventListener('click', event => { const favorite = event.target.closest('[data-music-favorite]'), selected = event.target.closest('[data-track]'); if (favorite) toggleFavorite(favorite.dataset.musicFavorite, true); else if (selected) selectTrack(selected.dataset.track, true); });
   $('gta-list').addEventListener('click', event => { const favorite = event.target.closest('[data-gta-favorite]'), selected = event.target.closest('[data-gta-station]'); if (favorite) toggleGTAFavorite(favorite.dataset.gtaFavorite); else if (selected) selectGTAStation(selected.dataset.gtaStation, true); });
@@ -854,7 +907,7 @@
   ui.mute.addEventListener('click', () => { if (volume === 0) { volume = 70; muted = false; } else muted = !muted; renderVolume(); });
   ui.timer.addEventListener('change', () => { clearTimeout(sleepTimeout); const minutes = Number(ui.timer.value); sleepDeadline = minutes ? Date.now() + minutes * 60000 : 0; if (minutes) sleepTimeout = setTimeout(checkSleep, minutes * 60000); else ui.countdown.textContent = ''; checkSleep(); });
   document.addEventListener('visibilitychange', () => { checkSleep(); updateClock(); });
-  document.addEventListener('keydown', event => { if (isDrive() || event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('button, a, input, select, textarea, summary, [contenteditable]')) return; event.preventDefault(); togglePlayback(); });
+  document.addEventListener('keydown', event => { if (libraryToggle.getAttribute('aria-expanded') === 'true' || isDrive() || event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.target.closest('button, a, input, select, textarea, summary, [contenteditable]')) return; event.preventDefault(); togglePlayback(); });
   window.addEventListener('offline', () => { if (state === 'playing' || state === 'loading') fail('Se perdió la conexión a Internet. Al recuperarla, pulsa volver a intentar.'); });
   window.addEventListener('pagehide', () => { releaseAudio(); clearSleep(); savePreferences(); setState('idle', 'Todo listo. Dale play.'); });
   if ('mediaSession' in navigator) {

@@ -1,0 +1,134 @@
+.library-toggle,
+.library-close,
+.library-backdrop {
+  display: none;
+}
+
+@media (max-width: 760px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  html.library-drawer-enabled {
+    --library-header-height: 72px;
+  }
+
+  .library-drawer-enabled .topbar {
+    position: sticky;
+    z-index: 30;
+    top: 0;
+    height: var(--library-header-height);
+    background: var(--bg);
+  }
+
+  .library-drawer-enabled .topbar a.radio-brand {
+    display: none;
+  }
+
+  .library-drawer-enabled .skip-link {
+    z-index: 40;
+  }
+
+  .library-drawer-enabled .library-toggle {
+    display: flex;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    white-space: nowrap;
+  }
+
+  .library-menu-icon {
+    color: var(--accent);
+    font: 20px/1 system-ui, sans-serif;
+  }
+
+  .library-drawer-enabled .app-layout {
+    display: block;
+  }
+
+  .library-drawer-enabled #reproductor {
+    scroll-margin-top: calc(var(--library-header-height) + 12px);
+  }
+
+  .library-drawer-open {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .library-drawer-open body {
+    position: fixed;
+    top: var(--library-scroll-offset, 0px);
+    inset-inline: 0;
+    padding-top: var(--library-header-height);
+  }
+
+  .library-drawer-open .topbar {
+    position: fixed;
+    inset-inline: 0;
+  }
+
+  .library-drawer-enabled .library-backdrop {
+    display: block;
+    position: fixed;
+    z-index: 20;
+    inset: var(--library-header-height) 0 0;
+    background: rgb(0 0 0 / 62%);
+    opacity: 0;
+    visibility: hidden;
+    touch-action: none;
+    transition: opacity 220ms ease, visibility 220ms;
+  }
+
+  .library-drawer-enabled #audio-library {
+    position: fixed;
+    z-index: 25;
+    inset: var(--library-header-height) auto 0 0;
+    width: min(360px, 91%);
+    max-height: calc(100dvh - var(--library-header-height));
+    padding: 10px 20px max(24px, env(safe-area-inset-bottom));
+    padding-left: max(20px, env(safe-area-inset-left));
+    background: var(--surface);
+    border: 0;
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    visibility: hidden;
+    transform: translateX(-101%);
+    transition: transform 220ms ease, visibility 220ms;
+  }
+
+  .library-drawer-open .library-backdrop {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .library-drawer-open #audio-library {
+    visibility: visible;
+    transform: translateX(0);
+    transition: transform 220ms ease;
+  }
+
+  .library-drawer-enabled .library-close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface2);
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .library-drawer-enabled #audio-library .station-list {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: none;
+    overflow: visible;
+  }
+
+  .library-drawer-enabled #audio-library .search-box input,
+  .library-drawer-enabled #audio-library select {
+    font-size: 16px;
+  }
+}
